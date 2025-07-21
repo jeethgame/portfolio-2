@@ -59,8 +59,8 @@ const Home = () => {
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight">
                 <span className="block text-white mb-2 lg:mb-4">
                   Hi, I'm{' '}
-                  <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                    Prajeeth
+                  <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent whitespace-nowrap">
+                    Prajeeth&nbsp;H
                   </span>
                 </span>
               </h1>
