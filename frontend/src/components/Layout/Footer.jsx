@@ -19,7 +19,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="space-y-4">
             <h3 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-              Prajeeth H
+              Prajeeth&nbsp;H
             </h3>
             <p className="text-gray-400 text-sm leading-relaxed">
               AI & ML Engineer | Python Developer
