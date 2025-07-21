@@ -8,13 +8,13 @@ const Resume = () => {
   const { personal } = portfolioData;
 
   const handleDownload = () => {
-    // Mock download functionality
-    alert('Resume download will be implemented once the actual resume file is available!');
+    // Download the actual resume file
+    window.open(personal.resumeUrl, '_blank');
   };
 
   const handleView = () => {
-    // Mock view functionality
-    alert('Resume viewer will open once the actual resume file is available!');
+    // Open the resume file in a new tab for viewing
+    window.open(personal.resumeUrl, '_blank');
   };
 
   const handleShare = () => {
@@ -32,8 +32,11 @@ const Resume = () => {
   };
 
   const handlePrint = () => {
-    // Mock print functionality
-    alert('Print functionality will be implemented once the actual resume file is available!');
+    // Open the resume file and trigger print dialog
+    const printWindow = window.open(personal.resumeUrl, '_blank');
+    printWindow.onload = () => {
+      printWindow.print();
+    };
   };
 
   return (

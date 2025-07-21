@@ -7,7 +7,7 @@ export const portfolioData = {
     email: "prajeeth12121@gmail.com",
     intro: "Hi, I'm Prajeeth — an AI/ML enthusiast and full-stack developer exploring the future of technology.",
     about: "Passionate about AI, ML, and programming. Currently pursuing B.Tech in Artificial Intelligence at St. Joseph's College of Engineering (2024–2028). Skilled in Python, C++, HTML, SQL, and active in competitive programming on HackerRank, LeetCode, and SkillRack. Currently serving as Internshala Student Partner.",
-    resumeUrl: "/resume.pdf" // placeholder
+    resumeUrl: "/Prajeeth_Resume.pdf"
   },
   
   skills: {
@@ -34,65 +34,101 @@ export const portfolioData = {
       id: 1,
       title: "Applied Software Engineering Fundamentals",
       issuer: "IBM / Coursera",
-      date: "2024",
+      date: "2025",
       icon: "🧠",
-      color: "#00FFFF"
-    },
-    {
-      id: 2,
-      title: "Software Engineering Essentials",
-      issuer: "IBM / Coursera",
-      date: "2024",
-      icon: "⚙️",
-      color: "#9b59b6"
+      color: "#00FFFF",
+      url: "https://www.coursera.org/account/accomplishments/specialization/certificate/DKHPM974I94H",
+      verified: true
     },
     {
       id: 3,
-      title: "Introduction to Data Science",
-      issuer: "IBM",
-      date: "2024",
+      title: "Introduction to Data Science Specialization",
+      issuer: "IBM / Coursera",
+      date: "2025",
       icon: "🔍",
-      color: "#00FF7F"
+      color: "#00FF7F",
+      url: "https://coursera.org/share/cbd3700bdb903734c7fadafbb9e65d8f",
+      verified: true
     },
     {
       id: 4,
-      title: "Microsoft IT Support Specialist",
-      issuer: "Microsoft",
-      date: "2024",
+      title: "Microsoft IT Support Specialist Professional Certificate",
+      issuer: "Microsoft / Coursera",
+      date: "2025",
       icon: "💻",
-      color: "#00BFFF"
+      color: "#00BFFF",
+      url: "https://www.coursera.org/account/accomplishments/specialization/certificate/995HRZ5X0W5X",
+      verified: true
     },
     {
       id: 5,
-      title: "Snowflake Data Engineering",
-      issuer: "Snowflake",
-      date: "2024",
+      title: "Snowflake Data Engineering Professional Certificate",
+      issuer: "Snowflake / Coursera",
+      date: "2025",
       icon: "❄️",
-      color: "#87CEEB"
-    },
-    {
-      id: 6,
-      title: "PowerBI Certification",
-      issuer: "Microsoft",
-      date: "2024",
-      icon: "📊",
-      color: "#FFD700"
+      color: "#87CEEB",
+      url: "https://coursera.org/share/1512156ef4b8d50097be6ed3e323a8aa",
+      verified: true
     },
     {
       id: 7,
       title: "Python for Data Science",
-      issuer: "IBM",
-      date: "2024",
+      issuer: "NPTEL",
+      date: "2025",
       icon: "🐍",
-      color: "#32CD32"
+      color: "#32CD32",
+      url: "/Python_Data_Science_NPTEL.pdf",
+      verified: true
     },
     {
-      id: 8,
-      title: "R Programming Certification",
-      issuer: "R Foundation",
+      id: 9,
+      title: "Cybersecurity and Privacy",
+      issuer: "University of London / Coursera",
+      date: "2025",
+      icon: "🔒",
+      color: "#FF4500",
+      url: "https://coursera.org/share/b841de2b0fa1ded78b969b669f43870e",
+      verified: true
+    },
+    {
+      id: 10,
+      title: "Ethical Hacking with Kali Linux",
+      issuer: "Coursera",
+      date: "2025",
+      icon: "🛡️",
+      color: "#8B0000",
+      url: "https://coursera.org/share/f606f396ce4ed01f717d896d5d38ccb5",
+      verified: true
+    },
+    {
+      id: 11,
+      title: "The Microsoft 365 Ecosystem",
+      issuer: "Microsoft / Coursera",
+      date: "2025",
+      icon: "📧",
+      color: "#0078D4",
+      url: "https://coursera.org/share/e07fcc845fc9775e38e7cdd5772d661d",
+      verified: true
+    },
+    {
+      id: 12,
+      title: "Problem Solving (Intermediate)",
+      issuer: "HackerRank",
       date: "2024",
-      icon: "🧮",
-      color: "#FF6347"
+      icon: "🧩",
+      color: "#00EA64",
+      url: "https://www.hackerrank.com/certificates/ce6ed3c33283",
+      verified: true
+    },
+    {
+      id: 13,
+      title: "Introduction to Front-End Development",
+      issuer: "Meta / Coursera",
+      date: "2025",
+      icon: "🌐",
+      color: "#1877F2",
+      url: "https://www.coursera.org/account/accomplishments/verify/V9CLL69CFKPI",
+      verified: true
     }
   ],
   

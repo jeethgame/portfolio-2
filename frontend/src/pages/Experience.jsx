@@ -5,7 +5,7 @@ import Button3D from '../components/UI/Button3D';
 import { portfolioData } from '../mock/portfolioData';
 
 const Experience = () => {
-  const { experience } = portfolioData;
+  const { experience, personal } = portfolioData;
 
   return (
     <div className="min-h-screen py-20 px-4">
@@ -187,7 +187,7 @@ const Experience = () => {
             If you have an exciting opportunity or want to collaborate, let's connect!
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button3D>
+            <Button3D onClick={() => window.open(personal.resumeUrl, '_blank')}>
               <ExternalLink size={16} className="mr-2" />
               View My Resume
             </Button3D>

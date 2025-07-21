@@ -46,13 +46,23 @@ const Certifications = () => {
           <div className="flex items-center justify-center space-x-2 text-sm">
             <Calendar className="text-gray-400" size={16} />
             <span className="text-gray-400">{cert.date}</span>
+            {cert.verified && (
+              <div className="flex items-center space-x-1">
+                <Star className="text-yellow-400" size={14} fill="currentColor" />
+                <span className="text-yellow-400 text-xs font-medium">Verified</span>
+              </div>
+            )}
           </div>
 
           {/* Hover overlay */}
           <div className="opacity-0 group-hover:opacity-100 transition-all duration-300 mt-4">
-            <Button3D size="sm" className="w-full">
+            <Button3D 
+              size="sm" 
+              className="w-full"
+              onClick={() => cert.url && window.open(cert.url, '_blank')}
+            >
               <ExternalLink size={16} className="mr-2" />
-              View Certificate
+              {cert.url ? 'View Certificate' : 'Certificate Coming Soon'}
             </Button3D>
           </div>
         </div>

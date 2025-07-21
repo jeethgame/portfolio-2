@@ -17,7 +17,7 @@ const Projects = () => {
   });
 
   const ProjectCard = ({ project }) => (
-    <GlassCard hover glow className="group cursor-pointer h-full">
+    <GlassCard hover glow className="group h-full">
       <div className="relative overflow-hidden rounded-lg h-full flex flex-col">
         {/* Project Image Placeholder */}
         <div className="w-full h-48 bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg mb-6 flex items-center justify-center relative overflow-hidden group-hover:from-cyan-900/20 group-hover:to-purple-900/20 transition-all duration-500">
