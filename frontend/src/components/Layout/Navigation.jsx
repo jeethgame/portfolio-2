@@ -44,7 +44,7 @@ const Navigation = () => {
             </Link>
 
             {/* Desktop Menu */}
-            <div className="hidden md:flex space-x-1">
+            <div className="hidden lg:flex items-center space-x-1">
               {navItems.map((item) => {
                 const isActive = location.pathname === item.path;
                 const Icon = item.icon;
@@ -52,22 +52,54 @@ const Navigation = () => {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`group relative px-4 py-2 rounded-lg transition-all duration-300 ${
+                    className={`group relative px-3 xl:px-4 py-2 rounded-lg transition-all duration-300 ${
                       isActive
-                        ? 'bg-cyan-500/20 text-cyan-400'
-                        : 'text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/10'
+                        ? 'bg-cyan-500/20 text-cyan-400 shadow-lg shadow-cyan-500/20'
+                        : 'text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/10 hover:shadow-md hover:shadow-cyan-500/10'
                     }`}
                   >
                     <div className="flex items-center space-x-2">
                       <Icon size={16} />
-                      <span className="text-sm font-medium">{item.label}</span>
+                      <span className="text-sm xl:text-base font-medium whitespace-nowrap">{item.label}</span>
                     </div>
                     {isActive && (
-                      <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full" />
+                      <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-8 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full animate-pulse" />
                     )}
                   </Link>
                 );
               })}
+            </div>
+
+            {/* Tablet Menu (Medium screens) */}
+            <div className="hidden md:flex lg:hidden items-center space-x-1">
+              {navItems.slice(0, 6).map((item) => {
+                const isActive = location.pathname === item.path;
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`group relative p-2 rounded-lg transition-all duration-300 ${
+                      isActive
+                        ? 'bg-cyan-500/20 text-cyan-400'
+                        : 'text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/10'
+                    }`}
+                    title={item.label}
+                  >
+                    <Icon size={18} />
+                    {isActive && (
+                      <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-6 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full" />
+                    )}
+                  </Link>
+                );
+              })}
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="p-2 rounded-lg text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/10 transition-all duration-300"
+                title="More options"
+              >
+                <Menu size={18} />
+              </button>
             </div>
 
             {/* Mobile Menu Button */}
