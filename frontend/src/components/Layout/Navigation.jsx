@@ -105,17 +105,21 @@ const Navigation = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden p-2 rounded-lg text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/10 transition-all duration-300"
+              className="md:hidden p-2 rounded-lg text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/10 transition-all duration-300 relative"
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              <div className="relative w-6 h-6">
+                <span className={`absolute top-1 left-0 w-6 h-0.5 bg-current transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
+                <span className={`absolute top-3 left-0 w-6 h-0.5 bg-current transition-all duration-300 ${isOpen ? 'opacity-0' : ''}`}></span>
+                <span className={`absolute top-5 left-0 w-6 h-0.5 bg-current transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+              </div>
             </button>
           </div>
         </div>
 
         {/* Mobile Menu */}
-        <div className={`md:hidden transition-all duration-300 ${
+        <div className={`md:hidden transition-all duration-500 ease-in-out ${
           isOpen 
-            ? 'max-h-screen opacity-100 bg-black/90 backdrop-blur-xl border-b border-cyan-500/20' 
+            ? 'max-h-screen opacity-100 bg-black/95 backdrop-blur-xl border-b border-cyan-500/20' 
             : 'max-h-0 opacity-0'
         } overflow-hidden`}>
           <div className="px-4 py-6 space-y-2">
@@ -127,14 +131,51 @@ const Navigation = () => {
                   key={item.path}
                   to={item.path}
                   onClick={() => setIsOpen(false)}
-                  className={`group flex items-center space-x-3 w-full px-4 py-3 rounded-lg transition-all duration-300 ${
+                  className={`group flex items-center space-x-4 w-full px-4 py-4 rounded-xl transition-all duration-300 ${
                     isActive
-                      ? 'bg-cyan-500/20 text-cyan-400 border-l-4 border-cyan-400'
-                      : 'text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/10'
+                      ? 'bg-gradient-to-r from-cyan-500/20 to-purple-500/20 text-cyan-400 border-l-4 border-cyan-400 shadow-lg shadow-cyan-500/10'
+                      : 'text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/5 hover:shadow-md'
                   }`}
                 >
+                  <div className={`p-2 rounded-lg ${isActive ? 'bg-cyan-400/10' : 'bg-gray-700/30'}`}>
+                    <Icon size={20} />
+                  </div>
+                  <span className="font-medium text-base">{item.label}</span>
+                  {isActive && (
+                    <div className="ml-auto w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></div>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Tablet Extended Menu */}
+        <div className={`hidden md:flex lg:hidden transition-all duration-300 ${
+          isOpen 
+            ? 'max-h-screen opacity-100 bg-black/90 backdrop-blur-xl border-b border-cyan-500/20' 
+            : 'max-h-0 opacity-0'
+        } overflow-hidden`}>
+          <div className="w-full px-4 py-4 flex justify-center space-x-2">
+            {navItems.slice(6).map((item) => {
+              const isActive = location.pathname === item.path;
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setIsOpen(false)}
+                  className={`group relative p-3 rounded-lg transition-all duration-300 ${
+                    isActive
+                      ? 'bg-cyan-500/20 text-cyan-400'
+                      : 'text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/10'
+                  }`}
+                  title={item.label}
+                >
                   <Icon size={20} />
-                  <span className="font-medium">{item.label}</span>
+                  <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+                    {item.label}
+                  </div>
                 </Link>
               );
             })}
