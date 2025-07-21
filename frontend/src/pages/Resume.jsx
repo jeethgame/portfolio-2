@@ -59,7 +59,7 @@ const Resume = () => {
               <div className="w-24 h-24 mx-auto rounded-full bg-gradient-to-r from-cyan-400 to-purple-400 flex items-center justify-center text-3xl font-bold text-black mb-4">
                 PH
               </div>
-              <h2 className="text-2xl font-bold text-white">{personal.name}</h2>
+              <h2 className="text-2xl font-bold text-white">Prajeeth&nbsp;H</h2>
               <p className="text-cyan-400 font-medium text-lg">{personal.title}</p>
               <p className="text-gray-400">{personal.location}</p>
             </div>
