@@ -31,7 +31,7 @@ const About = () => {
                   🚀
                 </div>
               </div>
-              <h2 className="text-2xl font-bold text-white mb-2">{personal.name}</h2>
+              <h2 className="text-2xl font-bold text-white mb-2">Prajeeth&nbsp;H</h2>
               <p className="text-cyan-400 font-medium">{personal.title}</p>
             </div>
 
