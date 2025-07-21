@@ -32,98 +32,101 @@ const Home = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-4">
-        <div className="max-w-7xl mx-auto text-center" ref={heroRef}>
-          {/* Floating 3D Elements */}
-          <div className="absolute top-20 left-10 animate-float">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-r from-cyan-400/20 to-purple-400/20 backdrop-blur-sm border border-cyan-400/30 flex items-center justify-center">
-              <Brain className="text-cyan-400" size={24} />
+      <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto text-center w-full" ref={heroRef}>
+          {/* Floating 3D Elements - Hidden on small screens for better performance */}
+          <div className="hidden lg:block absolute top-20 left-10 animate-float">
+            <div className="w-16 h-16 xl:w-20 xl:h-20 rounded-full bg-gradient-to-r from-cyan-400/20 to-purple-400/20 backdrop-blur-sm border border-cyan-400/30 flex items-center justify-center">
+              <Brain className="text-cyan-400" size={28} />
             </div>
           </div>
-          <div className="absolute top-40 right-20 animate-float-delay">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-r from-purple-400/20 to-pink-400/20 backdrop-blur-sm border border-purple-400/30 flex items-center justify-center">
-              <Code className="text-purple-400" size={28} />
+          <div className="hidden lg:block absolute top-40 right-20 animate-float-delay">
+            <div className="w-20 h-20 xl:w-24 xl:h-24 rounded-full bg-gradient-to-r from-purple-400/20 to-pink-400/20 backdrop-blur-sm border border-purple-400/30 flex items-center justify-center">
+              <Code className="text-purple-400" size={32} />
             </div>
           </div>
 
           {/* Main Content */}
-          <div className="relative z-10 space-y-8">
+          <div className="relative z-10 space-y-6 lg:space-y-8">
             {/* Greeting */}
-            <div className="inline-flex items-center px-6 py-3 rounded-full bg-gray-800/50 border border-cyan-400/30 backdrop-blur-sm mb-8">
-              <Sparkles className="text-cyan-400 mr-2" size={20} />
-              <span className="text-cyan-400 font-medium">Welcome to my portfolio</span>
+            <div className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 rounded-full bg-gray-800/50 border border-cyan-400/30 backdrop-blur-sm mb-6 lg:mb-8">
+              <Sparkles className="text-cyan-400 mr-2 flex-shrink-0" size={18} />
+              <span className="text-cyan-400 font-medium text-sm sm:text-base">Welcome to my portfolio</span>
             </div>
 
             {/* Hero Text */}
-            <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              <span className="block text-white mb-4">
-                Hi, I'm{' '}
-                <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                  Prajeeth
+            <div className="space-y-4 lg:space-y-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight">
+                <span className="block text-white mb-2 lg:mb-4">
+                  Hi, I'm{' '}
+                  <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Prajeeth
+                  </span>
                 </span>
-              </span>
-              <div className="text-2xl md:text-3xl text-gray-300 font-normal">
+              </h1>
+              
+              <div className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-300 font-normal max-w-4xl mx-auto px-4">
                 <AnimatedText 
                   text="an AI/ML enthusiast and full-stack developer exploring the future of technology."
                   delay={1000}
                   speed={30}
                 />
               </div>
-            </h1>
+            </div>
 
             {/* Description */}
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed px-4">
               {personal.about}
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-12">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mt-8 lg:mt-12 px-4">
               <Button3D 
                 size="lg"
-                className="group"
+                className="group w-full sm:w-auto"
                 onClick={() => window.open(personal.resumeUrl, '_blank')}
               >
-                <Download className="mr-2 group-hover:animate-bounce" size={20} />
-                Download Resume
+                <Download className="mr-2 group-hover:animate-bounce flex-shrink-0" size={20} />
+                <span className="whitespace-nowrap">Download Resume</span>
               </Button3D>
               
-              <Link to="/contact">
-                <Button3D variant="outline" size="lg" className="group">
-                  <Mail className="mr-2 group-hover:rotate-12 transition-transform" size={20} />
-                  Contact Me
+              <Link to="/contact" className="w-full sm:w-auto">
+                <Button3D variant="outline" size="lg" className="group w-full">
+                  <Mail className="mr-2 group-hover:rotate-12 transition-transform flex-shrink-0" size={20} />
+                  <span className="whitespace-nowrap">Contact Me</span>
                 </Button3D>
               </Link>
               
-              <Link to="/projects">
-                <Button3D variant="secondary" size="lg" className="group">
-                  View Projects
-                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
+              <Link to="/projects" className="w-full sm:w-auto">
+                <Button3D variant="secondary" size="lg" className="group w-full">
+                  <span className="whitespace-nowrap">View Projects</span>
+                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform flex-shrink-0" size={20} />
                 </Button3D>
               </Link>
             </div>
 
             {/* Stats Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20 max-w-4xl mx-auto">
-              <GlassCard hover glow className="text-center">
-                <div className="text-3xl font-bold text-cyan-400 mb-2">8+</div>
-                <div className="text-gray-300">Certifications</div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6 mt-12 lg:mt-20 max-w-4xl mx-auto px-4">
+              <GlassCard hover glow className="text-center p-4 lg:p-6">
+                <div className="text-2xl lg:text-3xl font-bold text-cyan-400 mb-2">8+</div>
+                <div className="text-gray-300 text-sm lg:text-base">Certifications</div>
               </GlassCard>
               
-              <GlassCard hover glow className="text-center">
-                <div className="text-3xl font-bold text-purple-400 mb-2">4+</div>
-                <div className="text-gray-300">Projects (Coming Soon)</div>
+              <GlassCard hover glow className="text-center p-4 lg:p-6">
+                <div className="text-2xl lg:text-3xl font-bold text-purple-400 mb-2">4+</div>
+                <div className="text-gray-300 text-sm lg:text-base">Projects (Coming Soon)</div>
               </GlassCard>
               
-              <GlassCard hover glow className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-2">2024</div>
-                <div className="text-gray-300">Started Journey</div>
+              <GlassCard hover glow className="text-center p-4 lg:p-6">
+                <div className="text-2xl lg:text-3xl font-bold text-green-400 mb-2">2024</div>
+                <div className="text-gray-300 text-sm lg:text-base">Started Journey</div>
               </GlassCard>
             </div>
           </div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+        {/* Scroll Indicator - Only show on larger screens */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden md:block">
           <div className="animate-bounce">
             <div className="w-6 h-10 border-2 border-gray-400 rounded-full flex justify-center">
               <div className="w-1 h-3 bg-gray-400 rounded-full mt-2 animate-pulse"></div>
