@@ -136,44 +136,44 @@ const Home = () => {
       </section>
 
       {/* Quick Overview Section */}
-      <section className="py-20 px-4">
+      <section className="py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-center mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-center mb-12 lg:mb-16">
             <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
               Quick Overview
             </span>
           </h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Link to="/skills">
-              <GlassCard hover className="text-center group cursor-pointer">
-                <div className="text-4xl mb-4">🚀</div>
-                <h3 className="text-xl font-semibold text-cyan-400 mb-2">Skills</h3>
-                <p className="text-gray-400 text-sm">Python, C++, AI/ML & More</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <Link to="/skills" className="group">
+              <GlassCard hover className="text-center group cursor-pointer p-4 sm:p-6 h-full flex flex-col justify-center transition-all duration-500 hover:scale-105">
+                <div className="text-4xl lg:text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">🚀</div>
+                <h3 className="text-lg sm:text-xl font-semibold text-cyan-400 mb-2 group-hover:text-cyan-300 transition-colors">Skills</h3>
+                <p className="text-gray-400 text-sm lg:text-base">Python, C++, AI/ML & More</p>
               </GlassCard>
             </Link>
             
-            <Link to="/certifications">
-              <GlassCard hover className="text-center group cursor-pointer">
-                <div className="text-4xl mb-4">🏆</div>
-                <h3 className="text-xl font-semibold text-purple-400 mb-2">Certifications</h3>
-                <p className="text-gray-400 text-sm">IBM, Microsoft, Snowflake</p>
+            <Link to="/certifications" className="group">
+              <GlassCard hover className="text-center group cursor-pointer p-4 sm:p-6 h-full flex flex-col justify-center transition-all duration-500 hover:scale-105">
+                <div className="text-4xl lg:text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">🏆</div>
+                <h3 className="text-lg sm:text-xl font-semibold text-purple-400 mb-2 group-hover:text-purple-300 transition-colors">Certifications</h3>
+                <p className="text-gray-400 text-sm lg:text-base">IBM, Microsoft, Snowflake</p>
               </GlassCard>
             </Link>
             
-            <Link to="/projects">
-              <GlassCard hover className="text-center group cursor-pointer">
-                <div className="text-4xl mb-4">💼</div>
-                <h3 className="text-xl font-semibold text-green-400 mb-2">Projects</h3>
-                <p className="text-gray-400 text-sm">AI/ML Applications</p>
+            <Link to="/projects" className="group">
+              <GlassCard hover className="text-center group cursor-pointer p-4 sm:p-6 h-full flex flex-col justify-center transition-all duration-500 hover:scale-105">
+                <div className="text-4xl lg:text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">💼</div>
+                <h3 className="text-lg sm:text-xl font-semibold text-green-400 mb-2 group-hover:text-green-300 transition-colors">Projects</h3>
+                <p className="text-gray-400 text-sm lg:text-base">AI/ML Applications</p>
               </GlassCard>
             </Link>
             
-            <Link to="/experience">
-              <GlassCard hover className="text-center group cursor-pointer">
-                <div className="text-4xl mb-4">🎯</div>
-                <h3 className="text-xl font-semibold text-yellow-400 mb-2">Experience</h3>
-                <p className="text-gray-400 text-sm">Student Partner at Internshala</p>
+            <Link to="/experience" className="group">
+              <GlassCard hover className="text-center group cursor-pointer p-4 sm:p-6 h-full flex flex-col justify-center transition-all duration-500 hover:scale-105">
+                <div className="text-4xl lg:text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">🎯</div>
+                <h3 className="text-lg sm:text-xl font-semibold text-yellow-400 mb-2 group-hover:text-yellow-300 transition-colors">Experience</h3>
+                <p className="text-gray-400 text-sm lg:text-base">Student Partner at Internshala</p>
               </GlassCard>
             </Link>
           </div>
