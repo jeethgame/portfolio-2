@@ -1,14 +1,12 @@
 import React from 'react';
 import Navigation from './Navigation';
 import Footer from './Footer';
-import AnimatedBackground from '../UI/AnimatedBackground';
 
 const Layout = ({ children }) => {
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden">
-      <AnimatedBackground />
+    <div className="min-h-screen relative overflow-hidden">
       <Navigation />
-      <main className="relative z-10">
+      <main className="relative z-10 container mx-auto px-4 py-8">
         {children}
       </main>
       <Footer />

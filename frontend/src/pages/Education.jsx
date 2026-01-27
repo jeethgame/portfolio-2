@@ -59,7 +59,7 @@ const Education = () => {
                 </div>
 
                 <p className="text-gray-300 leading-relaxed">
-                  Pursuing a comprehensive program in Artificial Intelligence with focus on machine learning, 
+                  Pursuing a comprehensive program in Artificial Intelligence with focus on machine learning,
                   deep learning, neural networks, and their practical applications in solving real-world problems.
                 </p>
 
@@ -123,7 +123,7 @@ const Education = () => {
             <h3 className="text-lg font-semibold text-cyan-400 mb-2">Academic Excellence</h3>
             <p className="text-gray-300 text-sm">Maintaining strong academic performance throughout the program</p>
           </GlassCard>
-          
+
           <GlassCard hover className="text-center">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-purple-400/20 to-purple-400/10 border border-purple-400/30 flex items-center justify-center">
               <Award className="text-purple-400" size={28} />
@@ -131,7 +131,7 @@ const Education = () => {
             <h3 className="text-lg font-semibold text-purple-400 mb-2">Certifications</h3>
             <p className="text-gray-300 text-sm">8+ professional certifications completed alongside academics</p>
           </GlassCard>
-          
+
           <GlassCard hover className="text-center">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-green-400/20 to-green-400/10 border border-green-400/30 flex items-center justify-center">
               <Target className="text-green-400" size={28} />
@@ -148,10 +148,10 @@ const Education = () => {
               Academic Journey Timeline
             </span>
           </h2>
-          
+
           <div className="relative">
             <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-400 to-purple-400"></div>
-            
+
             <div className="space-y-8 ml-12">
               <div className="relative">
                 <div className="absolute -left-14 w-8 h-8 rounded-full bg-gradient-to-r from-green-400 to-blue-400 flex items-center justify-center">
@@ -170,7 +170,7 @@ const Education = () => {
                   </div>
                 </div>
               </div>
-              
+
               <div className="relative">
                 <div className="absolute -left-14 w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-purple-400 flex items-center justify-center">
                   <span className="text-black font-bold text-sm">2</span>
@@ -185,7 +185,7 @@ const Education = () => {
                   </div>
                 </div>
               </div>
-              
+
               <div className="relative">
                 <div className="absolute -left-14 w-8 h-8 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center">
                   <span className="text-black font-bold text-sm">3</span>
@@ -195,7 +195,7 @@ const Education = () => {
                   <p className="text-gray-300 text-sm">Deep learning, neural networks, and specialized AI applications</p>
                 </div>
               </div>
-              
+
               <div className="relative">
                 <div className="absolute -left-14 w-8 h-8 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400 flex items-center justify-center">
                   <span className="text-black font-bold text-sm">4</span>
@@ -216,7 +216,7 @@ const Education = () => {
               Beyond Academics
             </span>
           </h2>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="text-center space-y-3">
               <div className="w-12 h-12 mx-auto rounded-full bg-gradient-to-r from-cyan-400/20 to-cyan-400/10 border border-cyan-400/30 flex items-center justify-center">
@@ -225,7 +225,7 @@ const Education = () => {
               <h4 className="font-semibold text-cyan-400">Competitive Programming</h4>
               <p className="text-gray-300 text-sm">Active on LeetCode, HackerRank, SkillRack</p>
             </div>
-            
+
             <div className="text-center space-y-3">
               <div className="w-12 h-12 mx-auto rounded-full bg-gradient-to-r from-purple-400/20 to-purple-400/10 border border-purple-400/30 flex items-center justify-center">
                 <Star className="text-purple-400" size={24} />
@@ -233,7 +233,7 @@ const Education = () => {
               <h4 className="font-semibold text-purple-400">Leadership</h4>
               <p className="text-gray-300 text-sm">Internshala Student Partner</p>
             </div>
-            
+
             <div className="text-center space-y-3">
               <div className="w-12 h-12 mx-auto rounded-full bg-gradient-to-r from-green-400/20 to-green-400/10 border border-green-400/30 flex items-center justify-center">
                 <span className="text-green-400 text-xl">📚</span>
@@ -241,7 +241,7 @@ const Education = () => {
               <h4 className="font-semibold text-green-400">Continuous Learning</h4>
               <p className="text-gray-300 text-sm">Online courses and certifications</p>
             </div>
-            
+
             <div className="text-center space-y-3">
               <div className="w-12 h-12 mx-auto rounded-full bg-gradient-to-r from-yellow-400/20 to-yellow-400/10 border border-yellow-400/30 flex items-center justify-center">
                 <span className="text-yellow-400 text-xl">🔬</span>

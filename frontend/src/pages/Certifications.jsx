@@ -9,24 +9,24 @@ const Certifications = () => {
   const [viewMode, setViewMode] = useState('grid'); // 'grid' or 'carousel'
 
   const CertificationCard = ({ cert, className }) => (
-    <GlassCard 
-      key={cert.id} 
-      hover 
-      glow 
+    <GlassCard
+      key={cert.id}
+      hover
+      glow
       className={`group cursor-pointer ${className}`}
     >
       <div className="relative overflow-hidden rounded-lg">
         {/* Badge/Icon */}
         <div className="text-center mb-6">
-          <div 
+          <div
             className="w-20 h-20 mx-auto rounded-full border-2 flex items-center justify-center text-4xl mb-4 transition-all duration-500 group-hover:scale-110 group-hover:rotate-12"
             style={{ borderColor: cert.color, boxShadow: `0 0 20px ${cert.color}40` }}
           >
             <span className="drop-shadow-lg">{cert.icon}</span>
           </div>
-          
+
           {/* Glow effect */}
-          <div 
+          <div
             className="absolute top-4 left-1/2 transform -translate-x-1/2 w-20 h-20 rounded-full opacity-0 group-hover:opacity-30 transition-all duration-500 blur-xl"
             style={{ backgroundColor: cert.color }}
           />
@@ -37,12 +37,12 @@ const Certifications = () => {
           <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors duration-300">
             {cert.title}
           </h3>
-          
+
           <div className="flex items-center justify-center space-x-2 text-sm">
             <Award className="text-gray-400" size={16} />
             <span className="text-gray-400">{cert.issuer}</span>
           </div>
-          
+
           <div className="flex items-center justify-center space-x-2 text-sm">
             <Calendar className="text-gray-400" size={16} />
             <span className="text-gray-400">{cert.date}</span>
@@ -56,8 +56,8 @@ const Certifications = () => {
 
           {/* Hover overlay */}
           <div className="opacity-0 group-hover:opacity-100 transition-all duration-300 mt-4">
-            <Button3D 
-              size="sm" 
+            <Button3D
+              size="sm"
               className="w-full"
               onClick={() => cert.url && window.open(cert.url, '_blank')}
             >
@@ -127,14 +127,14 @@ const Certifications = () => {
             <div className="text-3xl font-bold text-cyan-400 mb-2">{certifications.length}</div>
             <div className="text-gray-300">Total Certifications</div>
           </GlassCard>
-          
+
           <GlassCard hover className="text-center">
             <div className="text-3xl font-bold text-purple-400 mb-2">
               {certifications.filter(cert => cert.issuer.includes('IBM')).length}
             </div>
             <div className="text-gray-300">IBM Certifications</div>
           </GlassCard>
-          
+
           <GlassCard hover className="text-center">
             <div className="text-3xl font-bold text-green-400 mb-2">2024</div>
             <div className="text-gray-300">Recent Year</div>
@@ -154,7 +154,7 @@ const Certifications = () => {
               <GlassCard key={cert.id} hover glow className="group cursor-pointer">
                 <div className="flex items-center space-x-6 p-2">
                   {/* Badge */}
-                  <div 
+                  <div
                     className="w-16 h-16 rounded-full border-2 flex items-center justify-center text-3xl flex-shrink-0 transition-all duration-500 group-hover:scale-110"
                     style={{ borderColor: cert.color, boxShadow: `0 0 15px ${cert.color}30` }}
                   >
@@ -197,7 +197,7 @@ const Certifications = () => {
               My Certification Journey
             </span>
           </h2>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="text-center space-y-4">
               <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-r from-cyan-400/20 to-cyan-400/10 border border-cyan-400/30 flex items-center justify-center">
@@ -208,7 +208,7 @@ const Certifications = () => {
                 Started with core programming and software engineering fundamentals from IBM and Microsoft.
               </p>
             </div>
-            
+
             <div className="text-center space-y-4">
               <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-r from-purple-400/20 to-purple-400/10 border border-purple-400/30 flex items-center justify-center">
                 <Award className="text-purple-400" size={28} />
@@ -218,7 +218,7 @@ const Certifications = () => {
                 Advanced into data science, cloud computing, and specialized tools like Snowflake and PowerBI.
               </p>
             </div>
-            
+
             <div className="text-center space-y-4">
               <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-r from-green-400/20 to-green-400/10 border border-green-400/30 flex items-center justify-center">
                 <div className="text-green-400 text-2xl">🚀</div>

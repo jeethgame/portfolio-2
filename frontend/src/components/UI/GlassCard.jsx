@@ -1,23 +1,24 @@
 import React from 'react';
 import { cn } from '../../lib/utils';
 
-const GlassCard = ({ 
-  children, 
-  className, 
-  hover = true, 
+const GlassCard = ({
+  children,
+  className = "",
+  hover = false,
   glow = false,
   onClick,
-  ...props 
+  ...props
 }) => {
   return (
     <div
-      className={cn(
-        "relative rounded-xl border border-gray-700/50 bg-black/20 backdrop-blur-xl p-6",
-        "shadow-lg shadow-black/20",
-        hover && "transition-all duration-500 hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-400/10 hover:-translate-y-1",
-        glow && "ring-1 ring-cyan-400/20 shadow-cyan-400/20",
-        className
-      )}
+      className={`
+        relative overflow-hidden rounded-xl
+        bg-black/40 backdrop-blur-2xl border border-white/10
+        transition-all duration-300
+        ${hover ? 'hover:bg-white/5 hover:border-white/20 hover:scale-[1.02] hover:shadow-2xl hover:shadow-cyan-500/10' : ''}
+        ${glow ? 'shadow-lg shadow-cyan-500/5' : ''}
+        ${className}
+      `}
       onClick={onClick}
       {...props}
     >

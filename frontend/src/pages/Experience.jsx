@@ -138,7 +138,7 @@ const Experience = () => {
                 Skills Developed Through Experience
               </span>
             </h2>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="text-center space-y-3">
                 <div className="w-12 h-12 mx-auto rounded-full bg-gradient-to-r from-cyan-400/20 to-cyan-400/10 border border-cyan-400/30 flex items-center justify-center">
@@ -147,7 +147,7 @@ const Experience = () => {
                 <h4 className="font-semibold text-cyan-400">Leadership</h4>
                 <p className="text-gray-300 text-sm">Leading teams and initiatives</p>
               </div>
-              
+
               <div className="text-center space-y-3">
                 <div className="w-12 h-12 mx-auto rounded-full bg-gradient-to-r from-purple-400/20 to-purple-400/10 border border-purple-400/30 flex items-center justify-center">
                   <span className="text-purple-400 text-xl">💬</span>
@@ -155,7 +155,7 @@ const Experience = () => {
                 <h4 className="font-semibold text-purple-400">Communication</h4>
                 <p className="text-gray-300 text-sm">Public speaking and presentations</p>
               </div>
-              
+
               <div className="text-center space-y-3">
                 <div className="w-12 h-12 mx-auto rounded-full bg-gradient-to-r from-green-400/20 to-green-400/10 border border-green-400/30 flex items-center justify-center">
                   <span className="text-green-400 text-xl">🤝</span>
@@ -163,7 +163,7 @@ const Experience = () => {
                 <h4 className="font-semibold text-green-400">Networking</h4>
                 <p className="text-gray-300 text-sm">Building professional relationships</p>
               </div>
-              
+
               <div className="text-center space-y-3">
                 <div className="w-12 h-12 mx-auto rounded-full bg-gradient-to-r from-yellow-400/20 to-yellow-400/10 border border-yellow-400/30 flex items-center justify-center">
                   <span className="text-yellow-400 text-xl">📊</span>
@@ -183,7 +183,7 @@ const Experience = () => {
             </span>
           </h2>
           <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-            I'm always looking for new opportunities to learn, grow, and contribute to meaningful projects. 
+            I'm always looking for new opportunities to learn, grow, and contribute to meaningful projects.
             If you have an exciting opportunity or want to collaborate, let's connect!
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
