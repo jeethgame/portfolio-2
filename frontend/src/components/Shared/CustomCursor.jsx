@@ -1,26 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import { Terminal, Play } from 'lucide-react';
 
 const CustomCursor = () => {
     const [cursorVariant, setCursorVariant] = useState('default');
     const mouseX = useMotionValue(-100);
     const mouseY = useMotionValue(-100);
 
-    const springConfig = { damping: 25, stiffness: 700 };
+    const springConfig = { damping: 30, stiffness: 800 };
     const cursorX = useSpring(mouseX, springConfig);
     const cursorY = useSpring(mouseY, springConfig);
 
     useEffect(() => {
         const moveCursor = (e) => {
-            mouseX.set(e.clientX - 16);
-            mouseY.set(e.clientY - 16);
+            mouseX.set(e.clientX - 8);
+            mouseY.set(e.clientY - 8);
 
-            // Check target for specific cursors
             const target = e.target;
-            if (target.closest('code') || target.closest('pre')) {
-                setCursorVariant('code');
-            } else if (target.closest('button') || target.closest('a')) {
+            if (target.closest('button') || target.closest('a')) {
                 setCursorVariant('link');
             } else {
                 setCursorVariant('default');
@@ -33,20 +29,19 @@ const CustomCursor = () => {
 
     return (
         <motion.div
-            className="fixed top-0 left-0 w-8 h-8 pointer-events-none z-[100] flex items-center justify-center mix-blend-difference"
+            className="fixed top-0 left-0 w-4 h-4 pointer-events-none z-[10001] hidden sm:block"
             style={{ x: cursorX, y: cursorY }}
         >
             <motion.div
-                className="w-full h-full rounded-full bg-white flex items-center justify-center text-black"
+                className="w-full h-full border-2 border-foreground bg-accent"
                 animate={{
-                    scale: cursorVariant === 'link' ? 1.5 : cursorVariant === 'code' ? 1.2 : 0.5,
-                    borderRadius: cursorVariant === 'code' ? '4px' : '50%',
+                    scale: cursorVariant === 'link' ? 2.5 : 1,
+                    rotate: cursorVariant === 'link' ? 45 : 0,
+                    borderRadius: cursorVariant === 'link' ? '4px' : '2px',
+                    boxShadow: cursorVariant === 'link' ? '2px 2px 0px 0px rgba(0,0,0,1)' : '0px 0px 0px 0px rgba(0,0,0,0)'
                 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 28 }}
-            >
-                {cursorVariant === 'code' && <Terminal size={14} />}
-                {cursorVariant === 'link' && <Play size={0} className="hidden" />} {/* Example logic */}
-            </motion.div>
+            />
         </motion.div>
     );
 };

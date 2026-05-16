@@ -1,53 +1,50 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-
-const ACCENT = '#FF4D00';
+import { ScrambleText } from '../Shared/ScrambleText';
 
 const dockItems = [
-    { path: '/', label: '01_PRAJEETH' },
-    { path: '/about', label: '02_BACKGROUND' },
-    { path: '/projects', label: '03_PORTFOLIO' },
-    { path: '/skills', label: '04_EXPERTISE' },
-    { path: '/contact', label: '05_CONNECT' },
+    { path: '/', label: '01_HOME' },
+    { path: '/about', label: '02_ABOUT' },
+    { path: '/projects', label: '03_WORK' },
+    { path: '/skills', label: '04_SKILLS' },
+    { path: '/contact', label: '05_HELLO' },
 ];
 
 const Navigation = () => {
     const location = useLocation();
 
     return (
-        <>
-            {/* ── Brutalist Bottom Dock ─────────────────────── */}
-            <nav
-                className="fixed z-[1000] flex items-center gap-4 sm:gap-6 brutalist-card"
-                style={{
-                    bottom: '24px',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    background: 'var(--background)',
-                    padding: '8px 24px',
-                    whiteSpace: 'nowrap',
-                }}
-            >
-                {dockItems.map((item) => {
-                    const isActive = location.pathname === item.path;
-                    return (
-                        <Link
-                            key={item.path}
-                            to={item.path}
-                            className="relative py-2 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-tighter transition-all duration-100"
-                            style={{ 
-                                color: isActive ? ACCENT : 'var(--foreground)',
-                                textDecoration: isActive ? 'underline' : 'none',
-                                textDecorationThickness: '2px',
-                                textUnderlineOffset: '4px'
-                            }}
-                        >
-                            {item.label}
-                        </Link>
-                    );
-                })}
-            </nav>
-        </>
+        <nav
+            className="fixed z-[1000] flex items-center gap-3 sm:gap-5 soft-card"
+            style={{
+                bottom: '20px',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                padding: '8px 20px',
+                whiteSpace: 'nowrap',
+                borderRadius: '100px',
+                boxShadow: '3px 3px 0px 0px rgba(0,0,0,1)'
+            }}
+        >
+            {dockItems.map((item) => {
+                const isActive = location.pathname === item.path;
+                return (
+                    <Link
+                        key={item.path}
+                        to={item.path}
+                        className="relative py-1 font-mono text-[10px] sm:text-[11px] font-bold uppercase transition-all duration-200"
+                        style={{ 
+                            color: isActive ? 'var(--accent)' : 'var(--foreground)',
+                        }}
+                    >
+                        <ScrambleText text={item.label} duration={400} />
+                        {isActive && (
+                            <div className="absolute -bottom-1 left-0 w-full h-[2px] bg-accent rounded-full" />
+                        )}
+                    </Link>
+                );
+            })}
+        </nav>
     );
 };
 

@@ -6,7 +6,6 @@ import Layout from "./components/Layout/Layout";
 import AnimatedBackground from "./components/Shared/AnimatedBackground";
 import TerminalLoader from "./components/Shared/TerminalLoader";
 import CustomCursor from "./components/Shared/CustomCursor";
-import LiveStatus from "./components/Shared/LiveStatus";
 
 // Pages
 import Home from "./pages/Home";
@@ -45,7 +44,6 @@ function App() {
       {!loading && (
         <>
           <AnimatedBackground />
-          <LiveStatus />
           <BrowserRouter>
             <Layout>
               <AnimatedRoutes />
@@ -58,5 +56,3 @@ function App() {
 }
 
 export default App;
-
-

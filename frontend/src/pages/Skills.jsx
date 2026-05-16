@@ -1,16 +1,15 @@
 import React from 'react';
-import { Code, Server, Layout, Award, ExternalLink, ChevronRight, Binary, Cpu, Database } from 'lucide-react';
+import { Award, ExternalLink, Cpu, Binary, Database, Layout, Code, Server } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
-
-const ACCENT = '#FF4D00';
+import { ScrambleText } from '../components/Shared/ScrambleText';
 
 const SectionHeader = ({ title, label }) => (
-    <div className="mb-16 border-b-4 border-foreground pb-4">
-        <h2 className="brutalist-heading text-5xl sm:text-7xl">
-            {title}
+    <div className="mb-10">
+        <h2 className="font-heading font-black text-2xl sm:text-4xl text-foreground">
+            <ScrambleText text={title} />
         </h2>
         {label && (
-            <p className="font-mono text-xs uppercase font-bold mt-2 text-accent">
+            <p className="font-mono text-[10px] uppercase font-bold mt-1 text-accent">
                 {label}
             </p>
         )}
@@ -20,30 +19,43 @@ const SectionHeader = ({ title, label }) => (
 const Skills = () => {
     const { skills, certifications } = portfolioData;
 
+    const skillGroups = [
+        { category: 'TECHNICAL_SKILLS', items: skills.technical, icon: Code, color: '#3B82F6' },
+        { category: 'DEVELOPER_TOOLS', items: skills.tools, icon: Server, color: '#F59E0B' },
+    ];
+
     return (
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-20 pb-32">
-            <section className="mb-24">
-                <SectionHeader title="THE_EXPERTISE" label="[04_EXPERTISE]" />
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-12 pb-20">
+            <section className="mb-16">
+                <SectionHeader title="THE_SKILLS" label="[EXPERTISE]" />
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {skills.map((skillGroup) => (
-                        <div key={skillGroup.category} className="brutalist-card">
-                            <div className="bg-foreground text-background p-6 border-b-4 border-foreground">
-                                <h3 className="brutalist-heading text-2xl">{skillGroup.category.replace(' ', '_')}</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {skillGroups.map((group) => (
+                        <div key={group.category} className="soft-card">
+                            <div className="bg-foreground text-background p-4 flex items-center gap-3">
+                                <group.icon size={20} style={{ color: group.color }} />
+                                <h3 className="font-heading text-lg font-bold">{group.category}</h3>
                             </div>
-                            <div className="p-8 space-y-6">
-                                {skillGroup.items.map((item) => (
+                            <div className="p-6 space-y-5 bg-white">
+                                {group.items.map((item) => (
                                     <div key={item.name}>
-                                        <div className="flex justify-between font-mono text-xs font-black mb-2 uppercase">
+                                        <div className="flex justify-between font-heading font-black text-sm mb-1.5 uppercase">
                                             <span>{item.name}</span>
-                                            <span className="text-accent">{item.level}%</span>
+                                            {item.level && <span className="text-accent">{item.level}%</span>}
                                         </div>
-                                        <div className="h-6 border-2 border-foreground bg-background p-1">
-                                            <div 
-                                                className="h-full bg-foreground"
-                                                style={{ width: `${item.level}%` }}
-                                            />
-                                        </div>
+                                        {item.level ? (
+                                            <div className="h-5 rounded-lg border-2 border-foreground bg-background p-0.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                                                <div 
+                                                    className="h-full bg-accent rounded-sm"
+                                                    style={{ width: `${item.level}%` }}
+                                                />
+                                            </div>
+                                        ) : (
+                                            <div className="font-mono text-[9px] font-bold opacity-40 uppercase flex items-center gap-1.5">
+                                                <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                                                STABLE_PROFICIENCY
+                                            </div>
+                                        )}
                                     </div>
                                 ))}
                             </div>
@@ -53,23 +65,23 @@ const Skills = () => {
             </section>
 
             <section>
-                <SectionHeader title="VERIFIED_CREDENTIALS" label="CERTIFICATION_LOG" />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <SectionHeader title="VERIFIED_CERTS" label="[CREDENTIALS]" />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {certifications.map((cert) => (
-                        <div key={cert.id} className="brutalist-card p-8 flex items-start gap-6 hover:bg-accent hover:text-white transition-colors group">
-                            <div className="bg-foreground text-background p-4 border-2 border-foreground group-hover:border-white">
-                                <Award size={24} />
+                        <div key={cert.id} className="soft-card p-6 flex items-start gap-5 bg-white group hover:bg-accent hover:text-white transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            <div className="w-10 h-10 rounded-xl bg-foreground text-background flex items-center justify-center shrink-0 border-2 border-foreground group-hover:border-white transition-colors shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                                <Award size={20} />
                             </div>
                             <div>
-                                <h3 className="font-heading font-black text-xl uppercase mb-2 leading-tight">{cert.title}</h3>
-                                <p className="font-mono text-xs font-bold opacity-60 mb-4 uppercase">{cert.issuer} // {cert.date}</p>
+                                <h3 className="font-heading font-black text-lg uppercase mb-1.5 leading-tight">{cert.title}</h3>
+                                <p className="font-mono text-[9px] font-bold opacity-60 mb-4 uppercase">{cert.issuer} // {cert.date}</p>
                                 <a 
                                     href={cert.link} 
                                     target="_blank" 
                                     rel="noopener noreferrer"
-                                    className="font-mono text-[10px] font-black uppercase border-b-2 border-current flex items-center gap-2 inline-flex"
+                                    className="soft-btn-ghost text-[9px] font-black uppercase px-3 py-1.5 border-2 border-current rounded-full inline-flex items-center gap-2 group-hover:bg-white group-hover:text-accent transition-all"
                                 >
-                                    VERIFY_CERT <ExternalLink size={12} />
+                                    VERIFY <ExternalLink size={10} />
                                 </a>
                             </div>
                         </div>

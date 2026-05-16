@@ -1,27 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Space+Grotesk:wght@700;900&family=IBM+Plex+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;700&family=Inter:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Brutalist Grid Theme ───────────────────────────────────────── */
+/* ─── Soft Brutalist Design System (Refined Scale) ──────────────── */
 @layer base {
   :root {
-    --background: #000000;
-    --foreground: #ffffff;
-    --accent: #FF4D00;
-    --border: #ffffff;
+    --background: #FDFBF7;
+    --foreground: #111111;
+    --accent: #22C55E;
+    --accent-dark: #166534;
+    --card-bg: #ffffff;
+    --border-color: #111111;
     --border-width: 2px;
-    --font-heading: 'Space Grotesk', sans-serif;
+    --shadow-offset: 4px;
+    --font-heading: 'Fredoka', sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
   }
 
-  .light {
-    --background: #ffffff;
-    --foreground: #000000;
-    --accent: #FF4D00;
-    --border: #000000;
-    --border-width: 3px;
+  .dark {
+    --background: #0D1117;
+    --foreground: #FDFBF7;
+    --accent: #22C55E;
+    --card-bg: #161B22;
+    --border-color: #FDFBF7;
   }
 
   body {
@@ -31,13 +34,11 @@
     @apply antialiased overflow-x-hidden;
   }
 
-  /* Grid background - Sharp & Solid */
-  .brutalist-grid-bg {
-    background-image: 
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 50px 50px;
-    opacity: 0.05;
+  /* Grid background - Finer Dot Pattern */
+  .soft-grid-bg {
+    background-image: radial-gradient(var(--foreground) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.03;
     position: fixed;
     inset: 0;
     z-index: -1;
@@ -45,69 +46,70 @@
 }
 
 @layer components {
-  /* Brutalist Container */
-  .brutalist-card {
-    background: var(--background);
-    border: var(--border-width) solid var(--border);
+  /* Soft Brutalist Card - Reduced Padding & Shadow */
+  .soft-card {
+    background: var(--card-bg);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--border-color);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     position: relative;
-    transition: transform 0.1s ease;
+    overflow: hidden;
   }
 
-  .brutalist-card:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 8px 8px 0px var(--accent);
+  .soft-card:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: calc(var(--shadow-offset) + 1px) calc(var(--shadow-offset) + 1px) 0px 0px var(--border-color);
   }
 
-  /* Big Impact Heading */
-  .brutalist-heading {
-    font-family: var(--font-heading);
-    font-weight: 900;
-    text-transform: uppercase;
-    line-height: 0.9;
-    letter-spacing: -0.05em;
-  }
-
-  /* Solid Button */
-  .brutalist-btn {
+  /* Soft Brutalist Button - Slimmer */
+  .soft-btn {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 16px 32px;
-    background: var(--foreground);
-    color: var(--background);
-    border: var(--border-width) solid var(--border);
-    font-family: var(--font-mono);
+    gap: 10px;
+    padding: 10px 22px;
+    background: var(--accent);
+    color: white;
+    border: var(--border-width) solid var(--border-color);
+    border-radius: 100px;
+    font-family: var(--font-heading);
     font-weight: 700;
     text-transform: uppercase;
-    transition: all 0.1s ease;
+    font-size: 0.875rem; /* text-sm */
+    box-shadow: 3px 3px 0px 0px var(--border-color);
+    transition: all 0.15s ease;
     cursor: pointer;
   }
 
-  .brutalist-btn:hover {
-    background: var(--accent);
-    color: white;
-    transform: translate(-4px, -4px);
-    box-shadow: 6px 6px 0px var(--foreground);
+  .soft-btn:hover {
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 4.5px 4.5px 0px 0px var(--border-color);
+    filter: brightness(1.1);
   }
 
-  .brutalist-btn-ghost {
-    background: transparent;
+  .soft-btn-ghost {
+    background: white;
     color: var(--foreground);
   }
 
-  .brutalist-btn-ghost:hover {
+  /* Cyber Metadata Corner - Adjusted Font */
+  .corner-tag {
     background: var(--foreground);
     color: var(--background);
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
+}
 
-  /* Page Transition - Sharp Cut */
-  .page-cut-enter {
-    clip-path: inset(0 0 100% 0);
-  }
-  .page-cut-enter-active {
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 0.4s steps(4);
-  }
+/* ─── Scramble Text Animation ───────────────────────────────────── */
+.scramble-text {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ─── Scrollbar ───────────────────────────────────────────────────── */
@@ -115,10 +117,6 @@
 ::-webkit-scrollbar-track { background: var(--background); }
 ::-webkit-scrollbar-thumb {
   background: var(--foreground);
-  border: 2px solid var(--background);
-}
-
-::selection {
-  background: var(--accent);
-  color: white;
+  border: 3px solid var(--background);
+  border-radius: 10px;
 }

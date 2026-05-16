@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Search, Github, ExternalLink, ArrowRight, Target, Lightbulb, TrendingUp } from 'lucide-react';
+import { Search, Github, ExternalLink, Target, Lightbulb, TrendingUp } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
-
-const ACCENT = '#FF4D00';
+import { ScrambleText } from '../components/Shared/ScrambleText';
 
 const SectionHeader = ({ title, label }) => (
-    <div className="mb-16 border-b-4 border-foreground pb-4">
-        <h2 className="brutalist-heading text-5xl sm:text-7xl">
-            {title}
+    <div className="mb-10">
+        <h2 className="font-heading font-black text-2xl sm:text-4xl text-foreground">
+            <ScrambleText text={title} />
         </h2>
         {label && (
-            <p className="font-mono text-xs uppercase font-bold mt-2 text-accent">
+            <p className="font-mono text-[10px] uppercase font-bold mt-1 text-accent">
                 {label}
             </p>
         )}
@@ -30,107 +28,84 @@ const Projects = () => {
     );
 
     return (
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-20">
-            {/* ── HEADER ─────────────────────────────────────── */}
-            <section className="mb-20">
-                <SectionHeader title="THE_PORTFOLIO" label="[03_PORTFOLIO]" />
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-12">
+            <section className="mb-12">
+                <SectionHeader title="THE_PORTFOLIO" label="[PROJECTS]" />
                 
-                {/* Search Bar */}
-                <div className="flex border-4 border-foreground overflow-hidden group">
-                    <div className="bg-foreground text-background p-4 flex items-center justify-center">
-                        <Search size={24} />
+                <div className="flex soft-card p-1.5 bg-white max-w-md">
+                    <div className="bg-accent text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        <Search size={18} />
                     </div>
                     <input
                         type="text"
-                        placeholder="SEARCH_BY_TECH_OR_TITLE..."
+                        placeholder="SEARCH..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full px-6 py-4 bg-background font-mono text-xl font-bold focus:outline-none placeholder:opacity-20"
+                        className="flex-1 px-4 bg-transparent font-mono text-sm font-bold focus:outline-none placeholder:opacity-20"
                     />
                 </div>
             </section>
 
-            {/* ── PROJECT LIST ──────────────────────────────── */}
-            <section className="space-y-12 pb-32">
+            <section className="space-y-8 pb-20">
                 {filtered.map((project, idx) => (
-                    <div key={project.id} className="brutalist-card grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-                        {/* ID Badge */}
-                        <div className="lg:col-span-1 bg-foreground text-background p-6 flex lg:flex-col items-center justify-center border-b-4 lg:border-b-0 lg:border-r-4 border-foreground font-mono text-2xl font-black">
+                    <div key={project.id} className="soft-card grid grid-cols-1 lg:grid-cols-12 overflow-hidden bg-white hover:translate-x-1 transition-transform">
+                        {/* ID Badge - Slimmer */}
+                        <div className="lg:col-span-1 bg-foreground text-background p-3 flex lg:flex-col items-center justify-center font-heading text-xl font-black">
                             {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
                         </div>
 
-                        {/* Content */}
-                        <div className="lg:col-span-11 p-8 sm:p-12">
-                            <div className="flex flex-wrap items-center gap-4 mb-6">
-                                <span className="bg-accent text-white px-3 py-1 font-mono text-xs font-black uppercase">
-                                    {project.status.replace('-', '_').toUpperCase()}
-                                </span>
-                                <h3 className="brutalist-heading text-4xl sm:text-5xl">{project.title}</h3>
+                        {/* Content - Compact */}
+                        <div className="lg:col-span-11 p-6 sm:p-8">
+                            <div className="flex flex-wrap items-center gap-2.5 mb-4">
+                                <div className="corner-tag bg-accent border-2 border-foreground shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] text-white text-[9px]">
+                                    {project.status.toUpperCase()}
+                                </div>
+                                <h3 className="font-heading text-2xl sm:text-3xl font-bold text-foreground">
+                                    <ScrambleText text={project.title.toUpperCase()} duration={600} />
+                                </h3>
                             </div>
 
-                            <p className="font-mono text-sm leading-relaxed opacity-70 mb-10 max-w-4xl">
+                            <p className="font-mono text-[11px] leading-relaxed opacity-70 mb-6 max-w-2xl">
                                 {project.description}
                             </p>
 
-                            {/* Problem/Solution Grid */}
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 border-y-4 border-foreground/10 py-10">
-                                <div>
-                                    <h4 className="font-mono text-xs font-black text-accent mb-3 uppercase flex items-center gap-2">
-                                        <Target size={14} /> PROBLEM
-                                    </h4>
-                                    <p className="font-mono text-[11px] opacity-60 leading-relaxed">{project.problem}</p>
-                                </div>
-                                <div>
-                                    <h4 className="font-mono text-xs font-black text-foreground mb-3 uppercase flex items-center gap-2">
-                                        <Lightbulb size={14} /> SOLUTION
-                                    </h4>
-                                    <p className="font-mono text-[11px] opacity-60 leading-relaxed">{project.solution}</p>
-                                </div>
-                                <div>
-                                    <h4 className="font-mono text-xs font-black text-[#00FF94] mb-3 uppercase flex items-center gap-2">
-                                        <TrendingUp size={14} /> OUTCOME
-                                    </h4>
-                                    <p className="font-mono text-[11px] opacity-60 leading-relaxed">{project.impact}</p>
-                                </div>
+                            {/* Problem/Solution Grid - Very Compact */}
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 border-y border-foreground/5 py-6">
+                                {[
+                                    { icon: Target, label: 'PROBLEM', text: project.problem, color: '#EF4444' },
+                                    { icon: Lightbulb, label: 'SOLUTION', text: project.solution, color: '#22C55E' },
+                                    { icon: TrendingUp, label: 'OUTCOME', text: project.impact, color: '#3B82F6' },
+                                ].map((item) => (
+                                    <div key={item.label}>
+                                        <div className="flex items-center gap-2 font-heading font-black text-sm mb-2" style={{ color: item.color }}>
+                                            <item.icon size={12} />
+                                            {item.label}
+                                        </div>
+                                        <p className="font-mono text-[10px] opacity-60 leading-tight">{item.text}</p>
+                                    </div>
+                                ))}
                             </div>
 
-                            <div className="flex flex-wrap justify-between items-end gap-8">
+                            <div className="flex flex-wrap justify-between items-center gap-6">
                                 <div className="flex flex-wrap gap-2">
                                     {project.tech.map(tag => (
-                                        <span key={tag} className="border-2 border-foreground px-3 py-1 font-mono text-[10px] font-black">
-                                            {tag}
+                                        <span key={tag} className="soft-card px-2.5 py-1 rounded-full font-mono text-[8px] font-black bg-white shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)]">
+                                            #{tag.toUpperCase()}
                                         </span>
                                     ))}
                                 </div>
-                                <div className="flex gap-6">
-                                    <a 
-                                        href={project.links?.github} 
-                                        target="_blank" 
-                                        rel="noopener noreferrer"
-                                        className="font-mono text-xs font-black uppercase flex items-center gap-2 border-b-2 border-foreground hover:border-accent transition-colors"
-                                    >
-                                        <Github size={18} /> CODE
+                                <div className="flex gap-4">
+                                    <a href={project.links?.github} target="_blank" rel="noopener noreferrer" className="font-heading font-black text-[11px] flex items-center gap-1.5 hover:text-accent transition-colors underline underline-offset-4 decoration-2">
+                                        GITHUB
                                     </a>
-                                    <a 
-                                        href={project.links?.demo} 
-                                        target="_blank" 
-                                        rel="noopener noreferrer"
-                                        className="font-mono text-xs font-black uppercase flex items-center gap-2 border-b-2 border-accent"
-                                        style={{ color: ACCENT }}
-                                    >
-                                        <ExternalLink size={18} /> LIVE_PREVIEW
+                                    <a href={project.links?.demo} target="_blank" rel="noopener noreferrer" className="soft-btn text-[9px] py-1.5 px-3">
+                                        LIVE_DEMO
                                     </a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 ))}
-
-                {filtered.length === 0 && (
-                    <div className="p-20 border-4 border-dashed border-foreground/20 text-center">
-                        <p className="font-mono text-xl font-bold opacity-30 uppercase">NO_RECORDS_FOUND_</p>
-                    </div>
-                )}
             </section>
         </div>
     );
