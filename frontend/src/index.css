@@ -1,407 +1,124 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Space+Grotesk:wght@700;900&family=IBM+Plex+Mono:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ─── HUD Theme CSS Variables ─────────────────────────────────────── */
+/* ─── Brutalist Grid Theme ───────────────────────────────────────── */
 @layer base {
-  /* Dark mode (Cyber-HUD) — default */
-  :root,
-  .dark {
-    /* shadcn HSL vars */
-    --background: 0 0% 0%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 4%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 0%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 183 100% 50%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 64%;
-    --accent: 183 100% 50%;
-    --accent-foreground: 0 0% 0%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 12%;
-    --input: 0 0% 12%;
-    --ring: 183 100% 50%;
-    --radius: 0rem;
-
-    /* HUD-specific tokens — Paper-HUD dark theme */
-    --page-bg: #050505;
-    --text-primary: #ffffff;
-    --text-secondary: #a0a0a0;
-    --text-muted: #505050;
-    --hud-accent: #FF4D00;
-    --hud-accent-rgb: 255, 77, 0;
-    --accent-glow: rgba(255, 77, 0, 0.15);
-    --border-color: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.25);
-    --card-bg: rgba(8, 8, 8, 0.6);
-    --tag-bg: rgba(255, 77, 0, 0.08);
-    --grid-line: rgba(255, 255, 255, 0.025);
-    --font-display: 'Space Grotesk', sans-serif;
+  :root {
+    --background: #000000;
+    --foreground: #ffffff;
+    --accent: #FF4D00;
+    --border: #ffffff;
+    --border-width: 2px;
+    --font-heading: 'Space Grotesk', sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
-    --card-shadow: none;
-    --card-hover-shadow: 0 0 30px rgba(255, 77, 0, 0.06);
-    --card-hover-translate: 0;
-    --card-border-width: 1px;
-    --scanline-color: rgba(255, 255, 255, 0.012);
-    --progress-fill: #FF4D00;
-    --progress-track: rgba(255, 255, 255, 0.06);
   }
 
-  /* Light mode (Graphite Paper) */
   .light {
-    /* shadcn HSL vars */
-    --background: 40 5% 88%;
-    --foreground: 0 0% 7%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 7%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 7%;
-    --primary: 0 0% 7%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 95%;
-    --secondary-foreground: 0 0% 7%;
-    --muted: 0 0% 92%;
-    --muted-foreground: 0 0% 53%;
-    --accent: 138 100% 50%;
-    --accent-foreground: 0 0% 7%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 7%;
-    --input: 0 0% 7%;
-    --ring: 138 100% 50%;
-    --radius: 0rem;
-
-    /* HUD-specific tokens */
-    --page-bg: #E5E4E2;
-    --text-primary: #111111;
-    --text-secondary: #444444;
-    --text-muted: #888888;
-    --hud-accent: #00FF41;
-    --hud-accent-rgb: 0, 255, 65;
-    --accent-glow: rgba(0, 255, 65, 0.2);
-    --border-color: #111111;
-    --border-strong: #111111;
-    --card-bg: #ffffff;
-    --tag-bg: rgba(0, 0, 0, 0.06);
-    --grid-line: rgba(17, 17, 17, 0.04);
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-    --card-shadow: 4px 4px 0px #111111;
-    --card-hover-shadow: 8px 8px 0px #111111;
-    --card-hover-translate: translate(-3px, -3px);
-    --card-border-width: 2px;
-    --scanline-color: rgba(0, 255, 65, 0.04);
-    --progress-fill: #111111;
-    --progress-track: rgba(0, 0, 0, 0.08);
-  }
-
-  * {
-    @apply border-border;
+    --background: #ffffff;
+    --foreground: #000000;
+    --accent: #FF4D00;
+    --border: #000000;
+    --border-width: 3px;
   }
 
   body {
-    background-color: var(--page-bg);
-    color: var(--text-primary);
-    transition: background-color 0.3s ease, color 0.3s ease;
-    @apply antialiased;
-  }
-
-  .dark body {
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: 'Inter', sans-serif;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    @apply antialiased overflow-x-hidden;
   }
 
-  .light body {
-    font-family: 'IBM Plex Mono', monospace;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-/* ─── HUD Card System ─────────────────────────────────────────────── */
-@layer components {
-  .hud-card {
-    background: var(--card-bg);
-    border: var(--card-border-width) solid var(--border-color);
-    box-shadow: var(--card-shadow);
-    transition: all 0.25s ease;
-    position: relative;
-  }
-
-  .dark .hud-card {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-
-  .hud-card-hover:hover {
-    box-shadow: var(--card-hover-shadow);
-    border-color: var(--border-strong);
-  }
-
-  .light .hud-card-hover:hover {
-    transform: var(--card-hover-translate);
-  }
-
-  /* Corner bracket decorations (dark mode only) */
-  .dark .hud-card::before,
-  .dark .hud-card::after {
-    content: '';
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    border-color: var(--hud-accent);
-    border-style: solid;
-    opacity: 0.9;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  .dark .hud-card::before {
-    top: -1px;
-    left: -1px;
-    border-width: 2px 0 0 2px;
-  }
-
-  .dark .hud-card::after {
-    bottom: -1px;
-    right: -1px;
-    border-width: 0 2px 2px 0;
-  }
-
-  /* Dot matrix text effect */
-  .hud-dot-matrix {
-    background: radial-gradient(circle, currentColor 35%, transparent 40%);
-    background-size: 8px 8px;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hud-dot-matrix-sm {
-    background: radial-gradient(circle, currentColor 40%, transparent 45%);
-    background-size: 4px 4px;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* HUD outline button */
-  .hud-btn-outline {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 32px;
-    border: 2px solid white;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    background: transparent;
-    color: white;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .hud-btn-outline::before {
-    content: '';
-    position: absolute;
-    top: -3px;
-    left: -3px;
-    width: 10px;
-    height: 10px;
-    border-top: 2px solid var(--hud-accent);
-    border-left: 2px solid var(--hud-accent);
-  }
-
-  .hud-btn-outline:hover {
-    background: white;
-    color: black;
-  }
-
-  /* HUD Grid background overlay */
-  .hud-grid-overlay {
+  /* Grid background - Sharp & Solid */
+  .brutalist-grid-bg {
+    background-image: 
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.05;
     position: fixed;
     inset: 0;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .dark .hud-grid-overlay {
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
-  .light .hud-grid-overlay {
-    background-image: radial-gradient(circle, rgba(17,17,17,0.07) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
-
-  /* HUD scanline sweep */
-  .hud-scanline {
-    position: fixed;
-    top: -150px;
-    left: 0;
-    width: 100%;
-    height: 150px;
-    background: linear-gradient(to bottom, transparent, var(--scanline-color), transparent);
-    pointer-events: none;
-    z-index: 1;
-    animation: hudScanline 8s linear infinite;
-  }
-
-  /* Tag / chip */
-  .hud-tag {
-    background: var(--tag-bg);
-    border: var(--card-border-width) solid var(--border-color);
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    padding: 2px 10px;
-  }
-
-  /* Accent label */
-  .hud-label {
-    color: var(--hud-accent);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-  }
-
-  /* Progress bar */
-  .hud-progress-track {
-    background: var(--progress-track);
-    border: 1px solid var(--border-color);
-    height: 6px;
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .dark .hud-progress-track {
-    height: 6px;
-  }
-
-  .light .hud-progress-track {
-    height: 10px;
-    border-width: 2px;
-  }
-
-  .hud-progress-fill {
-    background: var(--progress-fill);
-    height: 100%;
-    transition: width 1s ease;
-  }
-
-  .dark .hud-progress-fill {
-    box-shadow: 0 0 8px var(--hud-accent);
-  }
-
-  /* Blinking cursor */
-  .hud-cursor::after {
-    content: '_';
-    color: var(--hud-accent);
-    animation: hudBlink 1s step-end infinite;
-    margin-left: 4px;
-  }
-
-  /* Marquee ticker */
-  .hud-marquee {
-    overflow: hidden;
-    white-space: nowrap;
-    border-top: var(--card-border-width) solid var(--border-color);
-    border-bottom: var(--card-border-width) solid var(--border-color);
-    background: var(--card-bg);
-  }
-
-  .dark .hud-marquee {
-    backdrop-filter: blur(8px);
-  }
-
-  .hud-marquee-inner {
-    display: inline-block;
-    animation: hudMarquee 35s linear infinite;
-  }
-
-  /* Pulse ring */
-  .hud-pulse {
-    animation: hudPulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    z-index: -1;
   }
 }
 
-/* ─── Keyframe Animations ─────────────────────────────────────────── */
-@layer utilities {
-  @keyframes hudScanline {
-    from { transform: translateY(0); }
-    to   { transform: translateY(calc(100vh + 150px)); }
+@layer components {
+  /* Brutalist Container */
+  .brutalist-card {
+    background: var(--background);
+    border: var(--border-width) solid var(--border);
+    position: relative;
+    transition: transform 0.1s ease;
   }
 
-  @keyframes hudBlink {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0; }
+  .brutalist-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0px var(--accent);
   }
 
-  @keyframes hudMarquee {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+  /* Big Impact Heading */
+  .brutalist-heading {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
   }
 
-  @keyframes hudPulseRing {
-    0%, 100% { transform: scale(0.85); opacity: 0.4; }
-    50%       { transform: scale(1.15); opacity: 1; }
+  /* Solid Button */
+  .brutalist-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 32px;
+    background: var(--foreground);
+    color: var(--background);
+    border: var(--border-width) solid var(--border);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.1s ease;
+    cursor: pointer;
   }
 
-  @keyframes hudSpin {
-    to { transform: rotate(360deg); }
+  .brutalist-btn:hover {
+    background: var(--accent);
+    color: white;
+    transform: translate(-4px, -4px);
+    box-shadow: 6px 6px 0px var(--foreground);
   }
 
-  @keyframes hudSpinReverse {
-    to { transform: rotate(-360deg); }
+  .brutalist-btn-ghost {
+    background: transparent;
+    color: var(--foreground);
   }
 
-  /* Float animation for bg blobs */
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-20px); }
+  .brutalist-btn-ghost:hover {
+    background: var(--foreground);
+    color: var(--background);
   }
 
-  .animate-hud-pulse   { animation: hudPulseRing 2s cubic-bezier(0.4,0,0.6,1) infinite; }
-  .animate-hud-spin    { animation: hudSpin 3s linear infinite; }
-  .animate-hud-spin-r  { animation: hudSpinReverse 5s linear infinite; }
-  .animate-float       { animation: float 6s ease-in-out infinite; }
+  /* Page Transition - Sharp Cut */
+  .page-cut-enter {
+    clip-path: inset(0 0 100% 0);
+  }
+  .page-cut-enter-active {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.4s steps(4);
+  }
 }
 
 /* ─── Scrollbar ───────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--page-bg); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--background); }
 ::-webkit-scrollbar-thumb {
-  background: var(--hud-accent);
-  opacity: 0.4;
+  background: var(--foreground);
+  border: 2px solid var(--background);
 }
 
-/* ─── Selection ───────────────────────────────────────────────────── */
 ::selection {
-  background: var(--hud-accent);
-  color: var(--page-bg);
+  background: var(--accent);
+  color: white;
 }
-
-/* ─── Font display utility ────────────────────────────────────────── */
-.font-display { font-family: var(--font-display); }
-.font-hud-mono { font-family: var(--font-mono); }
