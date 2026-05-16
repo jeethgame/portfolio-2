@@ -4,27 +4,27 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Soft Brutalist Design System (Refined Scale) ──────────────── */
+/* ─── Bright Soft Brutalist Design System ──────────────────────── */
 @layer base {
   :root {
     --background: #FDFBF7;
     --foreground: #111111;
     --accent: #22C55E;
-    --accent-dark: #166534;
+    
+    /* Brighter Palette */
+    --clr-green: #22C55E;
+    --clr-blue: #3B82F6;
+    --clr-purple: #9333EA;
+    --clr-red: #EF4444;
+    --clr-amber: #F59E0B;
+    --clr-pink: #DB2777;
+    
     --card-bg: #ffffff;
     --border-color: #111111;
     --border-width: 2px;
     --shadow-offset: 4px;
     --font-heading: 'Fredoka', sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
-  }
-
-  .dark {
-    --background: #0D1117;
-    --foreground: #FDFBF7;
-    --accent: #22C55E;
-    --card-bg: #161B22;
-    --border-color: #FDFBF7;
   }
 
   body {
@@ -34,11 +34,10 @@
     @apply antialiased overflow-x-hidden;
   }
 
-  /* Grid background - Finer Dot Pattern */
   .soft-grid-bg {
     background-image: radial-gradient(var(--foreground) 1px, transparent 1px);
     background-size: 24px 24px;
-    opacity: 0.03;
+    opacity: 0.05;
     position: fixed;
     inset: 0;
     z-index: -1;
@@ -46,7 +45,7 @@
 }
 
 @layer components {
-  /* Soft Brutalist Card - Reduced Padding & Shadow */
+  /* Dynamic Colored Cards */
   .soft-card {
     background: var(--card-bg);
     border: var(--border-width) solid var(--border-color);
@@ -57,12 +56,25 @@
     overflow: hidden;
   }
 
-  .soft-card:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: calc(var(--shadow-offset) + 1px) calc(var(--shadow-offset) + 1px) 0px 0px var(--border-color);
-  }
+  /* Color Variations - Brighter Shadows */
+  .card-green { --border-color: #111111; box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px #22C55E; }
+  .card-blue { --border-color: #111111; box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px #3B82F6; }
+  .card-purple { --border-color: #111111; box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px #9333EA; }
+  .card-red { --border-color: #111111; box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px #EF4444; }
+  .card-amber { --border-color: #111111; box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px #F59E0B; }
 
-  /* Soft Brutalist Button - Slimmer */
+  .soft-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: calc(var(--shadow-offset) + 3px) calc(var(--shadow-offset) + 3px) 0px 0px var(--border-color);
+  }
+  
+  .card-green:hover { background-color: #DCFCE7; }
+  .card-blue:hover { background-color: #DBEAFE; }
+  .card-purple:hover { background-color: #F3E8FF; }
+  .card-red:hover { background-color: #FEE2E2; }
+  .card-amber:hover { background-color: #FEF9C3; }
+
+  /* Buttons - Fully Solid Colors */
   .soft-btn {
     display: inline-flex;
     align-items: center;
@@ -75,16 +87,22 @@
     font-family: var(--font-heading);
     font-weight: 700;
     text-transform: uppercase;
-    font-size: 0.875rem; /* text-sm */
+    font-size: 0.875rem;
     box-shadow: 3px 3px 0px 0px var(--border-color);
     transition: all 0.15s ease;
     cursor: pointer;
   }
 
+  .btn-blue { background: var(--clr-blue); }
+  .btn-green { background: var(--clr-green); }
+  .btn-purple { background: var(--clr-purple); }
+  .btn-red { background: var(--clr-red); }
+  .btn-amber { background: var(--clr-amber); }
+
   .soft-btn:hover {
     transform: translate(-1.5px, -1.5px);
     box-shadow: 4.5px 4.5px 0px 0px var(--border-color);
-    filter: brightness(1.1);
+    filter: saturate(1.2) brightness(1.1);
   }
 
   .soft-btn-ghost {
@@ -92,7 +110,6 @@
     color: var(--foreground);
   }
 
-  /* Cyber Metadata Corner - Adjusted Font */
   .corner-tag {
     background: var(--foreground);
     color: var(--background);
@@ -106,11 +123,12 @@
   }
 }
 
-/* ─── Scramble Text Animation ───────────────────────────────────── */
-.scramble-text {
-  display: inline-block;
-  font-variant-numeric: tabular-nums;
-}
+/* ─── Bright Gradients ─────────────────────────────────────────── */
+.bg-grad-green { background: linear-gradient(135deg, #BBF7D0 0%, #4ADE80 100%); }
+.bg-grad-blue { background: linear-gradient(135deg, #BFDBFE 0%, #60A5FA 100%); }
+.bg-grad-purple { background: linear-gradient(135deg, #E9D5FF 0%, #C084FC 100%); }
+.bg-grad-amber { background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 100%); }
+.bg-grad-pink { background: linear-gradient(135deg, #FBCFE8 0%, #F472B6 100%); }
 
 /* ─── Scrollbar ───────────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 10px; }
