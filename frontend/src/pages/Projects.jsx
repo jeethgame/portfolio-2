@@ -1,99 +1,223 @@
 import React, { useState } from 'react';
-import { Search } from 'lucide-react';
-import GlassCard from '../components/Shared/GlassCard';
-import BentoGrid from '../components/Shared/BentoGrid'; // Corrected import path
+import { motion } from 'framer-motion';
+import { Search, Github, ExternalLink, ArrowRight, Target, Lightbulb, TrendingUp } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { portfolioData } from '../mock/portfolioData';
+
+const ACCENT = '#FF4D00';
+
+const statusConfig = {
+    'coming-soon': { label: 'COMING_SOON', bg: 'rgba(255,77,0,0.08)', color: ACCENT, border: 'rgba(255,77,0,0.3)' },
+    'to-be-lived': { label: 'IN_PROGRESS', bg: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.5)', border: 'rgba(255,255,255,0.15)' },
+    live: { label: 'LIVE', bg: 'rgba(0,255,148,0.08)', color: '#00FF94', border: 'rgba(0,255,148,0.3)' },
+};
+
+const langMap = {
+    'Python': 'PYTHON', 'TensorFlow': 'TF', 'NLP': 'NLP', 'FastAPI': 'FASTAPI',
+    'Scikit-learn': 'SKLEARN', 'Pandas': 'PANDAS', 'Streamlit': 'STREAMLIT',
+    'OpenCV': 'CV2', 'YOLO': 'YOLO', 'PyTorch': 'TORCH', 'Plotly': 'PLOTLY',
+    'PostgreSQL': 'PGSQL',
+};
+
+const metricLabels = ['COMPLETION_LEVEL', 'STABILITY_INDEX', 'EFFICIENCY_SCORE', 'ENCRYPTION_STR'];
+const metricValues = [72, 55, 68, 88];
 
 const Projects = () => {
     const { projects } = portfolioData;
-    const [filter, setFilter] = useState('all');
     const [searchTerm, setSearchTerm] = useState('');
 
-    const filteredProjects = projects.filter(project => {
-        const matchesFilter = filter === 'all' || project.status === filter;
-        const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            project.description.toLowerCase().includes(searchTerm.toLowerCase());
-        return matchesFilter && matchesSearch;
-    });
+    const filtered = projects.filter(
+        (p) =>
+            p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            p.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            p.tech.some((t) => t.toLowerCase().includes(searchTerm.toLowerCase()))
+    );
 
     return (
-        <div className="min-h-screen py-20">
-            <div className="max-w-7xl mx-auto">
-                {/* Hero Section */}
-                <div className="text-center mb-16">
-                    <h1 className="text-5xl font-heading font-bold mb-6 text-white">
-                        <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-400">
-                            My Projects
-                        </span>
-                    </h1>
-                    <p className="text-xl text-gray-400 max-w-3xl mx-auto mb-8 font-sans">
-                        A showcase of innovative projects I'm working on. Each project represents my passion for solving real-world problems through technology.
-                    </p>
+        <div className="text-white pt-16">
 
-                    {/* Search and Filter */}
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-md mx-auto">
-                        <div className="relative flex-1 w-full">
-                            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
-                            <input
-                                type="text"
-                                placeholder="Search projects..."
-                                value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
-                                className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-400 focus:border-cyan-400/50 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all duration-300 font-sans"
-                            />
-                        </div>
-                        <div className="flex space-x-2">
-                            {/* Simple toggle buttons using standard Tailwind for now to match new theme */}
-                            {['all', 'coming-soon', 'to-be-lived'].map((stat) => (
-                                <button
-                                    key={stat}
-                                    onClick={() => setFilter(stat)}
-                                    className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${filter === stat
-                                            ? 'bg-electric-indigo text-white'
-                                            : 'bg-white/5 text-gray-400 hover:bg-white/10'
-                                        }`}
-                                >
-                                    {stat.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
-                                </button>
-                            ))}
-                        </div>
+            {/* ── Header ─────────────────────────────────────── */}
+            <section className="max-w-7xl mx-auto px-5 sm:px-8 py-20">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+                    <div className="flex items-baseline gap-4 mb-2">
+                        <span className="font-mono text-xl font-bold" style={{ color: ACCENT }}>● 🔒</span>
+                        <h1 className="font-heading font-black text-4xl sm:text-5xl uppercase tracking-tight">
+                            DEPLOYED_MODULES
+                        </h1>
                     </div>
+                    <p className="font-mono text-[10px] uppercase tracking-widest text-white/30 ml-9 mb-12">
+                        // ACTIVE_PROJECTS
+                    </p>
+                </motion.div>
+
+                {/* HUD Search bar */}
+                <div
+                    className="relative max-w-xl"
+                    style={{ border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(8,8,8,0.5)' }}
+                >
+                    <span
+                        className="absolute pointer-events-none"
+                        style={{ top: '-1px', left: '-1px', width: '12px', height: '12px', borderTop: `2px solid ${ACCENT}`, borderLeft: `2px solid ${ACCENT}` }}
+                    />
+                    <Search
+                        size={14}
+                        className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30"
+                    />
+                    <input
+                        type="text"
+                        placeholder="SEARCH_MODULES..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="w-full pl-10 pr-4 py-3 bg-transparent font-mono text-xs uppercase tracking-widest text-white placeholder-white/20 focus:outline-none"
+                    />
                 </div>
+            </section>
 
-                {/* Project Stats */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-                    <GlassCard hoverEffect={true} className="text-center p-6 bg-white/5">
-                        <div className="text-3xl font-bold text-cyan-400 mb-2 font-heading">{projects.length}</div>
-                        <div className="text-gray-300 font-sans">Total Projects</div>
-                    </GlassCard>
+            {/* ── Project cards ──────────────────────────────── */}
+            <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-24 space-y-8">
+                {filtered.map((project, idx) => {
+                    const status = statusConfig[project.status] || statusConfig['coming-soon'];
+                    const lang = project.tech.slice(0, 2).map((t) => langMap[t] || t).join(' / ');
+                    const metric = metricLabels[idx % metricLabels.length];
+                    const value = metricValues[idx % metricValues.length];
 
-                    <GlassCard hoverEffect={true} className="text-center p-6 bg-white/5">
-                        <div className="text-3xl font-bold text-yellow-400 mb-2 font-heading">
-                            {projects.filter(p => p.status === 'coming-soon').length}
-                        </div>
-                        <div className="text-gray-300 font-sans">Coming Soon</div>
-                    </GlassCard>
+                    return (
+                        <motion.div
+                            key={project.id}
+                            initial={{ opacity: 0, y: 24 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: idx * 0.08 }}
+                            className="relative group transition-all duration-300 hover:border-white/20"
+                            style={{
+                                border: '1px solid rgba(255,255,255,0.1)',
+                                background: 'rgba(8,8,8,0.55)',
+                            }}
+                        >
+                            {/* Orange bracket */}
+                            <span
+                                className="absolute pointer-events-none"
+                                style={{ top: '-1px', left: '-1px', width: '16px', height: '16px', borderTop: `2px solid ${ACCENT}`, borderLeft: `2px solid ${ACCENT}` }}
+                            />
+                            {/* Access key badge */}
+                            <span
+                                className="absolute top-4 right-4 font-mono text-[9px] text-white/20 group-hover:text-white/50 transition-colors"
+                            >
+                                [MODULE_ACCESS_KEY: 0x{(project.id * 0xFD91).toString(16).toUpperCase().padStart(4, '0')}]
+                            </span>
 
-                    <GlassCard hoverEffect={true} className="text-center p-6 bg-white/5">
-                        <div className="text-3xl font-bold text-blue-400 mb-2 font-heading">
-                            {projects.filter(p => p.status === 'to-be-lived').length}
-                        </div>
-                        <div className="text-gray-300 font-sans">To Be Lived</div>
-                    </GlassCard>
-                </div>
+                            <div className="grid grid-cols-12 p-8 gap-8 items-start">
+                                {/* Project thumbnail */}
+                                <div className="col-span-12 lg:col-span-3">
+                                    <div
+                                        className="aspect-video flex items-center justify-center text-5xl"
+                                        style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,77,0,0.04)' }}
+                                    >
+                                        <span style={{ filter: 'grayscale(1) opacity(0.6)' }}>🚀</span>
+                                    </div>
+                                </div>
 
-                {/* Projects Grid using BentoGrid */}
-                <BentoGrid projects={filteredProjects} />
+                                {/* Info */}
+                                <div className="col-span-12 lg:col-span-9 space-y-6">
+                                    {/* Title row */}
+                                    <div className="flex flex-wrap items-center gap-3">
+                                        <span
+                                            className="font-mono text-[9px] px-2 py-0.5 font-bold"
+                                            style={{ background: `${status.bg}`, border: `1px solid ${status.border}`, color: status.color }}
+                                        >
+                                            {status.label}
+                                        </span>
+                                        <span className="font-mono text-[9px] bg-white text-black px-2 py-0.5 font-bold">
+                                            MOD_0{project.id}
+                                        </span>
+                                        <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
+                                            {project.title}
+                                        </h2>
+                                        <span className="font-mono text-[9px] text-white/30 ml-auto">{lang}</span>
+                                    </div>
 
-                {/* No Results */}
-                {filteredProjects.length === 0 && (
-                    <div className="text-center py-12">
-                        <div className="text-6xl mb-4 opacity-50">🔍</div>
-                        <h3 className="text-xl font-semibold text-gray-400 mb-2 font-heading">No projects found</h3>
-                        <p className="text-gray-500 font-sans">Try adjusting your search or filter criteria.</p>
+                                    <p className="font-mono text-xs text-white/45 leading-relaxed max-w-2xl">
+                                        {project.description}
+                                    </p>
+
+                                    {/* PSI grid */}
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                                        {[
+                                            { Icon: Target, label: 'PROBLEM', text: project.problem, color: ACCENT },
+                                            { Icon: Lightbulb, label: 'SOLUTION', text: project.solution, color: 'rgba(255,255,255,0.8)' },
+                                            { Icon: TrendingUp, label: 'OUTCOME', text: project.impact, color: '#00FF94' },
+                                        ].map(({ Icon, label, text, color }) => (
+                                            <div key={label}>
+                                                <div className="flex items-center gap-2 font-mono text-[9px] font-bold mb-2" style={{ color }}>
+                                                    <Icon size={12} /> {label}
+                                                </div>
+                                                <p className="font-mono text-[10px] text-white/35 leading-relaxed">{text}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    {/* Tech tags */}
+                                    <div className="flex flex-wrap gap-2">
+                                        {project.tech.map((tag) => (
+                                            <span
+                                                key={tag}
+                                                className="font-mono text-[9px] uppercase tracking-wider text-white/40 px-3 py-1"
+                                                style={{ border: '1px solid rgba(255,255,255,0.1)' }}
+                                            >
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+
+                                    {/* Progress + CTA */}
+                                    <div className="flex items-center gap-8 flex-wrap pt-2">
+                                        <div className="flex-1 min-w-[180px]">
+                                            <div className="flex justify-between font-mono text-[9px] text-white/30 mb-2">
+                                                <span>{metric}</span>
+                                                <span>{value}%</span>
+                                            </div>
+                                            <div className="h-[2px] w-full" style={{ background: 'rgba(255,255,255,0.06)' }}>
+                                                <motion.div
+                                                    className="h-full"
+                                                    style={{ background: ACCENT, boxShadow: `0 0 8px rgba(255,77,0,0.5)` }}
+                                                    initial={{ width: 0 }}
+                                                    whileInView={{ width: `${value}%` }}
+                                                    viewport={{ once: true }}
+                                                    transition={{ duration: 1.2, ease: 'easeOut' }}
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div className="flex gap-4">
+                                            <button
+                                                onClick={() => window.open(project.links?.github, '_blank')}
+                                                className="font-mono text-[10px] font-bold flex items-center gap-2 text-white/50 hover:text-white transition-colors"
+                                            >
+                                                <Github size={14} /> VIEW_CODE ↗
+                                            </button>
+                                            <button
+                                                onClick={() => window.open(project.links?.demo, '_blank')}
+                                                className="font-mono text-[10px] font-bold flex items-center gap-2 transition-colors"
+                                                style={{ color: ACCENT }}
+                                            >
+                                                <ExternalLink size={14} /> LIVE_DEMO ↗
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </motion.div>
+                    );
+                })}
+
+                {filtered.length === 0 && (
+                    <div className="text-center py-20">
+                        <p className="font-mono text-xs text-white/20 uppercase tracking-widest">
+                            // NO_MODULES_MATCH_QUERY — REFINE_SEARCH_PARAMETERS
+                        </p>
                     </div>
                 )}
-            </div>
+            </section>
         </div>
     );
 };

@@ -1,46 +1,56 @@
-import React, { useEffect } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import React from 'react';
 
+/**
+ * AnimatedBackground — Paper-HUD dark theme overlays:
+ *  • Moving CRT scanline
+ *  • Subtle film-grain static
+ *  • Technical dot-grid backdrop
+ *  • Faint vertical accent lines
+ */
 const AnimatedBackground = () => {
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
-
-    const springConfig = { damping: 25, stiffness: 700 };
-    const springX = useSpring(mouseX, springConfig);
-    const springY = useSpring(mouseY, springConfig);
-
-    useEffect(() => {
-        const handleMouseMove = (e) => {
-            // Normalize coordinates centered on screen
-            const { innerWidth, innerHeight } = window;
-            mouseX.set(e.clientX - innerWidth / 2);
-            mouseY.set(e.clientY - innerHeight / 2);
-        };
-
-        window.addEventListener('mousemove', handleMouseMove);
-        return () => window.removeEventListener('mousemove', handleMouseMove);
-    }, [mouseX, mouseY]);
-
     return (
-        <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-            {/* Ambient background glow */}
-            <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-electric-indigo/20 blur-[120px] mix-blend-screen animate-pulse" />
-            <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-purple-900/20 blur-[120px] mix-blend-screen animate-pulse delay-1000" />
-
-            {/* Mouse following radial gradient */}
-            <motion.div
-                className="absolute top-1/2 left-1/2 w-[600px] h-[600px] rounded-full bg-cyan-500/10 blur-[100px] mix-blend-screen"
+        <>
+            {/* Moving scanline */}
+            <div
+                className="fixed top-0 left-0 w-full pointer-events-none z-[90]"
                 style={{
-                    x: springX,
-                    y: springY,
-                    translateX: '-50%',
-                    translateY: '-50%',
+                    height: '120px',
+                    background: 'linear-gradient(to bottom, transparent, rgba(255,255,255,0.014), transparent)',
+                    animation: 'hudScanline 8s linear infinite',
                 }}
             />
 
-            {/* Mesh grid overlay - very subtle */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)]" />
-        </div>
+            {/* Film-grain static noise */}
+            <div
+                className="fixed inset-0 pointer-events-none z-[89]"
+                style={{
+                    opacity: 0.035,
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+                    backgroundRepeat: 'repeat',
+                    backgroundSize: '256px 256px',
+                }}
+            />
+
+            {/* Technical dot grid */}
+            <div
+                className="fixed inset-0 pointer-events-none z-0"
+                style={{
+                    backgroundImage:
+                        'radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px)',
+                    backgroundSize: '32px 32px',
+                }}
+            />
+
+            {/* Faint vertical guide lines */}
+            <div
+                className="fixed top-0 bottom-0 pointer-events-none z-0"
+                style={{ left: '10%', width: '1px', background: 'rgba(255,255,255,0.02)' }}
+            />
+            <div
+                className="fixed top-0 bottom-0 pointer-events-none z-0"
+                style={{ right: '10%', width: '1px', background: 'rgba(255,255,255,0.02)' }}
+            />
+        </>
     );
 };
 

@@ -1,226 +1,481 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Download, Mail, ArrowRight, Sparkles, Code, Brain, Cloud, Sun, Moon, Github, Globe } from 'lucide-react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import GlassCard from '../components/UI/GlassCard';
-import Button3D from '../components/UI/Button3D';
-import AnimatedText from '../components/UI/AnimatedText';
-import TechStackOrbit from '../components/Shared/TechStackOrbit';
-import ProjectFlipCard from '../components/Shared/ProjectFlipCard'; // Reuse for Featured Project
+import { motion } from 'framer-motion';
+import { ArrowRight, Download, Github, Linkedin, Mail, Code2, Cpu, Binary, Database, Layout } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
 
-// Staggered Text Component
-const StaggeredText = ({ text, className = "" }) => {
-    const words = text.split(" ");
-    return (
-        <div className={`overflow-hidden flex flex-wrap gap-x-3 gap-y-1 justify-center ${className}`}>
-            {words.map((word, i) => (
-                <motion.span
-                    key={i}
-                    initial={{ y: 40, opacity: 0 }}
-                    whileInView={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.6, delay: i * 0.1, ease: [0.2, 0.65, 0.3, 0.9] }}
-                    viewport={{ once: true }}
-                    className="inline-block"
-                >
-                    {word}
-                </motion.span>
-            ))}
-        </div>
+const ACCENT = '#FF4D00';
+
+/* ── Reusable HUD Button ─────────────────────────────────────────── */
+const HudBtn = ({ children, to, href, onClick, ghost = false, className = '' }) => {
+    const base = [
+        'relative inline-flex items-center gap-2.5 px-7 py-3',
+        'font-mono text-[11px] uppercase tracking-[0.15em] font-semibold',
+        'transition-all duration-200 cursor-pointer select-none border-2',
+        ghost
+            ? 'border-white/20 text-white/50 hover:border-white/60 hover:text-white'
+            : 'border-white text-white hover:bg-white hover:text-black',
+        className,
+    ].join(' ');
+
+    const corner = (
+        <span
+            className="absolute pointer-events-none"
+            style={{
+                top: '-3px', left: '-3px', width: '10px', height: '10px',
+                borderTop: `2px solid ${ACCENT}`, borderLeft: `2px solid ${ACCENT}`,
+            }}
+        />
     );
+
+    if (to) return <Link to={to} className={base}>{corner}{children}</Link>;
+    if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={base}>{corner}{children}</a>;
+    return <button onClick={onClick} className={base}>{corner}{children}</button>;
 };
 
+/* ── Section header with orange bullet ──────────────────────────── */
+const SectionHeader = ({ title, label, counter }) => (
+    <div className="mb-14">
+        <div className="flex items-baseline gap-4 flex-wrap">
+            <span className="font-mono text-xl font-bold" style={{ color: ACCENT }}>● {'>'}</span>
+            <h2 className="font-heading font-black text-4xl sm:text-5xl uppercase tracking-tight text-white">
+                {title}
+            </h2>
+            {counter && (
+                <span className="font-mono text-[10px] text-white/20 ml-auto hidden sm:block">{counter}</span>
+            )}
+        </div>
+        {label && (
+            <p className="font-mono text-[10px] uppercase tracking-widest text-white/30 mt-1 ml-9">
+                {label}
+            </p>
+        )}
+    </div>
+);
+
+/* ── Project module card ─────────────────────────────────────────── */
+const ModuleCard = ({ id, lang, name, desc, metric, value, delay }) => (
+    <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay }}
+        className="relative p-8 border border-white/10 bg-[#080808]/60 hover:border-white/25 transition-all duration-400 group flex flex-col"
+        style={{ minHeight: '280px' }}
+    >
+        {/* Orange bracket TL */}
+        <span
+            className="absolute pointer-events-none"
+            style={{
+                top: '-1px', left: '-1px', width: '16px', height: '16px',
+                borderTop: `2px solid ${ACCENT}`, borderLeft: `2px solid ${ACCENT}`,
+            }}
+        />
+
+        <div className="flex justify-between items-start mb-6">
+            <span className="font-mono text-[9px] bg-white text-black px-2 py-0.5 font-bold">{id}</span>
+            <span className="font-mono text-[9px] text-white/30">{lang}</span>
+        </div>
+
+        <h3 className="font-heading text-2xl font-bold text-white mb-4 leading-tight group-hover:text-[#FF4D00] transition-colors duration-300">
+            {name}
+        </h3>
+
+        <p className="font-mono text-xs text-white/40 leading-relaxed mb-auto pb-8">{desc}</p>
+
+        <div>
+            <div className="flex justify-between font-mono text-[9px] text-white/30 mb-2">
+                <span>{metric}</span>
+                <span>{value}%</span>
+            </div>
+            <div className="h-[2px] w-full" style={{ background: 'rgba(255,255,255,0.06)' }}>
+                <motion.div
+                    className="h-full"
+                    style={{ background: ACCENT, boxShadow: `0 0 8px rgba(255,77,0,0.5)` }}
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${value}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1.2, delay: delay + 0.4, ease: 'easeOut' }}
+                />
+            </div>
+        </div>
+    </motion.div>
+);
+
+/* ── Main Home component ─────────────────────────────────────────── */
 const Home = () => {
-    const { personal, projects } = portfolioData; // Get projects from data
-    const featuredProject = projects[0]; // Use first project as featured
-    const heroRef = useRef(null);
-    const { scrollY } = useScroll();
+    const { personal, projects, socialLinks } = portfolioData;
 
-    // Parallax & Opacity effects
-    const opacityFade = useTransform(scrollY, [0, 300], [1, 0]);
-    const heroY = useTransform(scrollY, [0, 500], [0, 150]);
+    const modules = projects.slice(0, 3).map((p, i) => ({
+        id: `SYS_0${i + 1}`,
+        lang: p.tech.slice(0, 2).join(' / ').toUpperCase(),
+        name: p.title.replace(/\s+/g, '_').toUpperCase(),
+        desc: p.description,
+        metric: ['COMPLETION', 'STABILITY', 'EFFICIENCY'][i],
+        value: [72, 55, 68][i],
+    }));
 
-    // Greeting Logic
-    const [greeting, setGreeting] = useState({ text: 'Welcome', icon: <Sparkles size={16} /> });
-    useEffect(() => {
-        const updateGreeting = () => {
-            const now = new Date();
-            // Chennai Time (UTC+5:30)
-            const chennaiTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
-            const chennaiHour = chennaiTime.getHours();
-            const timeString = chennaiTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-
-            let text = 'Good Morning';
-            if (chennaiHour >= 12) text = 'Good Afternoon';
-            if (chennaiHour >= 18) text = 'Good Evening';
-
-            setGreeting({
-                text: `${text} from Chennai! It's ${timeString}.`,
-                icon: chennaiHour < 18 && chennaiHour > 6 ? <Sun size={14} className="text-yellow-400" /> : <Moon size={14} className="text-purple-400" />
-            });
-        };
-        updateGreeting();
-        const interval = setInterval(updateGreeting, 60000);
-        return () => clearInterval(interval);
-    }, []);
+    const socials = [
+        { label: 'GITHUB', val: '@Prajeeth-12', href: socialLinks.github, Icon: Github },
+        { label: 'LINKEDIN', val: '/in/prajeeth-h', href: socialLinks.linkedin, Icon: Linkedin },
+        { label: 'LEETCODE', val: '/Prajeeth-12', href: socialLinks.leetcode, Icon: Code2 },
+        { label: 'EMAIL', val: personal.email, href: `mailto:${personal.email}`, Icon: Mail },
+    ];
 
     return (
-        <div className="min-h-screen relative">
-            {/* Hero Section */}
-            <section className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
-                <motion.div
-                    ref={heroRef}
-                    style={{ opacity: opacityFade, y: heroY }}
-                    className="max-w-4xl w-full mx-auto text-center z-10 flex flex-col items-center"
-                >
-                    {/* Status Badge */}
+        <div className="text-white">
+
+            {/* ════════════════════════════════════════════════
+                HERO
+            ════════════════════════════════════════════════ */}
+            <section className="min-h-[92vh] max-w-7xl mx-auto px-5 sm:px-8 flex items-center pt-16">
+                <div className="grid grid-cols-12 gap-8 w-full items-center">
+
+                    {/* Left: Dot-matrix title */}
                     <motion.div
-                        initial={{ opacity: 0, y: -20 }}
+                        initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.5 }}
-                        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-md mb-8 hover:bg-emerald-500/20 transition-colors cursor-default"
+                        transition={{ duration: 0.7 }}
+                        className="col-span-12 lg:col-span-7 space-y-8"
                     >
-                        <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                        </span>
-                        <span className="text-xs font-medium text-emerald-400 tracking-wider uppercase">Available for Internships</span>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.5em] text-white/25">
+                            {'[ SESSION_INIT_' + new Date().getFullYear() + '.' + String(new Date().getMonth() + 1).padStart(2, '0') + '.' + String(new Date().getDate()).padStart(2, '0') + ' ]'}
+                        </p>
+
+                        <div>
+                            <h1
+                                className="font-heading font-bold uppercase tracking-tight leading-[0.82]"
+                                style={{
+                                    fontSize: 'clamp(4.5rem, 12vw, 8.5rem)',
+                                    background: 'radial-gradient(circle, #ffffff 35%, transparent 40%)',
+                                    backgroundSize: '8px 8px',
+                                    WebkitBackgroundClip: 'text',
+                                    WebkitTextFillColor: 'transparent',
+                                    backgroundClip: 'text',
+                                    filter: 'drop-shadow(0 0 48px rgba(255,255,255,0.08))',
+                                }}
+                            >
+                                PRAJEETH
+                            </h1>
+
+                            <p
+                                className="font-heading text-lg sm:text-2xl font-bold tracking-[0.35em] mt-3 uppercase"
+                                style={{ color: ACCENT }}
+                            >
+                                AI &amp; ML ENGINEER
+                            </p>
+                        </div>
+
+                        <p className="font-mono text-sm text-white/38 max-w-md leading-relaxed tracking-wider">
+                            BUILDING INTELLIGENT SYSTEMS THAT DEFY GRAVITY.
+                            <br />
+                            <span className="text-white/18 mt-3 block">. . .</span>
+                        </p>
+
+                        <div className="flex flex-wrap gap-4 pt-1">
+                            <HudBtn to="/projects">
+                                ENTER_SYSTEM <ArrowRight size={14} />
+                            </HudBtn>
+                            <HudBtn href={personal.resumeUrl} ghost>
+                                <Download size={13} /> DOWNLOAD_RESUME
+                            </HudBtn>
+                        </div>
                     </motion.div>
 
-                    {/* Staggered Heading */}
-                    <div className="mb-6">
-                        <StaggeredText
-                            text="Prajeeth H"
-                            className="text-5xl sm:text-7xl md:text-8xl font-bold font-display tracking-tight text-white mb-2"
-                        />
-                        <motion.h2
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.8 }}
-                            className="text-2xl sm:text-3xl md:text-4xl font-semibold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"
-                        >
-                            AI/ML Engineer & Full Stack Dev
-                        </motion.h2>
-                    </div>
-
-                    {/* Contextual Greeting */}
+                    {/* Right: Profile card */}
                     <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 1.2 }}
-                        className="flex items-center gap-2 text-sm text-gray-400 mb-8 font-mono bg-white/5 px-4 py-2 rounded-lg border border-white/5"
+                        initial={{ opacity: 0, x: 30 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.7, delay: 0.18 }}
+                        className="col-span-12 lg:col-span-5 flex justify-center lg:justify-end"
                     >
-                        {greeting.icon}
-                        <span>{greeting.text}</span>
-                    </motion.div>
+                        <div
+                            className="relative w-full max-w-[360px] p-3 group"
+                            style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(8px)' }}
+                        >
+                            {/* HUD corner brackets */}
+                            <span className="absolute -top-px -left-px w-6 h-6" style={{ borderTop: '2px solid white', borderLeft: '2px solid white' }} />
+                            <span className="absolute -bottom-px -right-px w-6 h-6" style={{ borderBottom: '2px solid white', borderRight: '2px solid white' }} />
 
-                    {/* Magnetic Buttons */}
+                            {/* Header bar */}
+                            <div className="flex justify-between items-center mb-3 px-2">
+                                <span className="font-mono text-[9px] text-white/30 uppercase tracking-widest">
+                                    [ENTITY_PROFILE]
+                                </span>
+                                <div className="flex items-center gap-1.5">
+                                    <span
+                                        className="w-1.5 h-1.5 rounded-full animate-pulse"
+                                        style={{ background: '#00FF94' }}
+                                    />
+                                    <span className="font-mono text-[9px] font-bold text-[#00FF94]">LIVE_FEED</span>
+                                </div>
+                            </div>
+
+                            {/* Image */}
+                            <div
+                                className="aspect-[4/5] overflow-hidden relative group-hover:brightness-100 transition-all duration-500"
+                                style={{ filter: 'grayscale(1) contrast(1.1)', border: '1px solid rgba(255,255,255,0.06)' }}
+                            >
+                                <img
+                                    src="https://i.pravatar.cc/480?u=prajeeth_h_2026"
+                                    alt={personal.name}
+                                    className="w-full h-full object-cover"
+                                    loading="lazy"
+                                />
+                                <div
+                                    className="absolute inset-0 pointer-events-none"
+                                    style={{
+                                        background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%)',
+                                    }}
+                                />
+                                {/* Halftone dot overlay */}
+                                <div
+                                    className="absolute inset-0 pointer-events-none opacity-[0.14]"
+                                    style={{
+                                        backgroundImage: 'radial-gradient(#000 1px, transparent 1px)',
+                                        backgroundSize: '4px 4px',
+                                    }}
+                                />
+                                <div className="absolute top-3 left-3 font-mono text-[8px] bg-black text-white px-2 py-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    REC_ID: PJ2026
+                                </div>
+                            </div>
+
+                            {/* Info footer */}
+                            <div className="px-2 pt-4 pb-2">
+                                <h3 className="font-heading text-xl font-bold text-white">{personal.name}</h3>
+                                <p
+                                    className="font-mono text-[10px] font-bold uppercase tracking-widest mt-0.5"
+                                    style={{ color: ACCENT }}
+                                >
+                                    {personal.title.split('|')[0].trim()}
+                                </p>
+                                <div
+                                    className="grid grid-cols-2 gap-3 mt-4 pt-4"
+                                    style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
+                                >
+                                    <div>
+                                        <p className="font-mono text-[8px] text-white/28 uppercase mb-1">DESIGNATION</p>
+                                        <p className="font-mono text-[10px] text-white font-bold uppercase">ML_ENGINEER</p>
+                                    </div>
+                                    <div>
+                                        <p className="font-mono text-[8px] text-white/28 uppercase mb-1">STATUS</p>
+                                        <div className="flex items-center gap-1.5">
+                                            <span className="w-1.5 h-1.5 rounded-full bg-[#00FF94] animate-pulse" />
+                                            <p className="font-mono text-[10px] text-[#00FF94] font-bold">AVAILABLE</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </motion.div>
+                </div>
+            </section>
+
+            {/* ════════════════════════════════════════════════
+                ROOT_ACCESS — About manifesto
+            ════════════════════════════════════════════════ */}
+            <section
+                className="max-w-7xl mx-auto px-5 sm:px-8 py-24"
+                style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
+            >
+                <SectionHeader title="ROOT_ACCESS" label="// IDENTITY_MANIFEST" />
+
+                <div className="grid grid-cols-12 gap-10 items-start">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 1 }}
-                        className="flex flex-wrap justify-center gap-4"
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="col-span-12 lg:col-span-5"
                     >
-                        <Button3D onClick={() => window.open(personal.resumeUrl, '_blank')}>
-                            <Download size={18} className="mr-2" />
-                            Download Resume
-                        </Button3D>
-                        <Link to="/contact">
-                            <Button3D variant="outline">
-                                <Mail size={18} className="mr-2" />
-                                Contact Me
-                            </Button3D>
-                        </Link>
+                        <h3 className="font-heading text-3xl sm:text-4xl font-black text-white leading-tight">
+                            BUILDING INTELLIGENT<br />SYSTEMS THAT{' '}
+                            <em className="not-italic" style={{ color: ACCENT }}>DEFY LIMITS.</em>
+                        </h3>
+                        <p className="font-mono text-[10px] text-white/20 mt-10">// ENGINEERING THE FUTURE WITH AI</p>
                     </motion.div>
-                </motion.div>
 
-                {/* Decorative Background Elements */}
-                <div className="absolute inset-0 pointer-events-none">
-                    <div className="absolute top-1/4 left-10 w-64 h-64 bg-cyan-500/10 rounded-full blur-[100px] animate-pulse" />
-                    <div className="absolute bottom-1/4 right-10 w-64 h-64 bg-purple-500/10 rounded-full blur-[100px] animate-pulse delay-1000" />
+                    <div className="col-span-12 lg:col-span-7 space-y-12">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                            {[
+                                {
+                                    num: '01', slug: 'PHILOSOPHY', title: 'PRECISION_FIRST',
+                                    body: 'Every model, every system, every line of code is built with precision. I believe in clean architecture that prioritizes performance, scalability, and user sovereignty.',
+                                },
+                                {
+                                    num: '02', slug: 'EXECUTION', title: 'ML_DRIVEN',
+                                    body: 'AI and machine learning are not buzzwords — they are tools. I engineer them into practical applications that solve real, measurable business problems.',
+                                },
+                            ].map((card, i) => (
+                                <motion.div
+                                    key={card.num}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                                >
+                                    <p className="font-mono text-[9px] tracking-widest mb-3" style={{ color: ACCENT }}>
+                                        {card.num} // {card.slug}
+                                    </p>
+                                    <h4
+                                        className="font-heading font-bold text-lg text-white mb-3"
+                                        style={{
+                                            background: 'radial-gradient(circle, #ffffff 40%, transparent 45%)',
+                                            backgroundSize: '4px 4px',
+                                            WebkitBackgroundClip: 'text',
+                                            WebkitTextFillColor: 'transparent',
+                                            backgroundClip: 'text',
+                                        }}
+                                    >
+                                        {card.title}
+                                    </h4>
+                                    <p className="font-mono text-xs text-white/40 leading-relaxed">{card.body}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+
+                        <div className="flex flex-wrap gap-4 pt-2">
+                            <HudBtn to="/about">
+                                [ ACCESS_FULL_PROFILE ] <ArrowRight size={12} />
+                            </HudBtn>
+                            <HudBtn href={personal.resumeUrl} ghost>
+                                [ DOWNLOAD_ASSET_LOG ]
+                            </HudBtn>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            {/* Bento Grid Section */}
-            <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                <motion.h3
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    className="text-2xl font-bold text-white mb-8 border-l-4 border-cyan-500 pl-4"
-                >
-                    Engineering & Innovation
-                </motion.h3>
+            {/* ════════════════════════════════════════════════
+                DEPLOYED_MODULES — Projects preview
+            ════════════════════════════════════════════════ */}
+            <section className="max-w-7xl mx-auto px-5 sm:px-8 py-24">
+                <SectionHeader
+                    title="DEPLOYED_MODULES"
+                    label="// ACTIVE_PROJECTS"
+                    counter={`TOTAL_NODES: 0${modules.length} // LAST_SYNC: LIVE`}
+                />
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
-                    {/* Card 1: Featured Project (Large - 2 cols on md) */}
-                    <div className="md:col-span-2 relative group row-span-2 md:row-span-1">
-                        <GlassCard className="h-full p-0 overflow-hidden relative" hover>
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10 pointer-events-none" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {modules.map((mod, i) => (
+                        <ModuleCard key={mod.id} {...mod} delay={i * 0.1} />
+                    ))}
+                </div>
 
-                            {/* Featured Project Content (Mock Visual) */}
-                            <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:20px_20px]" />
-
-                            <div className="absolute bottom-6 left-6 z-20">
-                                <div className="text-cyan-400 text-xs font-mono mb-2 uppercase tracking-widest">Featured Project</div>
-                                <h4 className="text-3xl font-bold text-white mb-2">{featuredProject?.title || "Project Alpha"}</h4>
-                                <p className="text-gray-300 max-w-md line-clamp-2">{featuredProject?.description || "A revolutionary AI application."}</p>
-                            </div>
-
-                            <div className="absolute top-6 right-6 z-20">
-                                <Link to="/projects">
-                                    <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center hover:bg-white/20 transition-colors">
-                                        <ArrowRight className="text-white" size={20} />
-                                    </div>
-                                </Link>
-                            </div>
-                        </GlassCard>
-                    </div>
-
-                    {/* Card 2: Live Status (Medium) */}
-                    <div className="md:col-span-1">
-                        <GlassCard className="h-full p-6 flex flex-col justify-between" hover>
-                            <div>
-                                <h4 className="text-lg font-bold text-white mb-1 flex items-center gap-2">
-                                    <Globe size={18} className="text-cyan-400" />
-                                    Live Status
-                                </h4>
-                                <div className="text-xs text-gray-500 font-mono">Synced with GitHub & LeetCode</div>
-                            </div>
-
-                            <div className="space-y-4 font-mono text-sm">
-                                <div className="flex justify-between items-center bg-white/5 p-3 rounded-lg border border-white/5">
-                                    <span className="text-gray-400">Streak</span>
-                                    <span className="text-orange-400 font-bold flex items-center gap-1">
-                                        12 <span className="animate-pulse">🔥</span>
-                                    </span>
-                                </div>
-                                <div className="flex justify-between items-center bg-white/5 p-3 rounded-lg border border-white/5">
-                                    <span className="text-gray-400">Solved</span>
-                                    <span className="text-yellow-400 font-bold">145+</span>
-                                </div>
-                            </div>
-                        </GlassCard>
-                    </div>
-
-                    {/* Card 3: Tech Stack Orbit (Small) */}
-                    <div className="md:col-span-1">
-                        <GlassCard className="h-full p-0 flex items-center justify-center bg-black/50" hover>
-                            <TechStackOrbit />
-                        </GlassCard>
-                    </div>
-
-                    {/* Card 4: Quick Link */}
-                    <Link to="/experience" className="md:col-span-2">
-                        <GlassCard className="h-full p-6 flex items-center justify-between group" hover>
-                            <div>
-                                <div className="text-cyan-400 font-mono text-xs mb-1">CURRENTLY @ INTERNSHALA</div>
-                                <h4 className="text-2xl font-bold text-white">View My Experience</h4>
-                            </div>
-                            <ArrowRight className="text-gray-400 group-hover:text-cyan-400 group-hover:translate-x-2 transition-all" size={32} />
-                        </GlassCard>
-                    </Link>
+                <div className="mt-12 flex justify-end">
+                    <HudBtn to="/projects">
+                        INITIALIZE_WORK_MODULE <ArrowRight size={14} />
+                    </HudBtn>
                 </div>
             </section>
+
+            {/* ════════════════════════════════════════════════
+                CAPABILITY_MATRIX — Skills preview
+            ════════════════════════════════════════════════ */}
+            <section
+                className="max-w-7xl mx-auto px-5 sm:px-8 py-24"
+                style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
+            >
+                <SectionHeader title="CAPABILITY_MATRIX" label="// TECHNICAL_EXPERTISE" />
+                
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    {[
+                        { label: 'NEURAL_NETS', val: 'ML/DL', icon: Cpu, color: '#00FFFF' },
+                        { label: 'SCRIPTING', val: 'PYTHON', icon: Binary, color: '#FF4D00' },
+                        { label: 'ARCH_DEV', val: 'FULLSTACK', icon: Layout, color: '#00FF94' },
+                        { label: 'DATABASES', val: 'SQL/NOSQL', icon: Database, color: '#FFFF00' },
+                    ].map((s, i) => (
+                        <motion.div
+                            key={s.label}
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: i * 0.1 }}
+                            className="p-6 border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors group text-center"
+                        >
+                            <s.icon size={20} style={{ color: s.color }} className="mx-auto mb-4 opacity-50 group-hover:opacity-100 transition-opacity" />
+                            <div className="font-heading font-black text-lg mb-1">{s.val}</div>
+                            <div className="font-mono text-[8px] text-white/20 uppercase tracking-widest">{s.label}</div>
+                        </motion.div>
+                    ))}
+                </div>
+
+                <div className="mt-12">
+                    <HudBtn to="/skills" ghost>
+                        [ VIEW_FULL_STACK_LOGS ]
+                    </HudBtn>
+                </div>
+            </section>
+
+            {/* ════════════════════════════════════════════════
+                CONNECTION_TERMINAL — CTA
+            ════════════════════════════════════════════════ */}
+            <section
+                className="max-w-7xl mx-auto px-5 sm:px-8 py-24"
+                style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
+            >
+                <div className="grid grid-cols-12 gap-10">
+                    <motion.div
+                        className="col-span-12 lg:col-span-8"
+                        initial={{ opacity: 0, y: 24 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                    >
+                        <p className="font-mono text-[10px] text-white/30 uppercase tracking-widest mb-6">
+                            [CONNECTION_TERMINAL]
+                        </p>
+                        <h2
+                            className="font-heading font-black text-white uppercase leading-none tracking-tight mb-12"
+                            style={{ fontSize: 'clamp(2.8rem, 7vw, 5.5rem)' }}
+                        >
+                            READY_FOR<br />TRANSMISSION?
+                        </h2>
+                        <div className="flex flex-wrap gap-4">
+                            <HudBtn to="/contact">SEND_MESSAGE</HudBtn>
+                            <HudBtn href={personal.resumeUrl}>
+                                <Download size={14} /> DOWNLOAD_RESUME_V2
+                            </HudBtn>
+                        </div>
+                    </motion.div>
+
+                    <motion.div
+                        className="col-span-12 lg:col-span-4 flex flex-col justify-end space-y-3"
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.2 }}
+                    >
+                        {socials.map((s) => (
+                            <a
+                                key={s.label}
+                                href={s.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex justify-between items-center pb-3 group transition-all duration-200"
+                                style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}
+                            >
+                                <span className="font-mono text-[9px] text-white/30 uppercase group-hover:text-[#FF4D00] transition-colors">
+                                    {s.label}
+                                </span>
+                                <span className="font-mono text-[11px] text-white group-hover:translate-x-1 transition-transform duration-200">
+                                    {s.val}
+                                </span>
+                            </a>
+                        ))}
+                    </motion.div>
+                </div>
+            </section>
+
+            {/* ── Footer line ─────────────────────────────── */}
+            <div
+                className="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex justify-between items-center"
+                style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}
+            >
+                <p className="font-mono text-[9px] text-white/18">
+                    © 2026 PRAJEETH_H // ALL_SYSTEMS_NOMINAL
+                </p>
+                <p className="font-mono text-[9px] text-white/18">BUILD_V2.5.0-RC</p>
+            </div>
         </div>
     );
 };
