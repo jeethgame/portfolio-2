@@ -4,6 +4,7 @@ import { ArrowRight, MapPin, Briefcase, GraduationCap, Quote, Cpu, Award, Binary
 import { Link } from 'react-router-dom';
 import { portfolioData } from '../mock/portfolioData';
 import { ScrambleText } from '../components/Shared/ScrambleText';
+import NumberedLog from '../components/Shared/NumberedLog';
 
 const SoftBtn = ({ children, to, href, ghost = false, colorClass = 'btn-blue' }) => {
     const base = `soft-btn ${ghost ? 'soft-btn-ghost' : colorClass}`;
@@ -91,20 +92,10 @@ const About = () => {
 
             {/* ── STATS ────────────────────────────────────── */}
             <section className="mb-24 grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {[
-                    { label: 'NODES', val: projects.length, icon: Cpu, clr: 'text-clr-blue', card: 'card-blue' },
-                    { label: 'VERIFIED', val: certifications.length, icon: Award, clr: 'text-clr-green', card: 'card-green' },
-                    { label: 'UNITS', val: '01+', icon: Briefcase, clr: 'text-clr-amber', card: 'card-amber' },
-                    { label: 'STATUS', val: 'ACTIVE', icon: Binary, clr: 'text-clr-purple', card: 'card-purple' },
-                ].map(stat => (
-                    <div key={stat.label} className={`soft-card p-6 text-center flex flex-col items-center ${stat.card}`}>
-                        <div className={`w-10 h-10 rounded-full bg-current bg-opacity-10 border-2 border-current flex items-center justify-center mb-3 ${stat.clr}`}>
-                            <stat.icon size={18} />
-                        </div>
-                        <div className="font-heading font-black text-3xl mb-1">{stat.val}</div>
-                        <div className="font-mono text-[9px] font-black uppercase tracking-widest opacity-40">{stat.label}</div>
-                    </div>
-                ))}
+                <NumberedLog prefix="01" icon={Cpu} label="NODES" value={projects.length} colorClass="text-clr-blue" cardClass="card-blue" />
+                <NumberedLog prefix="02" icon={Award} label="VERIFIED" value={certifications.length} colorClass="text-clr-green" cardClass="card-green" />
+                <NumberedLog prefix="03" icon={Briefcase} label="UNITS" value="01+" colorClass="text-clr-amber" cardClass="card-amber" />
+                <NumberedLog prefix="04" icon={Binary} label="STATUS" value="ACTIVE" colorClass="text-clr-purple" cardClass="card-purple" />
             </section>
 
             {/* ── TIMELINE ─────────────────────────────────── */}

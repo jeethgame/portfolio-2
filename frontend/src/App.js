@@ -6,6 +6,7 @@ import Layout from "./components/Layout/Layout";
 import AnimatedBackground from "./components/Shared/AnimatedBackground";
 import TerminalLoader from "./components/Shared/TerminalLoader";
 import CustomCursor from "./components/Shared/CustomCursor";
+import { ThemeProvider } from "./context/ThemeContext";
 
 // Pages
 import Home from "./pages/Home";
@@ -35,23 +36,25 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   return (
-    <div className="App relative min-h-screen text-foreground selection:bg-[#FF4D00]/30 selection:text-white">
-      <CustomCursor />
-      <AnimatePresence>
-        {loading && <TerminalLoader onComplete={() => setLoading(false)} />}
-      </AnimatePresence>
+    <ThemeProvider>
+      <div className="App relative min-h-screen text-foreground selection:bg-[#FF4D00]/30 selection:text-white">
+        <CustomCursor />
+        <AnimatePresence>
+          {loading && <TerminalLoader onComplete={() => setLoading(false)} />}
+        </AnimatePresence>
 
-      {!loading && (
-        <>
-          <AnimatedBackground />
-          <BrowserRouter>
-            <Layout>
-              <AnimatedRoutes />
-            </Layout>
-          </BrowserRouter>
-        </>
-      )}
-    </div>
+        {!loading && (
+          <>
+            <AnimatedBackground />
+            <BrowserRouter>
+              <Layout>
+                <AnimatedRoutes />
+              </Layout>
+            </BrowserRouter>
+          </>
+        )}
+      </div>
+    </ThemeProvider>
   );
 }
 

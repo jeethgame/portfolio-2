@@ -11,21 +11,48 @@ export const portfolioData = {
   },
   
   skills: {
-    technical: [
-      { name: "Python", level: 90, icon: "🐍" },
-      { name: "C++", level: 85, icon: "⚡" },
-      { name: "HTML/CSS", level: 88, icon: "🌐" },
-      { name: "SQL", level: 80, icon: "🗃️" },
-      { name: "Java", level: 75, icon: "☕" },
-      { name: "Cloud Computing", level: 70, icon: "☁️" }
+    languages: [
+      { name: "Python", level: 90, icon: "🐍", version: "3.12", description: "ML/AI focus" },
+      { name: "C++", level: 85, icon: "⚡", version: "17", description: "Systems prog" },
+      { name: "JavaScript", level: 82, icon: "📘", version: "ES6+", description: "Web dev" },
+      { name: "SQL", level: 80, icon: "🗃️", version: "Advanced", description: "Databases" },
+      { name: "Java", level: 75, icon: "☕", version: "11+", description: "OOP" },
+      { name: "TypeScript", level: 78, icon: "📗", version: "5.3", description: "Type-safe" }
     ],
-    tools: [
-      { name: "Git & GitHub", icon: "🔧" },
-      { name: "VS Code", icon: "💻" },
-      { name: "Azure", icon: "🔵" },
-      { name: "GCP", icon: "🟢" },
-      { name: "No-code platforms", icon: "🏗️" },
-      { name: "Video Editing Tools", icon: "🎬" }
+    frontend: [
+      { name: "React", level: 88, icon: "⚛️", version: "19.0", description: "UI/Hooks" },
+      { name: "Next.js", level: 82, icon: "▲", version: "15.0", description: "SSR/SSG" },
+      { name: "Tailwind CSS", level: 90, icon: "🎨", version: "4.0", description: "Styling" },
+      { name: "HTML/CSS", level: 88, icon: "🌐", version: "Latest", description: "Markup" },
+      { name: "Framer Motion", level: 80, icon: "✨", version: "12.x", description: "Animation" }
+    ],
+    backend: [
+      { name: "Node.js", level: 85, icon: "🟢", version: "20.x", description: "Runtime" },
+      { name: "FastAPI", level: 80, icon: "⚡", version: "0.110", description: "APIs" },
+      { name: "Express", level: 82, icon: "🚂", version: "4.18", description: "Framework" },
+      { name: "Flask", level: 78, icon: "🍶", version: "3.0", description: "Lightweight" },
+      { name: "Django", level: 76, icon: "🎯", version: "5.0", description: "Full stack" }
+    ],
+    databases: [
+      { name: "MongoDB", level: 85, icon: "🍃", version: "7.0", description: "NoSQL" },
+      { name: "PostgreSQL", level: 83, icon: "🐘", version: "16", description: "RDBMS" },
+      { name: "Firebase", level: 80, icon: "🔥", version: "Latest", description: "Real-time" },
+      { name: "Redis", level: 75, icon: "⚙️", version: "7.2", description: "Caching" },
+      { name: "Neo4j", level: 70, icon: "🔗", version: "5.x", description: "Graphs" }
+    ],
+    devops: [
+      { name: "Git & GitHub", level: 90, icon: "🔧", version: "2.x", description: "VCS" },
+      { name: "Docker", level: 82, icon: "🐳", version: "24.x", description: "Containers" },
+      { name: "Kubernetes", level: 75, icon: "☸️", version: "1.28", description: "Orchestration" },
+      { name: "Azure", level: 78, icon: "☁️", version: "2024", description: "Cloud" },
+      { name: "CI/CD", level: 80, icon: "🔄", version: "GitHub Actions", description: "Automation" }
+    ],
+    aiml: [
+      { name: "TensorFlow", level: 85, icon: "🧠", version: "2.15", description: "Deep learning" },
+      { name: "PyTorch", level: 82, icon: "🔥", version: "2.1", description: "Neural nets" },
+      { name: "Scikit-learn", level: 88, icon: "📊", version: "1.3", description: "ML models" },
+      { name: "Pandas", level: 90, icon: "🐼", version: "2.1", description: "Data wrangling" },
+      { name: "OpenCV", level: 78, icon: "👁️", version: "4.8", description: "Computer vision" }
     ]
   },
   

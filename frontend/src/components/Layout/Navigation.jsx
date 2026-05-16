@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ScrambleText } from '../Shared/ScrambleText';
+import StatusBadge from '../Shared/StatusBadge';
 
 const dockItems = [
     { path: '/', label: '01_HOME' },
@@ -26,6 +27,8 @@ const Navigation = () => {
                 boxShadow: '3px 3px 0px 0px rgba(0,0,0,1)'
             }}
         >
+            <StatusBadge latency={24} status="ACTIVE" />
+
             {dockItems.map((item) => {
                 const isActive = location.pathname === item.path;
                 return (
