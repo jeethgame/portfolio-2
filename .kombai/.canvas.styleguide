@@ -1,0 +1,76 @@
+{
+  "guides": [
+    {
+      "id": "style_c72a76799c16",
+      "name": "Graphite Paper",
+      "tokens": {
+        "colors": {
+          "primary": "#111111",
+          "secondary": "#00FF41",
+          "tertiary": "#FFFFFF",
+          "neutral": "#E5E4E2"
+        },
+        "typography": {
+          "headline": {
+            "family": "Space Grotesk",
+            "size": "",
+            "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          },
+          "body": {
+            "family": "IBM Plex Mono",
+            "size": "",
+            "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+          },
+          "label": {
+            "family": "IBM Plex Mono",
+            "size": "",
+            "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+          }
+        },
+        "spacing": {},
+        "radius": {
+          "default": "0px"
+        }
+      },
+      "designInstructions": "**Borders & Shadows** — Heavy primary borders segment structural zones; thinner strokes frame components. Hard-edge offset shadows (no blur). On hover, cards translate toward the shadow and invert accent colors.\n\n**Typography as Data** — Condensed geometric sans headlines, oversized, uppercase, tight tracking. Metadata, identifiers, and body use geometric monospace. Hierarchy from extreme scale contrast, never subtlety.\n\n**Masthead & Metadata** — Solid primary logo tile paired with a massive display wordmark. Metadata (session IDs, timestamps, auth status) sits in monospace chips with wide tracking, prefixed with \"/\" or \"//\".\n\n**Prefixed Navigation** — Sidebar links prefixed with \"/\" like filesystem routes. Active item is a solid primary block; inactive items reveal a bordered frame and chevron on hover.\n\n**Technical Split Hero** — Asymmetric two-column hero. Imagery rendered grayscale with a secondary-color duotone overlay, lifting to full color on hover. A pinned caption card uses primary surface with secondary border.\n\n**Structured Module Cards** — Solid primary header strip (module ID, priority), neutral body with category tag and display headline, footer strip with trace IDs and directional action. Hover lifts diagonally with accent-colored hard shadow.\n\n**High-Priority Alert Card** — Alert-red header strip with pulsing label, primary body, secondary accent typography. Used sparingly to break the monochrome rhythm.\n\n**Scanline & Grid Texture** — A low-opacity scanline sweeps vertically. A faint radial dot grid underlays the page like engineering graph paper.\n\n**Terminal Cursors & CTAs** — Primary buttons are solid primary blocks with a blinking secondary-color cursor appended. Hover inverts to secondary background with primary text; cursor keeps blinking.\n\n**Live Log Marquee** — Footer-pinned infinite ticker streams timestamped logs with status tags (INFO, WARN, CRITICAL) in semantic colors. A pulsing status dot anchors the left edge.\n\n**System Metrics Widgets** — Thin bordered progress bars filled with solid primary, paired with monospace numeric readouts and short status tags color-coded against the accent palette.\n\n**Mood** — Quiet, technical, editorially confident. Command-center feel with Swiss-annual restraint — monochrome discipline punctuated by surgical accent bursts.",
+      "created": "2026-05-15T13:16:48.079Z",
+      "modified": "2026-05-15T13:16:48.079Z"
+    },
+    {
+      "id": "style_b85efa145525",
+      "name": "Paper-HUD Hybrid",
+      "tokens": {
+        "colors": {
+          "primary": "#111111",
+          "secondary": "#444444",
+          "tertiary": "#000000",
+          "neutral": "#E5E4E2"
+        },
+        "typography": {
+          "headline": {
+            "family": "Space Grotesk",
+            "size": "",
+            "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+          },
+          "body": {
+            "family": "IBM Plex Mono",
+            "size": "",
+            "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap"
+          },
+          "label": {
+            "family": "Space Mono",
+            "size": "",
+            "url": "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+          }
+        },
+        "spacing": {},
+        "radius": {
+          "default": "0px"
+        }
+      },
+      "designInstructions": "# Paper-HUD Design Language\n\nA high-contrast, technical aesthetic that combines the \"Cyber-HUD\" interface logic of shreesh-sree.dev with the tactile, \"Graphite Paper\" materiality. The design should look like a high-precision technical schematic printed on premium warm-gray cardstock.\n\n### Visual Signatures\n- **Materiality**: Background is a warm, textured paper gray (`--neutral`). Overlaid with a faint, precise dot-grid or line-grid in `rgba(0,0,0,0.05)`.\n- **Layout Rhythm**: Asymmetric and technical. Use \"Metadata Strips\" at the edges of the screen containing coordinates, timestamps, and system status indicators in small monospaced type.\n- **HUD Components**: \n  - **Corner Brackets**: Cards and sections are framed with sharp, black L-shaped corner brackets instead of full borders in some areas.\n  - **Status Indicators**: Use \"Printed\" toggles, bar codes, and technical diagrams as decorative motifs.\n  - **Scanlines**: A very subtle horizontal \"plotter line\" texture moving across the viewport.\n- **Borders & Shapes**: \n  - Use sharp `0px` corner radius for everything. \n  - Borders are strong black (`2px`) or thin hairline (`1px`) depending on hierarchy.\n  - Hard offset shadows (Neo-brutalist style) in solid black to give a \"stacked paper\" feel.\n- **Typography**: \n  - Headings in bold, geometric `--headline` (`Space Grotesk`).\n  - Technical data, labels, and metadata in `--label` (`Space Mono`).\n  - Body text in highly legible `--body` (`IBM Plex Mono`).\n  - Implement a \"Dot Matrix\" logo effect for the main brand name using SVG filters or dot-patterns.\n- **Imagery**: Photos should use a high-contrast duotone filter (Black & Paper-Gray) or a subtle \"halftone\" print effect to look like they were printed on the page.\n\n### Component Details\n- **Buttons**: Rectangular blocks with a strong `2px` black border and a hard shadow. Hover state shifts the button and shadow for a tactile click effect.\n- **Cards**: Layered with \"HUD\" metadata in the corners (e.g., `[MODULE_ID: 0x42]`). Use vertical or horizontal rule lines to separate content within the card.\n- **Navigation**: A floating \"Dock\" or \"Command Bar\" at the bottom, using monospaced labels and precise dividers.",
+      "created": "2026-05-16T07:09:49.296490+00:00",
+      "modified": "2026-05-16T07:09:49.296490+00:00"
+    }
+  ]
+}

@@ -1,156 +1,260 @@
 import React from 'react';
-import { MapPin, Calendar, Award, Target } from 'lucide-react';
-import GlassCard from '../components/UI/GlassCard';
+import { motion } from 'framer-motion';
+import { ArrowRight, MapPin, GraduationCap, Briefcase, ExternalLink } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
+import { PixelatedCanvas } from '../components/UI/pixelated-canvas';
+import { InteractiveCard } from '../components/UI/InteractiveCard';
+
+const FadeUp = ({ children, delay = 0, className = '' }) => (
+    <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+        className={className}
+    >
+        {children}
+    </motion.div>
+);
+
+const SectionRule = ({ label, title }) => (
+    <div className="mb-12">
+        <p className="font-label text-[10px] uppercase tracking-[0.2em] text-ink/40 mb-3">{label}</p>
+        <div className="flex items-center gap-5">
+            <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-ink shrink-0">
+                {title}
+            </h2>
+            <div className="flex-1 h-[2px] bg-ink" />
+        </div>
+    </div>
+);
 
 const About = () => {
-    const { personal } = portfolioData;
+    const { personal, education, experience, certifications, projects } = portfolioData;
+
+    const principles = [
+        {
+            id: 'principle-precision',
+            title: 'PRECISION',
+            body: 'Code is the infrastructure of the future. I build with structural integrity — every component, every function, intentional.',
+        },
+        {
+            id: 'principle-impact',
+            title: 'IMPACT',
+            body: 'Innovation is worthless if it does not solve real problems. I focus on outcomes, not just outcomes.',
+        },
+        {
+            id: 'principle-learning',
+            title: 'ITERATION',
+            body: 'Technology evolves fast. I embrace continuous learning, rapid prototyping, and evidence-based decision making.',
+        },
+    ];
 
     return (
-        <div className="min-h-screen py-20 px-4">
-            <div className="max-w-7xl mx-auto">
-                {/* Hero Section */}
-                <div className="text-center mb-16">
-                    <h1 className="text-5xl font-bold mb-6">
-                        <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                            About Me
-                        </span>
-                    </h1>
-                    <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-                        Passionate about pushing the boundaries of what's possible with artificial intelligence and machine learning.
-                    </p>
-                </div>
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-20" role="main">
+            <title>About · Prajeeth H</title>
 
-                {/* Main Content */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-                    {/* Profile Section */}
-                    <GlassCard glow className="space-y-6">
-                        <div className="text-center mb-8">
-                            <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-r from-cyan-400 to-purple-400 p-1">
-                                <div className="w-full h-full rounded-full bg-black flex items-center justify-center text-6xl">
-                                    🚀
+            {/* ══ PERSONA ════════════════════════════════════ */}
+            <section className="mb-28" aria-label="About Me">
+                <FadeUp>
+                    <SectionRule label="// [01] IDENTITY_FILE" title="ABOUT" />
+                </FadeUp>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    {/* Left: photo + quick facts */}
+                    <FadeUp delay={0.1} className="lg:col-span-4">
+                        {/* Photo block */}
+                        <div className="paper-card overflow-hidden mb-6 relative">
+                            <div className="module-header">
+                                <span>IDENTITY_SCAN</span>
+                                <span className="opacity-40">PRAJEETH_H</span>
+                            </div>
+                            <div className="relative overflow-hidden flex items-center justify-center bg-paper-mid" style={{ height: 300 }}>
+                                <PixelatedCanvas
+                                    src="https://i.pravatar.cc/600?u=prajeeth"
+                                    width={400}
+                                    height={300}
+                                    cellSize={4}
+                                    interactive={true}
+                                    distortionMode="swirl"
+                                    backgroundColor="#FDFBF7"
+                                    grayscale={true}
+                                />
+                                {/* Caption card pinned bottom */}
+                                <div className="absolute bottom-0 left-0 right-0 bg-ink/90 p-3 z-10">
+                                    <p className="font-label text-[9px] uppercase tracking-widest text-paper/60">
+                                        // IDENTITY SCAN_ACTIVE
+                                    </p>
                                 </div>
                             </div>
-                            <h2 className="text-2xl font-bold text-white mb-2">Prajeeth&nbsp;H</h2>
-                            <p className="text-cyan-400 font-medium">{personal.title}</p>
                         </div>
 
-                        <div className="space-y-4">
-                            <div className="flex items-center space-x-3">
-                                <MapPin className="text-cyan-400" size={20} />
-                                <span className="text-gray-300">{personal.location}</span>
-                            </div>
-                            <div className="flex items-center space-x-3">
-                                <Calendar className="text-purple-400" size={20} />
-                                <span className="text-gray-300">B.Tech AI Student (2024-2028)</span>
-                            </div>
-                            <div className="flex items-center space-x-3">
-                                <Award className="text-green-400" size={20} />
-                                <span className="text-gray-300">Internshala Student Partner</span>
-                            </div>
+                        {/* Quick-facts */}
+                        <div className="space-y-2">
+                            {[
+                                { icon: MapPin,        text: personal.location,              id: 'fact-location' },
+                                { icon: GraduationCap, text: `${education.degree} · ${education.duration}`, id: 'fact-edu' },
+                                { icon: Briefcase,     text: 'Internshala Student Partner', id: 'fact-role' },
+                            ].map(({ icon: Icon, text, id }) => (
+                                <div key={id} id={id}
+                                    className="flex items-center gap-3 p-3 border border-ink/15 bg-white">
+                                    <Icon size={14} className="text-ink shrink-0" />
+                                    <span className="font-body text-xs text-ink/70">{text}</span>
+                                </div>
+                            ))}
                         </div>
-                    </GlassCard>
 
-                    {/* Bio Section */}
-                    <GlassCard className="space-y-6">
-                        <h3 className="text-2xl font-bold text-cyan-400 mb-4">My Journey</h3>
-                        <p className="text-gray-300 leading-relaxed">
-                            {personal.about}
-                        </p>
+                        <a
+                            href={personal.resumeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-ink w-full justify-center mt-6 block text-center"
+                            id="about-resume-btn"
+                        >
+                            DOWNLOAD_RESUME <ExternalLink size={14} />
+                        </a>
+                    </FadeUp>
 
-                        <div className="mt-8">
-                            <h4 className="text-lg font-semibold text-purple-400 mb-4">What Drives Me</h4>
-                            <ul className="space-y-3 text-gray-300">
-                                <li className="flex items-start space-x-3">
-                                    <div className="w-2 h-2 rounded-full bg-cyan-400 mt-2 flex-shrink-0"></div>
-                                    <span>Exploring cutting-edge AI and machine learning technologies</span>
-                                </li>
-                                <li className="flex items-start space-x-3">
-                                    <div className="w-2 h-2 rounded-full bg-purple-400 mt-2 flex-shrink-0"></div>
-                                    <span>Solving complex problems through innovative programming solutions</span>
-                                </li>
-                                <li className="flex items-start space-x-3">
-                                    <div className="w-2 h-2 rounded-full bg-green-400 mt-2 flex-shrink-0"></div>
-                                    <span>Continuous learning and skill development in emerging technologies</span>
-                                </li>
-                                <li className="flex items-start space-x-3">
-                                    <div className="w-2 h-2 rounded-full bg-yellow-400 mt-2 flex-shrink-0"></div>
-                                    <span>Building impactful applications that make a difference</span>
-                                </li>
-                            </ul>
+
+                    {/* Right: bio + principles */}
+                    <div className="lg:col-span-8 space-y-6">
+                        <FadeUp delay={0.15}>
+                            <div className="paper-card">
+                                <div className="module-header">
+                                    <span>BRIEF.TXT</span>
+                                    <span className="opacity-40">OPEN</span>
+                                </div>
+                                <div className="p-8">
+                                    <p className="font-body text-sm leading-relaxed text-ink/70">
+                                        {personal.about}
+                                    </p>
+                                </div>
+                            </div>
+                        </FadeUp>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            {principles.map((card, i) => (
+                                <FadeUp key={card.id} delay={0.2 + i * 0.1}>
+                                    <div
+                                        id={card.id}
+                                        className="bracket-card p-6 bg-white border border-ink/15 group cursor-default hover:bg-ink hover:text-paper transition-all"
+                                        style={{ boxShadow: 'var(--shadow-sm)' }}
+                                    >
+                                        <p className="font-label text-[9px] uppercase tracking-widest text-ink/30 group-hover:text-paper/40 mb-3">
+                                            PRINCIPLE_{String(i + 1).padStart(2, '0')}
+                                        </p>
+                                        <h4 className="font-headline text-base font-black uppercase mb-2">
+                                            {card.title}
+                                        </h4>
+                                        <p className="font-body text-[11px] leading-relaxed text-ink/60 group-hover:text-paper/70">
+                                            {card.body}
+                                        </p>
+                                    </div>
+                                </FadeUp>
+                            ))}
                         </div>
-                    </GlassCard>
+                    </div>
                 </div>
+            </section>
 
-                {/* Goals Section */}
-                <GlassCard className="mb-16">
-                    <h3 className="text-2xl font-bold text-center mb-8">
-                        <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                            My Goals & Vision
-                        </span>
-                    </h3>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div className="text-center space-y-4">
-                            <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-r from-cyan-400/20 to-cyan-400/10 border border-cyan-400/30 flex items-center justify-center">
-                                <Target className="text-cyan-400" size={28} />
+            {/* ══ STATS ═══════════════════════════════════════ */}
+            <section className="mb-28" aria-label="Statistics">
+                <FadeUp>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        {[
+                            { label: 'Projects_Built', value: projects.length, id: 'stat-projects' },
+                            { label: 'Certifications', value: certifications.length, id: 'stat-certs' },
+                            { label: 'Experience',     value: '01+', id: 'stat-exp' },
+                            { label: 'System_Status',  value: 'ACTIVE', id: 'stat-status' },
+                        ].map(({ label, value, id }, i) => (
+                            <div key={id} id={id}
+                                className="paper-card p-6 text-center">
+                                <p className="font-label text-[9px] uppercase tracking-widest text-ink/30 mb-2">
+                                    {label}
+                                </p>
+                                <p className="font-headline text-4xl sm:text-5xl font-black text-ink">
+                                    {value}
+                                </p>
                             </div>
-                            <h4 className="text-lg font-semibold text-cyan-400">Short Term</h4>
-                            <p className="text-gray-300 text-sm">
-                                Complete B.Tech with excellence, gain practical experience through internships, and build a strong foundation in AI/ML.
-                            </p>
+                        ))}
+                    </div>
+                </FadeUp>
+            </section>
+
+            {/* ══ EXPERIENCE LOG ═════════════════════════════ */}
+            <section className="mb-28" aria-label="Work Experience">
+                <FadeUp>
+                    <SectionRule label="// [02] EXPERIENCE_LOG" title="HISTORY" />
+                </FadeUp>
+
+                <div className="space-y-5">
+                    {experience.map((exp, i) => (
+                        <FadeUp key={exp.id} delay={i * 0.1}>
+                            <InteractiveCard
+                                tiltStrength={6}
+                                className="overflow-hidden grid grid-cols-1 md:grid-cols-12"
+                                id={`exp-${exp.id}`}
+                            >
+                                {/* Duration badge */}
+                                <div className="md:col-span-2 bg-ink text-paper p-6 flex items-center justify-center">
+                                    <span className="font-label text-[9px] uppercase tracking-widest text-paper/60 text-center leading-loose">
+                                        {exp.duration.replace(' – ', '\n')}
+                                    </span>
+                                </div>
+                                {/* Content */}
+                                <div className="md:col-span-10 p-8">
+                                    <div className="flex items-start justify-between gap-4 mb-2">
+                                        <h3 className="font-headline text-xl font-black uppercase tracking-tight">
+                                            {exp.title}
+                                        </h3>
+                                        {exp.current && (
+                                            <span className="hud-chip hud-chip-green shrink-0">CURRENT</span>
+                                        )}
+                                    </div>
+                                    <p className="font-label text-[10px] uppercase tracking-widest text-ink/40 mb-4">
+                                        {exp.company}
+                                    </p>
+                                    <p className="font-body text-xs leading-relaxed text-ink/60">
+                                        {exp.description}
+                                    </p>
+                                </div>
+                            </InteractiveCard>
+                        </FadeUp>
+                    ))}
+                </div>
+            </section>
+
+            {/* ══ EDUCATION ══════════════════════════════════ */}
+            <section className="mb-24" aria-label="Education">
+                <FadeUp>
+                    <SectionRule label="// [03] EDUCATION_LOG" title="EDUCATION" />
+                </FadeUp>
+
+                <FadeUp delay={0.1}>
+                    <div className="paper-card overflow-hidden" id="education-block">
+                        <div className="module-header">
+                            <span>ACADEMIC_RECORD</span>
+                            <span className="opacity-40">ST_JOSEPH</span>
                         </div>
-
-                        <div className="text-center space-y-4">
-                            <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-r from-purple-400/20 to-purple-400/10 border border-purple-400/30 flex items-center justify-center">
-                                <Award className="text-purple-400" size={28} />
-                            </div>
-                            <h4 className="text-lg font-semibold text-purple-400">Medium Term</h4>
-                            <p className="text-gray-300 text-sm">
-                                Secure a position at a leading tech company, contribute to innovative AI projects, and develop expertise in specialized domains.
-                            </p>
-                        </div>
-
-                        <div className="text-center space-y-4">
-                            <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-r from-green-400/20 to-green-400/10 border border-green-400/30 flex items-center justify-center">
-                                <div className="text-green-400 text-2xl">🌟</div>
-                            </div>
-                            <h4 className="text-lg font-semibold text-green-400">Long Term</h4>
-                            <p className="text-gray-300 text-sm">
-                                Lead groundbreaking AI research, mentor the next generation of developers, and create solutions that positively impact society.
-                            </p>
+                        <div className="p-10 grid grid-cols-1 sm:grid-cols-3 gap-8">
+                            {[
+                                { label: 'DEGREE',      value: education.degree },
+                                { label: 'INSTITUTION', value: education.institution },
+                                { label: 'DURATION',    value: education.duration },
+                            ].map(({ label, value }) => (
+                                <div key={label}>
+                                    <p className="font-label text-[9px] uppercase tracking-widest text-ink/30 mb-2">
+                                        {label}
+                                    </p>
+                                    <p className="font-headline text-base font-bold uppercase">
+                                        {value}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
                     </div>
-                </GlassCard>
-
-                {/* Fun Facts */}
-                <GlassCard>
-                    <h3 className="text-2xl font-bold text-center mb-8">
-                        <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                            Fun Facts About Me
-                        </span>
-                    </h3>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div className="text-center p-4 rounded-lg bg-gray-800/30 border border-gray-700/50">
-                            <div className="text-2xl mb-2">🧠</div>
-                            <div className="text-sm text-gray-300">Love solving algorithmic puzzles</div>
-                        </div>
-                        <div className="text-center p-4 rounded-lg bg-gray-800/30 border border-gray-700/50">
-                            <div className="text-2xl mb-2">📚</div>
-                            <div className="text-sm text-gray-300">Always reading tech blogs</div>
-                        </div>
-                        <div className="text-center p-4 rounded-lg bg-gray-800/30 border border-gray-700/50">
-                            <div className="text-2xl mb-2">🎯</div>
-                            <div className="text-sm text-gray-300">Competitive programmer</div>
-                        </div>
-                        <div className="text-center p-4 rounded-lg bg-gray-800/30 border border-gray-700/50">
-                            <div className="text-2xl mb-2">🚀</div>
-                            <div className="text-sm text-gray-300">Future-focused mindset</div>
-                        </div>
-                    </div>
-                </GlassCard>
-            </div>
+                </FadeUp>
+            </section>
         </div>
     );
 };
