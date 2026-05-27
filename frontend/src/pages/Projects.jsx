@@ -1,131 +1,224 @@
 import React, { useState } from 'react';
-import { Search, Github, ExternalLink, Target, Lightbulb, TrendingUp } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search, Github, ExternalLink, Target, Lightbulb, TrendingUp, ChevronDown } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
-import { ScrambleText } from '../components/Shared/ScrambleText';
 
-const SectionHeader = ({ title, label, color = 'text-clr-green' }) => (
-    <div className="mb-10">
-        <h2 className="font-heading font-black text-2xl sm:text-4xl text-foreground">
-            <ScrambleText text={title} />
-        </h2>
-        {label && (
-            <p className={`font-mono text-[10px] uppercase font-bold mt-1 ${color}`}>
-                {label}
-            </p>
-        )}
+const SectionRule = ({ label, title }) => (
+    <div className="mb-12">
+        <p className="font-label text-[10px] uppercase tracking-[0.2em] text-ink/40 mb-3">{label}</p>
+        <div className="flex items-center gap-5">
+            <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-ink shrink-0">
+                {title}
+            </h2>
+            <div className="flex-1 h-[2px] bg-ink" />
+        </div>
     </div>
 );
 
-const projectColors = [
-    { card: 'card-blue', btn: 'btn-blue', accent: 'text-clr-blue', tag: 'bg-clr-blue' },
-    { card: 'card-green', btn: 'btn-green', accent: 'text-clr-green', tag: 'bg-clr-green' },
-    { card: 'card-purple', btn: 'btn-purple', accent: 'text-clr-purple', tag: 'bg-clr-purple' },
-    { card: 'card-amber', btn: 'btn-amber', accent: 'text-clr-amber', tag: 'bg-clr-amber' },
-    { card: 'card-red', btn: 'btn-red', accent: 'text-clr-red', tag: 'bg-clr-red' },
-];
+const ProjectCard = ({ project, idx }) => {
+    const [expanded, setExpanded] = useState(false);
+
+    const statusColor = {
+        'coming-soon':  { bg: '#111111', text: '#FDFBF7' },
+        'to-be-lived':  { bg: '#00FF41', text: '#111111' },
+        'live':         { bg: '#00FF41', text: '#111111' },
+    };
+    const sc = statusColor[project.status] || statusColor['coming-soon'];
+
+    return (
+        <motion.div
+            layout
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.5, delay: idx * 0.08 }}
+            className="paper-card overflow-hidden"
+            id={`project-card-${project.id}`}
+        >
+            {/* ── Header strip */}
+            <div className="module-header flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                    <span className="font-label text-[10px] tracking-widest opacity-40">
+                        {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span>{project.title.toUpperCase()}</span>
+                </div>
+                <span
+                    className="font-label text-[9px] uppercase tracking-widest px-2 py-0.5"
+                    style={{ background: sc.bg, color: sc.text }}
+                >
+                    {project.status.replace('-', '_').toUpperCase()}
+                </span>
+            </div>
+
+            {/* ── Main content */}
+            <div className="p-8">
+                <p className="font-body text-xs leading-relaxed text-ink/60 mb-7">
+                    {project.description}
+                </p>
+
+                {/* Tech tags */}
+                <div className="flex flex-wrap gap-2 mb-7">
+                    {project.tech.map(t => (
+                        <span key={t} className="skill-pill">
+                            {t}
+                        </span>
+                    ))}
+                </div>
+
+                {/* Expand toggle */}
+                <button
+                    onClick={() => setExpanded(v => !v)}
+                    className="w-full flex items-center justify-between py-3 border-t border-ink/10 font-label text-[10px] uppercase tracking-widest text-ink/50 hover:text-ink transition-colors"
+                    id={`project-expand-${project.id}`}
+                    aria-expanded={expanded}
+                >
+                    <span>DEEP_DIVE</span>
+                    <motion.span animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: 0.25 }}>
+                        <ChevronDown size={14} />
+                    </motion.span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                    {expanded && (
+                        <motion.div
+                            key="details"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="overflow-hidden"
+                        >
+                            <div className="pt-6 grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                {[
+                                    { Icon: Target,     label: 'PROBLEM',  text: project.problem, id: `p-${project.id}` },
+                                    { Icon: Lightbulb,  label: 'SOLUTION', text: project.solution, id: `s-${project.id}` },
+                                    { Icon: TrendingUp, label: 'OUTCOME',  text: project.impact,   id: `o-${project.id}` },
+                                ].map(({ Icon, label, text, id }) => (
+                                    <div
+                                        key={label}
+                                        id={id}
+                                        className="bg-paper-dark p-5 border border-ink/10"
+                                    >
+                                        <div className="flex items-center gap-2 mb-3">
+                                            <Icon size={12} className="text-ink" />
+                                            <span className="font-label text-[10px] uppercase tracking-widest text-ink/50 font-bold">
+                                                {label}
+                                            </span>
+                                        </div>
+                                        <p className="font-body text-[11px] leading-relaxed text-ink/60">
+                                            {text}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+
+                {/* Action row */}
+                <div className="flex items-center gap-5 pt-4 border-t border-ink/10">
+                    <a
+                        href={project.links?.github || '#'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 font-label text-[10px] uppercase tracking-widest text-ink/50 hover:text-ink transition-colors"
+                        id={`project-github-${project.id}`}
+                    >
+                        <Github size={13} /> GITHUB
+                    </a>
+                    <a
+                        href={project.links?.demo || '#'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-ink py-2 px-5"
+                        id={`project-demo-${project.id}`}
+                    >
+                        LIVE_DEMO <ExternalLink size={12} />
+                    </a>
+                </div>
+            </div>
+        </motion.div>
+    );
+};
 
 const Projects = () => {
     const { projects } = portfolioData;
     const [searchTerm, setSearchTerm] = useState('');
-    const [hoveredProject, setHoveredProject] = useState(null);
 
-    const filtered = projects.filter(
-        (p) =>
-            p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            p.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            p.tech.some((t) => t.toLowerCase().includes(searchTerm.toLowerCase()))
+    const filtered = projects.filter(p =>
+        p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        p.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        p.tech.some(t => t.toLowerCase().includes(searchTerm.toLowerCase()))
     );
 
     return (
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-12">
-            <section className="mb-12">
-                <SectionHeader title="THE_PORTFOLIO" label="[PROJECTS]" color="text-clr-blue" />
-                
-                <div className="flex soft-card p-1.5 bg-white max-w-md card-blue border-2 border-foreground shadow-[3px_3px_0px_0px_#3B82F6]">
-                    <div className="bg-clr-blue text-white w-10 h-10 rounded-xl flex items-center justify-center border-2 border-foreground shadow-[2px_2px_0px_0px_#1E40AF]">
-                        <Search size={18} />
-                    </div>
+        <div className="max-w-5xl mx-auto px-6 sm:px-10 pt-20 pb-20" role="main">
+            <title>Projects · Prajeeth H</title>
+
+            {/* ── Header */}
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+            >
+                <SectionRule label="// [03] BUILD_REGISTRY" title="PROJECTS" />
+            </motion.div>
+
+            {/* ── Search */}
+            <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.15 }}
+                className="mb-12"
+            >
+                <div className="flex items-center gap-3 border-2 border-ink bg-white max-w-md p-3"
+                    style={{ boxShadow: 'var(--shadow-sm)' }}>
+                    <Search size={16} className="text-ink/40 shrink-0" />
                     <input
                         type="text"
-                        placeholder="SEARCH..."
+                        id="project-search"
+                        placeholder="SEARCH_PROJECTS..."
                         value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                        className="flex-1 px-4 bg-transparent font-mono text-sm font-bold focus:outline-none placeholder:opacity-20"
+                        onChange={e => setSearchTerm(e.target.value)}
+                        className="flex-1 font-body text-xs font-bold focus:outline-none placeholder:text-ink/25 bg-transparent uppercase tracking-wider"
+                        aria-label="Search projects"
                     />
-                </div>
-            </section>
-
-            <section className="space-y-12 pb-20">
-                {filtered.map((project, idx) => {
-                    const theme = projectColors[idx % projectColors.length];
-                    const isHovered = hoveredProject === project.id;
-
-                    return (
-                        <div 
-                            key={project.id} 
-                            className={`soft-card grid grid-cols-1 lg:grid-cols-12 overflow-hidden bg-white hover:translate-x-1 transition-transform border-2 border-foreground ${theme.card}`}
-                            onMouseEnter={() => setHoveredProject(project.id)}
-                            onMouseLeave={() => setHoveredProject(null)}
+                    {searchTerm && (
+                        <button onClick={() => setSearchTerm('')}
+                            className="font-label text-[9px] uppercase text-ink/40 hover:text-ink"
                         >
-                            {/* ID Badge */}
-                            <div className={`lg:col-span-1 text-white p-4 flex lg:flex-col items-center justify-center font-heading text-2xl font-black border-r-2 border-foreground ${theme.tag}`}>
-                                {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
-                            </div>
+                            CLEAR
+                        </button>
+                    )}
+                </div>
+                <p className="font-label text-[9px] uppercase tracking-widest text-ink/30 mt-3">
+                    {filtered.length} RECORDS_FOUND
+                </p>
+            </motion.div>
 
-                            {/* Content */}
-                            <div className="lg:col-span-11 p-6 sm:p-10">
-                                <div className="flex flex-wrap items-center gap-3 mb-5">
-                                    <div className={`corner-tag border-2 border-foreground shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-white text-[10px] ${theme.tag}`}>
-                                        {project.status.toUpperCase()}
-                                    </div>
-                                    <h3 className={`font-heading text-3xl sm:text-4xl font-black ${theme.accent}`}>
-                                        <ScrambleText text={project.title.toUpperCase()} duration={600} trigger={isHovered} />
-                                    </h3>
-                                </div>
-
-                                <p className="font-mono text-xs leading-relaxed opacity-80 mb-8 max-w-2xl bg-slate-50 p-4 rounded-xl border border-slate-200">
-                                    {project.description}
-                                </p>
-
-                                {/* Problem/Solution Grid */}
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 border-y-2 border-foreground/10 py-8">
-                                    {[
-                                        { icon: Target, label: 'PROBLEM', text: project.problem, color: 'text-clr-red', bg: 'bg-red-50' },
-                                        { icon: Lightbulb, label: 'SOLUTION', text: project.solution, color: 'text-clr-green', bg: 'bg-green-50' },
-                                        { icon: TrendingUp, label: 'OUTCOME', text: project.impact, color: 'text-clr-blue', bg: 'bg-blue-50' },
-                                    ].map((item) => (
-                                        <div key={item.label} className={`${item.bg} p-4 rounded-2xl border-2 border-foreground/5`}>
-                                            <div className={`flex items-center gap-2 font-heading font-black text-base mb-2 ${item.color}`}>
-                                                <item.icon size={14} />
-                                                {item.label}
-                                            </div>
-                                            <p className="font-mono text-[10px] opacity-70 leading-tight font-bold">{item.text}</p>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <div className="flex flex-wrap justify-between items-center gap-6">
-                                    <div className="flex flex-wrap gap-2">
-                                        {project.tech.map(tag => (
-                                            <span key={tag} className={`soft-card px-3 py-1.5 rounded-full font-mono text-[9px] font-black bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] ${theme.accent} border-2 border-foreground`}>
-                                                #{tag.toUpperCase()}
-                                            </span>
-                                        ))}
-                                    </div>
-                                    <div className="flex gap-5">
-                                        <a href={project.links?.github} target="_blank" rel="noopener noreferrer" className={`font-heading font-black text-sm flex items-center gap-1.5 transition-colors underline underline-offset-4 decoration-4 ${theme.accent}`}>
-                                            GITHUB
-                                        </a>
-                                        <a href={project.links?.demo} target="_blank" rel="noopener noreferrer" className={`soft-btn text-xs py-2 px-5 border-2 border-foreground ${theme.btn}`}>
-                                            LIVE_DEMO
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    );
-                })}
-            </section>
+            {/* ── Project list */}
+            <div className="space-y-6">
+                <AnimatePresence>
+                    {filtered.length === 0 ? (
+                        <motion.div
+                            key="no-results"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="paper-card p-16 text-center"
+                        >
+                            <p className="font-label text-[10px] uppercase tracking-widest text-ink/30">
+                                NO_RECORDS_MATCH // {searchTerm}
+                            </p>
+                        </motion.div>
+                    ) : (
+                        filtered.map((project, idx) => (
+                            <ProjectCard key={project.id} project={project} idx={idx} />
+                        ))
+                    )}
+                </AnimatePresence>
+            </div>
         </div>
     );
 };

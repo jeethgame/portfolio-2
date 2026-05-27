@@ -1,166 +1,335 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Github, Linkedin, Mail, Code2, Cpu, Binary, Database, Layout as LayoutIcon } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, ExternalLink, ChevronRight } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
-import { ScrambleText } from '../components/Shared/ScrambleText';
+import { BackgroundRippleEffect } from '../components/UI/background-ripple-effect';
+import { Code, CodeHeader, CodeBlock } from '../components/UI/Code';
+import { BorderBeam } from '../components/UI/BorderBeam';
+import { GeometricSplitText } from '../components/UI/GeometricSplitText';
 
-const SoftBtn = ({ children, to, href, onClick, ghost = false, colorClass = '', className = '' }) => {
-    const base = `soft-btn ${ghost ? 'soft-btn-ghost' : colorClass} ${className}`;
-    if (to) return <Link to={to} className={base}>{children}</Link>;
-    if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={base}>{children}</a>;
-    return <button onClick={onClick} className={base}>{children}</button>;
-};
+/* ── Fade-up wrapper ─────────────────────────────────────── */
+const FadeUp = ({ children, delay = 0, className = '' }) => (
+    <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+        className={className}
+    >
+        {children}
+    </motion.div>
+);
 
-const SectionHeader = ({ title, label, color = 'text-accent' }) => (
+/* ── Section heading with rules ─────────────────────────── */
+const SectionRule = ({ label, title }) => (
     <div className="mb-12">
-        <h2 className="font-heading font-black text-3xl sm:text-5xl text-foreground">
-            <ScrambleText text={title} />
-        </h2>
-        {label && (
-            <p className={`font-mono text-[11px] uppercase font-bold mt-1 ${color}`}>
-                {label}
-            </p>
-        )}
+        <p className="font-label text-[10px] uppercase tracking-[0.2em] text-ink/40 mb-3">
+            {label}
+        </p>
+        <div className="flex items-center gap-5">
+            <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-ink shrink-0">
+                {title}
+            </h2>
+            <div className="flex-1 h-[2px] bg-ink" />
+        </div>
     </div>
 );
 
-const Home = () => {
-    const { personal, projects, socialLinks } = portfolioData;
-    const [hoveredCard, setHoveredCard] = useState(null);
+/* ── Module card ─────────────────────────────────────────── */
+const ModuleCard = ({ id, title, description, status, tech, idx }) => {
+    const [hovered, setHovered] = useState(false);
 
     return (
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-16">
-            {/* ── HERO ─────────────────────────────────────── */}
-            <section className="min-h-[60vh] flex flex-col justify-center mb-16">
-                <div className="flex items-center gap-2 mb-4">
-                    <div className="corner-tag border-2 border-foreground shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)]">
-                        ACTIVE
-                    </div>
-                    <div className="corner-tag bg-clr-blue border-2 border-foreground shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] text-white">
-                        V2.6
-                    </div>
+        <motion.div
+            whileHover={{ x: -3, y: -3 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+            className="paper-card overflow-hidden group cursor-default"
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+        >
+            {/* Module header strip */}
+            <div className="module-header">
+                <span>MODULE_{String(idx).padStart(2, '0')}</span>
+                <span className="opacity-40">{status.toUpperCase()}</span>
+            </div>
+
+            <div className="p-7">
+                {/* Tech tags */}
+                <div className="flex flex-wrap gap-2 mb-5">
+                    {tech.slice(0, 3).map(t => (
+                        <span key={t} className="hud-chip">#{t}</span>
+                    ))}
                 </div>
-                
-                <h1 className="font-heading font-black text-[10vw] sm:text-[6.5rem] leading-[0.85] mb-6 text-foreground">
-                    <span className="text-clr-blue">
-                        <ScrambleText text="PRAJEETH" duration={1200} />
+
+                <h3 className="font-headline text-2xl font-black uppercase tracking-tight mb-3 text-ink">
+                    {title}
+                </h3>
+                <p className="font-body text-xs leading-relaxed text-ink/60 mb-8">
+                    {description}
+                </p>
+
+                {/* Footer trace */}
+                <div className="flex items-center justify-between pt-4 border-t border-ink/10">
+                    <span className="font-label text-[9px] uppercase tracking-widest text-ink/30">
+                        ID: 0x{String(id).padStart(4, '0')}
                     </span>
-                </h1>
-
-                <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8">
-                    <div className="max-w-xl">
-                        <p className="font-heading text-xl sm:text-2xl font-bold uppercase mb-4 text-clr-purple bg-purple-100 px-4 py-1 rounded-xl inline-block border-2 border-clr-purple shadow-[3px_3px_0px_0px_#9333EA]">
-                            BUILDING_INTELLIGENT_SYSTEMS
-                        </p>
-                        <p className="font-mono text-xs leading-relaxed opacity-80 bg-white border-2 border-foreground p-5 rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
-                            {personal.about}
-                        </p>
-                    </div>
-                    
-                    <div className="flex flex-wrap gap-3">
-                        <SoftBtn to="/projects" colorClass="btn-blue">
-                            EXPLORE <ArrowRight size={18} />
-                        </SoftBtn>
-                        <SoftBtn href={personal.resumeUrl} ghost>
-                            RESUME
-                        </SoftBtn>
-                    </div>
+                    <Link
+                        to="/projects"
+                        className="font-label text-[10px] uppercase tracking-widest text-ink font-bold flex items-center gap-1 hover:gap-3 transition-all"
+                    >
+                        OPEN <ChevronRight size={12} />
+                    </Link>
                 </div>
-            </section>
+            </div>
+        </motion.div>
+    );
+};
 
-            {/* ── SELECTED WORK ────────────────────────────── */}
-            <section className="mb-24">
-                <SectionHeader title="SELECTED_WORKS" label="[PROJECTS]" color="text-clr-purple" />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {projects.slice(0, 2).map((p, i) => (
-                        <div 
-                            key={p.id} 
-                            className={`soft-card p-8 group ${i % 2 === 0 ? 'card-blue' : 'card-purple'}`}
-                            onMouseEnter={() => setHoveredCard(p.id)}
-                            onMouseLeave={() => setHoveredCard(null)}
+/* ── Metric widget ───────────────────────────────────────── */
+const MetricWidget = ({ label, value, sub }) => (
+    <div className="bracket-card p-6 bg-paper-dark border border-ink/15">
+        <p className="font-label text-[9px] uppercase tracking-[0.2em] text-ink/40 mb-2">{label}</p>
+        <p className="font-headline text-4xl font-black text-ink leading-none mb-1">{value}</p>
+        {sub && <p className="font-label text-[10px] uppercase tracking-widest text-ink/40">{sub}</p>}
+    </div>
+);
+
+/* ═══════════════════════════════════════════════════════════
+   HOME PAGE
+   ═══════════════════════════════════════════════════════════ */
+const Home = () => {
+    const { personal, projects, socialLinks } = portfolioData;
+    const [displayText, setDisplayText] = useState('');
+    const fullText = personal.name.toUpperCase();
+    const idx = useRef(0);
+
+    /* Typewriter on mount */
+    useEffect(() => {
+        const id = setInterval(() => {
+            setDisplayText(fullText.slice(0, idx.current + 1));
+            idx.current++;
+            if (idx.current >= fullText.length) clearInterval(id);
+        }, 80);
+        return () => clearInterval(id);
+    }, []);
+
+    return (
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-20">
+            {/* ══ HERO ═══════════════════════════════════════ */}
+            <section className="min-h-[85vh] flex flex-col justify-center relative overflow-hidden" role="region" aria-label="Hero">
+                {/* Background Ripple canvas element for interactive grid clicking */}
+                <div className="absolute inset-0 z-0 opacity-40">
+                    <BackgroundRippleEffect rows={8} cols={20} cellSize={65} />
+                </div>
+
+                <div className="relative z-10">
+                    {/* Meta strip */}
+                    <FadeUp delay={0.05}>
+                        <div className="meta-strip mb-8">
+                            <div className="hud-chip-fill hud-chip">AVAILABLE</div>
+                            <div className="divider" />
+                            <span>B.TECH AI · 2024–2028</span>
+                            <div className="divider" />
+                            <span>TAMIL NADU, INDIA</span>
+                        </div>
+                    </FadeUp>
+
+                    {/* Display name */}
+                    <FadeUp delay={0.1}>
+                        <h1
+                            className="dot-matrix cursor-blink mb-2"
+                            style={{ letterSpacing: '-0.03em' }}
                         >
-                            <div className="flex justify-between items-start mb-4">
-                                <span className={`text-white px-3 py-1 rounded-lg font-mono text-xs font-bold border-2 border-foreground shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] ${i % 2 === 0 ? 'bg-clr-blue' : 'bg-clr-purple'}`}>
-                                    0{i + 1}
-                                </span>
-                                <div className="flex gap-2">
-                                    {p.tech.slice(0, 2).map(t => (
-                                        <span key={t} className={`text-[10px] font-mono font-bold ${i % 2 === 0 ? 'text-clr-blue' : 'text-clr-purple'}`}>#{t}</span>
-                                    ))}
-                                </div>
-                            </div>
-                            <h3 className="font-heading text-2xl font-bold mb-3 group-hover:text-foreground transition-colors">
-                                <ScrambleText text={p.title.toUpperCase()} trigger={hoveredCard === p.id} />
-                            </h3>
-                            <p className="font-mono text-[11px] opacity-70 mb-8 leading-relaxed">
-                                {p.description}
+                            {displayText}
+                        </h1>
+                    </FadeUp>
+
+                    {/* Role line */}
+                    <FadeUp delay={0.25}>
+                        <div className="flex items-center gap-4 mb-10 mt-4">
+                            <div className="h-[2px] w-12 bg-ink" />
+                            <p className="font-headline text-lg sm:text-2xl font-semibold uppercase tracking-tight text-ink/70">
+                                AI &amp; ML Engineer · Python Developer · Full-Stack Builder
                             </p>
-                            <Link to="/projects" className={`soft-btn w-full justify-center py-2 text-xs border-2 border-foreground ${i % 2 === 0 ? 'btn-blue' : 'btn-purple'}`}>
-                                DETAILS
+                        </div>
+                    </FadeUp>
+
+                    {/* Typewriter bio */}
+                    <FadeUp delay={0.35}>
+                        <div className="max-w-2xl mb-12">
+                            <Code code={personal.about} className="border border-ink bg-paper shadow-hard select-none">
+                                <CodeHeader title="SYSTEM.BRIEF" copyButton={false} />
+                                <CodeBlock lang="javascript" writing={true} duration={3500} delay={600} />
+                            </Code>
+                        </div>
+                    </FadeUp>
+
+                    {/* CTA row */}
+                    <FadeUp delay={0.45}>
+                        <div className="flex flex-wrap items-center gap-4 mb-16">
+                            <Link to="/projects" className="btn-ink" id="hero-projects-btn">
+                                VIEW_WORK <ArrowRight size={16} />
                             </Link>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            {/* ── TECH STACK ───────────────────────────────── */}
-            <section className="mb-24">
-                <SectionHeader title="TECH_STACK" label="[STACK]" color="text-clr-amber" />
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    {[
-                        { label: 'ML_ENGINEERING', icon: Cpu, color: '#22C55E', card: 'card-green' },
-                        { label: 'CORE_ALGO', icon: Binary, color: '#3B82F6', card: 'card-blue' },
-                        { label: 'DATA_SCIENCE', icon: Database, color: '#F59E0B', card: 'card-amber' },
-                        { label: 'UI_SYSTEMS', icon: LayoutIcon, color: '#9333EA', card: 'card-purple' },
-                    ].map((s) => (
-                        <div 
-                            key={s.label} 
-                            className={`soft-card p-6 flex flex-col items-center text-center border-2 border-foreground ${s.card}`}
-                            onMouseEnter={() => setHoveredCard(s.label)}
-                            onMouseLeave={() => setHoveredCard(null)}
-                        >
-                            <div className="w-12 h-12 rounded-xl border-2 border-foreground flex items-center justify-center mb-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] bg-white">
-                                <s.icon size={24} style={{ color: s.color }} />
+                            <a
+                                href={personal.resumeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                id="hero-resume-btn"
+                                className="inline-block"
+                            >
+                                <GeometricSplitText text="HIRE ME" />
+                            </a>
+                            <div className="flex items-center gap-3 ml-2">
+                                <a href={socialLinks.github} target="_blank" rel="noopener noreferrer"
+                                    className="w-10 h-10 border-2 border-ink flex items-center justify-center hover:bg-ink hover:text-paper transition-all"
+                                    id="hero-github-btn"
+                                >
+                                    <Github size={16} />
+                                </a>
+                                <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer"
+                                    className="w-10 h-10 border-2 border-ink flex items-center justify-center hover:bg-ink hover:text-paper transition-all"
+                                    id="hero-linkedin-btn"
+                                >
+                                    <Linkedin size={16} />
+                                </a>
                             </div>
-                            <span className="font-heading font-bold text-sm leading-none">
-                                <ScrambleText text={s.label} trigger={hoveredCard === s.label} />
-                            </span>
                         </div>
-                    ))}
+                    </FadeUp>
+
+                    {/* Metrics strip */}
+                    <FadeUp delay={0.55}>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <MetricWidget label="Projects" value={portfolioData.projects.length} sub="BUILDS" />
+                            <MetricWidget label="Certifications" value={portfolioData.certifications.length} sub="VERIFIED" />
+                            <MetricWidget label="Experience" value="01+" sub="POSITIONS" />
+                            <MetricWidget label="Status" value="OPEN" sub="FOR_WORK" />
+                        </div>
+                    </FadeUp>
                 </div>
             </section>
 
-            {/* ── CTA ──────────────────────────────────────── */}
-            <section className="soft-card bg-clr-purple text-white p-10 sm:p-16 mb-20 text-center relative overflow-hidden border-4 border-foreground shadow-[10px_10px_0px_0px_#9333EA]">
-                <div className="absolute top-0 right-0 w-48 h-48 bg-white opacity-20 rounded-full -translate-y-1/2 translate-x-1/2" />
-                <h2 className="font-heading font-black text-3xl sm:text-5xl mb-8 relative z-10">
-                    READY_FOR_THE_FUTURE?
-                </h2>
-                <div className="flex flex-wrap justify-center gap-4 relative z-10">
-                    <SoftBtn to="/contact" className="bg-white text-clr-purple border-2 border-foreground">
-                        SAY_HELLO
-                    </SoftBtn>
-                    <SoftBtn href={socialLinks.linkedin} ghost className="border-2 border-white text-white bg-transparent">
-                        LINKEDIN
-                    </SoftBtn>
+            {/* ══ SELECTED WORK ══════════════════════════════ */}
+            <section className="mt-32 mb-28">
+                <SectionRule label="// [01] SELECTED_WORK" title="PROJECTS" />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {projects.slice(0, 4).map((p, i) => (
+                        <motion.div
+                            key={p.id}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: '-80px' }}
+                            transition={{ duration: 0.5, delay: i * 0.1 }}
+                        >
+                            <ModuleCard {...p} idx={i + 1} />
+                        </motion.div>
+                    ))}
+                </div>
+                <div className="mt-8 flex justify-end">
+                    <Link to="/projects" className="btn-ghost" id="all-projects-btn">
+                        ALL_PROJECTS <ArrowRight size={14} />
+                    </Link>
                 </div>
             </section>
 
-            <footer className="py-8 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-[10px] font-bold opacity-30">
-                <div className="flex gap-3">
-                    <span>© 2026 PRAJEETH_H</span>
-                    <span>•</span>
-                    <span>ALL_SYSTEMS_NOMINAL</span>
-                </div>
-                <div className="flex gap-4">
-                    {['GH', 'LI', 'LC', 'HR'].map(l => (
-                        <span key={l} className="hover:text-clr-blue cursor-pointer">{l}</span>
+            {/* ══ EXPERTISE QUICK ════════════════════════════ */}
+            <section className="mb-28">
+                <SectionRule label="// [02] TECHNICAL_STACK" title="SKILLS" />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {[
+                        {
+                            id: 'skills-ai',
+                            label: 'AI / ML', moduleId: '0xA1',
+                            items: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'OpenCV', 'Pandas'],
+                        },
+                        {
+                            id: 'skills-web',
+                            label: 'FULL-STACK', moduleId: '0xB2',
+                            items: ['React', 'Next.js', 'FastAPI', 'Node.js', 'Django'],
+                        },
+                        {
+                            id: 'skills-infra',
+                            label: 'INFRA / DATA', moduleId: '0xC3',
+                            items: ['Docker', 'Azure', 'MongoDB', 'PostgreSQL', 'Redis'],
+                        },
+                    ].map(({ id, label, moduleId, items }) => (
+                        <motion.div
+                            key={id}
+                            id={id}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: '-60px' }}
+                            transition={{ duration: 0.5 }}
+                            className="paper-card"
+                        >
+                            <div className="module-header">
+                                <span>{label}</span>
+                                <span className="opacity-40">{moduleId}</span>
+                            </div>
+                            <div className="p-6 space-y-2">
+                                {items.map(item => (
+                                    <div key={item}
+                                        className="flex items-center justify-between border-b border-ink/8 pb-2">
+                                        <span className="font-body text-xs text-ink/70">{item}</span>
+                                        <ChevronRight size={10} className="text-ink/20" />
+                                    </div>
+                                ))}
+                            </div>
+                        </motion.div>
                     ))}
                 </div>
-            </footer>
+                <div className="mt-6 flex justify-end">
+                    <Link to="/skills" className="btn-ghost" id="all-skills-btn">
+                        FULL_STACK <ArrowRight size={14} />
+                    </Link>
+                </div>
+            </section>
+
+            {/* ══ CTA BAND ════════════════════════════════════ */}
+            <section className="mb-24">
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="bg-ink text-paper p-12 sm:p-16 relative overflow-hidden"
+                    style={{ boxShadow: '0 0 0 2px #111111' }}
+                >
+                    {/* Animated green beam running along the edges of the ink band */}
+                    <BorderBeam borderWidth={3} duration={10} colorFrom="#00FF41" />
+
+                    {/* HUD corners */}
+                    <span className="absolute top-4 left-4 font-label text-[9px] text-paper/20 uppercase tracking-widest">
+                        [MODULE: CTA_TERMINAL]
+                    </span>
+                    <span className="absolute bottom-4 right-4 font-label text-[9px] text-paper/20 uppercase tracking-widest">
+                        &lt;PRIORITY: HIGH&gt;
+                    </span>
+
+                    <p className="font-label text-[10px] uppercase tracking-[0.2em] text-paper/40 mb-4">
+                        // OPEN_FOR_COLLABORATION
+                    </p>
+                    <h2 className="font-headline text-4xl sm:text-6xl font-black uppercase tracking-tight mb-8">
+                        LET'S BUILD<br />
+                        <span style={{ color: '#00FF41' }}>SOMETHING.</span>
+                    </h2>
+                    <div className="flex flex-wrap gap-4">
+                        <Link to="/contact" className="btn-ghost border-paper text-paper hover:bg-paper hover:text-ink" id="cta-contact-btn">
+                            INITIATE_CONTACT <ArrowRight size={16} />
+                        </Link>
+                        <a
+                            href={personal.resumeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-label text-[11px] uppercase tracking-widest text-paper/60 flex items-center gap-2 hover:text-paper transition-colors"
+                        >
+                            DOWNLOAD_RESUME <ExternalLink size={12} />
+                        </a>
+                    </div>
+                </motion.div>
+            </section>
         </div>
     );
 };
 
 export default Home;
+

@@ -1,49 +1,55 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ScrambleText } from '../Shared/ScrambleText';
-import StatusBadge from '../Shared/StatusBadge';
 
-const dockItems = [
-    { path: '/', label: '01_HOME' },
-    { path: '/about', label: '02_ABOUT' },
-    { path: '/projects', label: '03_WORK' },
-    { path: '/skills', label: '04_SKILLS' },
-    { path: '/contact', label: '05_HELLO' },
+const NAV_ITEMS = [
+    { path: '/',         label: '/home',     idx: '01' },
+    { path: '/about',   label: '/about',    idx: '02' },
+    { path: '/projects', label: '/work',    idx: '03' },
+    { path: '/skills',  label: '/skills',   idx: '04' },
+    { path: '/contact', label: '/connect',  idx: '05' },
 ];
 
 const Navigation = () => {
     const location = useLocation();
+    const [hoveredPath, setHoveredPath] = useState(null);
 
     return (
         <nav
-            className="fixed z-[1000] flex items-center gap-3 sm:gap-5 soft-card"
-            style={{
-                bottom: '20px',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                padding: '8px 20px',
-                whiteSpace: 'nowrap',
-                borderRadius: '100px',
-                boxShadow: '3px 3px 0px 0px rgba(0,0,0,1)'
-            }}
+            className="nav-dock"
+            role="navigation"
+            aria-label="Main Navigation"
         >
-            <StatusBadge latency={24} status="ACTIVE" />
+            {/* Status pulse */}
+            <div className="flex items-center gap-1.5 px-3 border-r border-ink/20">
+                <span
+                    className="w-1.5 h-1.5 rounded-full animate-pulse"
+                    style={{ backgroundColor: '#00FF41', animationDuration: '2s' }}
+                />
+                <span className="font-label text-[9px] uppercase tracking-widest text-ink/50 font-bold">
+                    ONLINE
+                </span>
+            </div>
 
-            {dockItems.map((item) => {
+            {NAV_ITEMS.map((item) => {
                 const isActive = location.pathname === item.path;
+                const isHovered = hoveredPath === item.path;
+
                 return (
                     <Link
                         key={item.path}
                         to={item.path}
-                        className="relative py-1 font-mono text-[10px] sm:text-[11px] font-bold uppercase transition-all duration-200"
-                        style={{ 
-                            color: isActive ? 'var(--accent)' : 'var(--foreground)',
-                        }}
+                        className={`nav-item ${isActive ? 'active' : ''}`}
+                        onMouseEnter={() => setHoveredPath(item.path)}
+                        onMouseLeave={() => setHoveredPath(null)}
+                        aria-current={isActive ? 'page' : undefined}
                     >
-                        <ScrambleText text={item.label} duration={400} />
-                        {isActive && (
-                            <div className="absolute -bottom-1 left-0 w-full h-[2px] bg-accent rounded-full" />
-                        )}
+                        <span
+                            className="font-label text-[8px] tracking-widest"
+                            style={{ color: isActive ? '#00FF41' : 'rgba(17,17,17,0.3)', marginRight: 2 }}
+                        >
+                            {item.idx}
+                        </span>
+                        {item.label}
                     </Link>
                 );
             })}

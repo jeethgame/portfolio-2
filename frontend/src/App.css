@@ -1,25 +1,2 @@
-/* Basic App container */
-.App {
-    min-height: 100vh;
-}
-
-/* Base animations that might be used by framer-motion or global classes */
-@keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-}
-
-.animate-float {
-    animation: float 6s ease-in-out infinite;
-}
-
-/* Selection colors */
-::selection {
-    background: #22C55E;
-    color: white;
-}
-
-::-moz-selection {
-    background: #22C55E;
-    color: white;
-}
+/* App.css — minimal resets, everything else in index.css */
+* { box-sizing: border-box; margin: 0; padding: 0; }

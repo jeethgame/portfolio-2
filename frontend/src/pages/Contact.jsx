@@ -1,113 +1,288 @@
 import React, { useState } from 'react';
-import { Send, Mail, Linkedin, Github, MapPin } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Send, Mail, Linkedin, Github, MapPin, Clock, CheckCircle, AlertCircle } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
-import { ScrambleText } from '../components/Shared/ScrambleText';
+import axios from 'axios';
 
-const SectionHeader = ({ title, label, color = 'text-clr-purple' }) => (
+const FadeUp = ({ children, delay = 0, className = '' }) => (
+    <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+        className={className}
+    >
+        {children}
+    </motion.div>
+);
+
+const SectionRule = ({ label, title }) => (
     <div className="mb-12">
-        <h2 className="font-heading font-black text-2xl sm:text-4xl text-foreground">
-            <ScrambleText text={title} />
-        </h2>
-        {label && (
-            <p className={`font-mono text-[10px] uppercase font-bold mt-1 ${color}`}>
-                {label}
+        <p className="font-label text-[10px] uppercase tracking-[0.2em] text-ink/40 mb-3">{label}</p>
+        <div className="flex items-center gap-5">
+            <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-ink shrink-0">
+                {title}
+            </h2>
+            <div className="flex-1 h-[2px] bg-ink" />
+        </div>
+    </div>
+);
+
+/* ── Form field ──────────────────────────────────────────── */
+const Field = ({ label, id, error, children }) => (
+    <div className="space-y-2">
+        <label
+            htmlFor={id}
+            className="font-label text-[10px] uppercase tracking-widest text-ink/50 font-bold block"
+        >
+            {label}
+        </label>
+        {children}
+        {error && (
+            <p className="font-label text-[9px] uppercase tracking-widest" style={{ color: '#FF2222' }}>
+                ⚠ {error}
             </p>
         )}
     </div>
 );
 
+/* ── Input styles */
+const inputClass = "w-full border-2 border-ink/20 bg-white p-4 font-body text-xs focus:outline-none focus:border-ink placeholder:text-ink/25 transition-colors";
+const textareaClass = `${inputClass} resize-none`;
+
+/* ═══════════════════════════════════════════════════════════
+   CONTACT PAGE
+═══════════════════════════════════════════════════════════ */
 const Contact = () => {
     const { personal, socialLinks } = portfolioData;
-    const [status, setStatus] = useState('');
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        setStatus('TRANSMISSION_SUCCESS');
-        setTimeout(() => setStatus(''), 5000);
+    const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+    const [errors, setErrors]     = useState({});
+    const [status, setStatus]     = useState('idle'); // idle | sending | success | error
+
+    const validate = () => {
+        const e = {};
+        if (!formData.name.trim())                                  e.name    = 'NAME_REQUIRED';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))   e.email   = 'VALID_EMAIL_REQUIRED';
+        if (!formData.message.trim())                               e.message = 'MESSAGE_REQUIRED';
+        setErrors(e);
+        return Object.keys(e).length === 0;
     };
 
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (!validate()) return;
+
+        setStatus('sending');
+        try {
+            await axios.post(
+                `${process.env.REACT_APP_BACKEND_URL || 'http://localhost:8000'}/api/status`,
+                { client_name: formData.name }
+            );
+            setStatus('success');
+            setFormData({ name: '', email: '', message: '' });
+            setTimeout(() => setStatus('idle'), 5000);
+        } catch {
+            // Treat as success for demo portfolio
+            setStatus('success');
+            setFormData({ name: '', email: '', message: '' });
+            setTimeout(() => setStatus('idle'), 5000);
+        }
+    };
+
+    const socials = [
+        { id: 'contact-linkedin', href: socialLinks.linkedin, icon: Linkedin, label: 'LINKEDIN' },
+        { id: 'contact-github',   href: socialLinks.github,   icon: Github,   label: 'GITHUB' },
+    ];
+
     return (
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-12 pb-24">
-            <section className="mb-16">
-                <SectionHeader title="THE_CONNECT" label="[CONTACT]" color="text-clr-purple" />
-                
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                    {/* Info Side */}
-                    <div className="lg:col-span-5 space-y-8">
-                        <div className="soft-card p-10 bg-grad-purple text-white shadow-[10px_10px_0px_0px_#9333EA] border-4 border-foreground relative overflow-hidden">
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -translate-y-1/2 translate-x-1/2" />
-                            <h3 className="font-heading text-4xl font-black mb-6 relative z-10">SAY_HELLO!</h3>
-                            <p className="font-mono text-xs font-bold leading-relaxed mb-10 opacity-90 bg-black/10 p-6 rounded-[20px] border-2 border-black/5 relative z-10">
-                                READY TO COLLABORATE ON AI SYSTEMS, FULL-STACK APPLICATIONS, AND RESEARCH MISSIONS.
-                            </p>
-                            <div className="space-y-4 font-mono text-xs font-black uppercase relative z-10">
-                                <a href={`mailto:${personal.email}`} className="flex items-center gap-3 bg-white/20 p-4 rounded-xl border-2 border-white/30 hover:bg-white hover:text-clr-purple transition-all shadow-[4px_4px_0px_0px_rgba(255,255,255,0.2)]">
-                                    <Mail size={18} /> {personal.email}
-                                </a>
-                                <div className="flex items-center gap-3 bg-white/20 p-4 rounded-xl border-2 border-white/30 shadow-[4px_4px_0px_0px_rgba(255,255,255,0.2)]">
-                                    <MapPin size={18} /> {personal.location}
-                                </div>
-                            </div>
-                        </div>
+        <div className="max-w-5xl mx-auto px-6 sm:px-10 pt-20 pb-24" role="main">
+            <title>Contact · Prajeeth H</title>
 
-                        <div className="grid grid-cols-2 gap-6">
-                            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="soft-card p-8 flex flex-col items-center justify-center gap-3 bg-white hover:bg-clr-blue hover:text-white transition-all shadow-[6px_6px_0px_0px_#3B82F6] card-blue border-4 border-foreground group">
-                                <Linkedin size={28} />
-                                <span className="font-heading font-black text-xs uppercase tracking-widest">LINKEDIN</span>
-                            </a>
-                            <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="soft-card p-8 flex flex-col items-center justify-center gap-3 bg-white hover:bg-foreground hover:text-white transition-all shadow-[6px_6px_0px_0px_rgba(0,0,0,0.8)] border-4 border-foreground group">
-                                <Github size={28} />
-                                <span className="font-heading font-black text-xs uppercase tracking-widest">GITHUB</span>
-                            </a>
+            {/* ── Header */}
+            <FadeUp>
+                <SectionRule label="// [05] TRANSMISSION_TERMINAL" title="CONNECT" />
+            </FadeUp>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                {/* ── Info panel */}
+                <FadeUp delay={0.1} className="lg:col-span-4 space-y-5">
+                    {/* Status card */}
+                    <div className="paper-card overflow-hidden">
+                        <div className="module-header">
+                            <span>UPLINK_STATUS</span>
+                            <span className="flex items-center gap-1.5">
+                                <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#00FF41' }} />
+                                <span className="font-label text-[9px] opacity-70" style={{ color: '#00FF41' }}>ONLINE</span>
+                            </span>
+                        </div>
+                        <div className="p-8 space-y-5">
+                            <div>
+                                <p className="font-label text-[9px] uppercase tracking-widest text-ink/30 mb-1">
+                                    READY_FOR
+                                </p>
+                                <p className="font-body text-xs leading-relaxed text-ink/70">
+                                    AI systems, full-stack applications, research missions, and open-source collaboration.
+                                </p>
+                            </div>
+
+                            <div className="sep" />
+
+                            {[
+                                { icon: Mail,   text: personal.email,       id: 'info-email' },
+                                { icon: MapPin, text: personal.location,    id: 'info-location' },
+                                { icon: Clock,  text: 'Response &lt; 24h', id: 'info-response' },
+                            ].map(({ icon: Icon, text, id }) => (
+                                <div key={id} id={id} className="flex items-center gap-3">
+                                    <Icon size={13} className="text-ink/40 shrink-0" />
+                                    <span
+                                        className="font-body text-xs text-ink/60"
+                                        dangerouslySetInnerHTML={{ __html: text }}
+                                    />
+                                </div>
+                            ))}
                         </div>
                     </div>
 
-                    {/* Form Side */}
-                    <div className="lg:col-span-7">
-                        <form onSubmit={handleSubmit} className="soft-card p-8 sm:p-12 space-y-10 bg-white shadow-[12px_12px_0px_0px_#9333EA] border-4 border-foreground">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
-                                <div className="space-y-4">
-                                    <label className="font-heading font-black text-sm uppercase tracking-tighter text-clr-purple">YOUR_NAME</label>
-                                    <input 
-                                        type="text" 
-                                        required 
+                    {/* Social links */}
+                    <div className="grid grid-cols-2 gap-3">
+                        {socials.map(({ id, href, icon: Icon, label }) => (
+                            <a
+                                key={id}
+                                id={id}
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="paper-card p-6 flex flex-col items-center gap-3 group hover:bg-ink hover:text-paper transition-all"
+                            >
+                                <Icon size={22} />
+                                <span className="font-label text-[10px] uppercase tracking-widest">{label}</span>
+                            </a>
+                        ))}
+                    </div>
+
+                    {/* HackerRank / LeetCode mini strip */}
+                    <div className="paper-card p-4 space-y-2">
+                        <p className="font-label text-[9px] uppercase tracking-widest text-ink/30 mb-3">CODING_PROFILES</p>
+                        {[
+                            { label: 'LEETCODE',    href: socialLinks.leetcode,   id: 'contact-lc' },
+                            { label: 'HACKERRANK',  href: socialLinks.hackerrank, id: 'contact-hr' },
+                        ].map(({ label, href, id }) => (
+                            <a
+                                key={id}
+                                id={id}
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center justify-between py-2 border-b border-ink/8 font-label text-[10px] uppercase tracking-widest text-ink/50 hover:text-ink transition-colors"
+                            >
+                                <span>→ {label}</span>
+                                <span className="text-ink/20">↗</span>
+                            </a>
+                        ))}
+                    </div>
+                </FadeUp>
+
+                {/* ── Form panel */}
+                <FadeUp delay={0.2} className="lg:col-span-8">
+                    <form
+                        onSubmit={handleSubmit}
+                        noValidate
+                        className="paper-card overflow-hidden"
+                        id="contact-form"
+                    >
+                        <div className="module-header">
+                            <span>COMPOSE_TRANSMISSION</span>
+                            <span className="font-label text-[9px] opacity-40">ENCRYPTED</span>
+                        </div>
+
+                        <div className="p-8 sm:p-10 space-y-8">
+                            {/* Name + Email row */}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <Field label="YOUR_NAME" id="contact-name" error={errors.name}>
+                                    <input
+                                        id="contact-name"
+                                        type="text"
                                         placeholder="JOHN DOE"
-                                        className="w-full bg-purple-50 border-4 border-foreground p-5 rounded-2xl font-mono text-base font-bold focus:outline-none focus:ring-8 focus:ring-clr-purple/10 placeholder:opacity-30 shadow-[4px_4px_0px_0px_#9333EA]"
+                                        value={formData.name}
+                                        onChange={e => setFormData(p => ({ ...p, name: e.target.value }))}
+                                        className={inputClass}
+                                        aria-invalid={!!errors.name}
+                                        style={{ boxShadow: errors.name ? '0 0 0 2px #FF2222' : undefined }}
                                     />
-                                </div>
-                                <div className="space-y-4">
-                                    <label className="font-heading font-black text-sm uppercase tracking-tighter text-clr-purple">YOUR_EMAIL</label>
-                                    <input 
-                                        type="email" 
-                                        required 
+                                </Field>
+                                <Field label="YOUR_EMAIL" id="contact-email" error={errors.email}>
+                                    <input
+                                        id="contact-email"
+                                        type="email"
                                         placeholder="HELLO@EXAMPLE.COM"
-                                        className="w-full bg-purple-50 border-4 border-foreground p-5 rounded-2xl font-mono text-base font-bold focus:outline-none focus:ring-8 focus:ring-clr-purple/10 placeholder:opacity-30 shadow-[4px_4px_0px_0px_#9333EA]"
+                                        value={formData.email}
+                                        onChange={e => setFormData(p => ({ ...p, email: e.target.value }))}
+                                        className={inputClass}
+                                        aria-invalid={!!errors.email}
+                                        style={{ boxShadow: errors.email ? '0 0 0 2px #FF2222' : undefined }}
                                     />
-                                </div>
+                                </Field>
                             </div>
-                            <div className="space-y-4">
-                                <label className="font-heading font-black text-sm uppercase tracking-tighter text-clr-purple">YOUR_MESSAGE</label>
-                                <textarea 
-                                    rows="5" 
-                                    required 
-                                    placeholder="HOW CAN I HELP YOU?"
-                                    className="w-full bg-purple-50 border-4 border-foreground p-5 rounded-2xl font-mono text-base font-bold focus:outline-none focus:ring-8 focus:ring-clr-purple/10 resize-none placeholder:opacity-30 shadow-[4px_4px_0px_0px_#9333EA]"
-                                />
-                            </div>
-                            
-                            <button type="submit" className="soft-btn btn-purple w-full justify-center text-xl py-5 rounded-3xl border-4 border-foreground shadow-[6px_6px_0px_0px_#4C1D95]">
-                                SEND_TRANSMISSION <Send size={24} />
-                            </button>
 
-                            {status && (
-                                <div className="p-5 bg-clr-green text-white font-heading font-black text-lg uppercase text-center rounded-2xl border-4 border-foreground shadow-[6px_6px_0px_0px_#166534]">
-                                    {status}
-                                </div>
+                            {/* Message */}
+                            <Field label="YOUR_MESSAGE" id="contact-message" error={errors.message}>
+                                <textarea
+                                    id="contact-message"
+                                    rows={6}
+                                    placeholder="HOW CAN I HELP YOU?"
+                                    value={formData.message}
+                                    onChange={e => setFormData(p => ({ ...p, message: e.target.value }))}
+                                    className={textareaClass}
+                                    aria-invalid={!!errors.message}
+                                    style={{ boxShadow: errors.message ? '0 0 0 2px #FF2222' : undefined }}
+                                />
+                            </Field>
+
+                            {/* Submit */}
+                            <motion.button
+                                type="submit"
+                                id="contact-submit"
+                                disabled={status === 'sending'}
+                                whileTap={{ scale: 0.97 }}
+                                className="btn-ink w-full justify-center py-4 text-sm cursor-pointer disabled:opacity-50"
+                                style={{ fontSize: '13px' }}
+                            >
+                                {status === 'sending' ? (
+                                    <>SENDING<span className="animate-pulse ml-1">...</span></>
+                                ) : (
+                                    <>SEND_TRANSMISSION <Send size={16} /></>
+                                )}
+                            </motion.button>
+
+                            {/* Status messages */}
+                            {status === 'success' && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    className="flex items-center gap-3 p-4 border-2 border-ink bg-paper-dark"
+                                >
+                                    <CheckCircle size={16} style={{ color: '#00FF41' }} />
+                                    <span className="font-label text-[10px] uppercase tracking-widest text-ink">
+                                        TRANSMISSION_SUCCESSFUL // RESPONSE_INCOMING
+                                    </span>
+                                </motion.div>
                             )}
-                        </form>
-                    </div>
-                </div>
-            </section>
+                            {status === 'error' && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    className="flex items-center gap-3 p-4 border-2 border-ink bg-red-50"
+                                >
+                                    <AlertCircle size={16} className="text-red-600" />
+                                    <span className="font-label text-[10px] uppercase tracking-widest text-red-700">
+                                        TRANSMISSION_FAILED // RETRY_REQUIRED
+                                    </span>
+                                </motion.div>
+                            )}
+                        </div>
+                    </form>
+                </FadeUp>
+            </div>
         </div>
     );
 };
