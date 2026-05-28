@@ -117,15 +117,13 @@ const Home = () => {
         <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-20">
             {/* ══ HERO ═══════════════════════════════════════ */}
             <section className="min-h-[85vh] flex flex-col justify-center relative overflow-hidden" role="region" aria-label="Hero">
-                {/* Background Ripple canvas element for interactive grid clicking */}
-                <div className="absolute inset-0 z-0 opacity-40">
-                    <BackgroundRippleEffect rows={8} cols={20} cellSize={65} />
-                </div>
+                {/* Background interactive grid canvas */}
+                <BackgroundRippleEffect gridSize={80} />
 
-                <div className="relative z-10">
+                <div className="relative z-10 pointer-events-none">
                     {/* Meta strip */}
                     <FadeUp delay={0.05}>
-                        <div className="meta-strip mb-8">
+                        <div className="meta-strip mb-8 pointer-events-auto">
                             <div className="hud-chip-fill hud-chip">AVAILABLE</div>
                             <div className="divider" />
                             <span>B.TECH AI · 2024–2028</span>
@@ -137,7 +135,7 @@ const Home = () => {
                     {/* Display name */}
                     <FadeUp delay={0.1}>
                         <h1
-                            className="dot-matrix cursor-blink mb-2"
+                            className="dot-matrix cursor-blink mb-2 pointer-events-auto"
                             style={{ letterSpacing: '-0.03em' }}
                         >
                             {displayText}
@@ -146,7 +144,7 @@ const Home = () => {
 
                     {/* Role line */}
                     <FadeUp delay={0.25}>
-                        <div className="flex items-center gap-4 mb-10 mt-4">
+                        <div className="flex items-center gap-4 mb-10 mt-4 pointer-events-auto">
                             <div className="h-[2px] w-12 bg-ink" />
                             <p className="font-headline text-lg sm:text-2xl font-semibold uppercase tracking-tight text-ink/70">
                                 AI &amp; ML Engineer · Python Developer · Full-Stack Builder
@@ -156,7 +154,7 @@ const Home = () => {
 
                     {/* CTA row */}
                     <FadeUp delay={0.45}>
-                        <div className="flex flex-wrap items-center gap-4 mb-16">
+                        <div className="flex flex-wrap items-center gap-4 mb-16 pointer-events-auto">
                             <Link to="/projects" className="btn-ink" id="hero-projects-btn">
                                 VIEW_WORK <ArrowRight size={16} />
                             </Link>
@@ -188,7 +186,7 @@ const Home = () => {
 
                     {/* Metrics strip */}
                     <FadeUp delay={0.55}>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pointer-events-auto">
                             <MetricWidget label="Projects" value={portfolioData.projects.length} sub="BUILDS" />
                             <MetricWidget label="Certifications" value={portfolioData.certifications.length} sub="VERIFIED" />
                             <MetricWidget label="Experience" value="01+" sub="POSITIONS" />
