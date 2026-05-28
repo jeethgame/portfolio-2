@@ -16,11 +16,8 @@ export const BackgroundRippleEffect = ({
   effectColor = "rgba(17,17,17,0.5)",
   darkEffectColor = "rgba(253,251,247,0.5)",
   trailLength = 4,
-  idleSpeed = 0.15,
   glow = true,
   glowRadius = 18,
-  idleRandomCount = 4,
-  fadeIntensity = 20,
   className,
 }) => {
   const canvasRef = useRef(null);
@@ -28,10 +25,6 @@ export const BackgroundRippleEffect = ({
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   const trailRef = useRef([]);
-  const idleTargetsRef = useRef([]);
-  const idlePositionsRef = useRef([]);
-  const mouseActiveRef = useRef(false);
-  const lastMouseTimeRef = useRef(Date.now());
 
   // ── Dark mode detection ──────────────────────────────
   useEffect(() => {
@@ -60,8 +53,6 @@ export const BackgroundRippleEffect = ({
       if (rawX < 0 || rawY < 0 || rawX > rect.width || rawY > rect.height)
         return;
 
-      mouseActiveRef.current = true;
-      lastMouseTimeRef.current = Date.now();
 
       const snappedX = Math.floor(rawX / gridSize);
       const snappedY = Math.floor(rawY / gridSize);
@@ -98,16 +89,6 @@ export const BackgroundRippleEffect = ({
     const lineColor = isDarkMode ? darkGridColor : gridColor;
     const glowColor = isDarkMode ? darkEffectColor : effectColor;
 
-    // Initialize idle wandering positions
-    const cols = Math.floor(canvas.width / gridSize);
-    const rows = Math.floor(canvas.height / gridSize);
-
-    idleTargetsRef.current = Array.from({ length: idleRandomCount }, () => ({
-      x: Math.floor(Math.random() * cols),
-      y: Math.floor(Math.random() * rows),
-    }));
-    idlePositionsRef.current = idleTargetsRef.current.map((p) => ({ ...p }));
-
     const draw = () => {
       const w = canvas.width;
       const h = canvas.height;
@@ -127,40 +108,6 @@ export const BackgroundRippleEffect = ({
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
         ctx.stroke();
-      }
-
-      // ── Idle animation (when mouse is inactive) ──────
-      const idleThreshold = 2000;
-      if (Date.now() - lastMouseTimeRef.current > idleThreshold) {
-        mouseActiveRef.current = false;
-
-        const currentCols = Math.floor(w / gridSize);
-        const currentRows = Math.floor(h / gridSize);
-
-        idlePositionsRef.current.forEach((pos, i) => {
-          const target = idleTargetsRef.current[i];
-          const dx = target.x - pos.x;
-          const dy = target.y - pos.y;
-
-          if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) {
-            idleTargetsRef.current[i] = {
-              x: Math.floor(Math.random() * currentCols),
-              y: Math.floor(Math.random() * currentRows),
-            };
-          } else {
-            pos.x += dx * idleSpeed;
-            pos.y += dy * idleSpeed;
-          }
-
-          const roundedX = Math.round(pos.x);
-          const roundedY = Math.round(pos.y);
-          const last = trailRef.current[0];
-          if (!last || last.x !== roundedX || last.y !== roundedY) {
-            trailRef.current.unshift({ x: roundedX, y: roundedY });
-            if (trailRef.current.length > trailLength * idleRandomCount)
-              trailRef.current.pop();
-          }
-        });
       }
 
       // ── Draw trail glow on active cells ──────────────
@@ -202,10 +149,8 @@ export const BackgroundRippleEffect = ({
     darkEffectColor,
     isDarkMode,
     trailLength,
-    idleSpeed,
     glow,
     glowRadius,
-    idleRandomCount,
   ]);
 
   return (
