@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, CheckCircle } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
 import { GlowingCard } from '../components/UI/GlowingCards';
+import TextBorderAnimation from '../components/UI/TextBorderAnimation';
 
 const FadeUp = ({ children, delay = 0, className = '' }) => (
     <motion.div

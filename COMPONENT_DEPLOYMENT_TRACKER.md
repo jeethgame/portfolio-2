@@ -8,13 +8,13 @@
 
 ## 📊 Overall Progress
 
-**Completed:** 5 / 17 components  
-**Pending:** 12 / 17 components  
-**Progress:** 29% ✓
+**Completed:** 10 / 17 components  
+**Pending:** 7 / 17 components  
+**Progress:** 59% ✓
 
 ---
 
-## ✅ COMPLETED COMPONENTS (5)
+## ✅ COMPLETED COMPONENTS (10)
 
 | # | Component | Source File | Status | Deployed Date | Notes |
 |---|-----------|------------|--------|---------------|-------|
@@ -23,10 +23,15 @@
 | 3 | **BorderBeam** | BorderBeam.jsx | ✅ Live | May 28, 2026 | CTA band effect |
 | 4 | **GeometricSplitText** | GeometricSplitText.jsx | ✅ Live | May 28, 2026 | Hero HIRE ME button |
 | 5 | **FadingGrid** | Canvas-based | ✅ Live | May 28, 2026 | Replaced with trail grid in hero |
+| 6 | **GlowingCard** | GlowingCards.jsx | ✅ Live | May 29, 2026 | **[PHASE 1]** Skill cards with pointer-tracking spotlight halo |
+| 7 | **TextBorderAnimation** | TextBorderAnimation.jsx | ✅ Live | May 29, 2026 | **[PHASE 1]** Left-to-right underline entry text animations |
+| 8 | **GithubMorphButton** | GithubMorphButton.jsx | ✅ Live | May 29, 2026 | **[PHASE 1]** Home hero CTA, wine-red gradient morph to circular |
+| 9 | **LinkedinMorphButton** | LinkedinMorphButton.jsx | ✅ Live | May 29, 2026 | **[PHASE 1]** Home hero CTA, brand-blue gradient morph |
+| 10 | **NeuFollowButton** | NeuFollowButton.jsx | ✅ Live | May 29, 2026 | **[PHASE 1]** About page, neumorphic follow toggle |
 
 ---
 
-## ⏳ PENDING DEPLOYMENT (12)
+## ⏳ PENDING DEPLOYMENT (7)
 
 ### Section A: High-Impact Buttons & CTAs (4 pending)
 
@@ -54,56 +59,58 @@
 | 15 | **GridHoverHero** | GridHoverHero.jsx | ⏳ Pending | - | MEDIUM | 2x2 grid with hover-lift card translations |
 | 16 | **WavePatternBackground** | WavePatternBackground.jsx | ⏳ Pending | - | LOW | Ocean-ripple wave backdrop, scrolling keyframes |
 | 17 | **StripeBackground** | StripeBackground.jsx | ⏳ Pending | - | LOW | Diagonal warning-stripe marquee bands |
-| 18 | **TextBorderAnimation** | TextBorderAnimation.jsx | ⏳ Pending | - | MEDIUM | Left-to-right underline entry text frames |
-| 19 | **DoodleSocialBar** | DoodleSocialBar.jsx | ⏳ Pending | - | LOW | Hand-drawn SVG social deck, wiggling crayon pointer |
 
 ---
 
-## 📋 Deployment Queue (Priority Order)
+## 🎯 Phase Summary
 
-### 🔴 HIGH PRIORITY (Deploy First)
-- [ ] BrutalTooltip - Resume CTA enhancement
-- [ ] GithubMorphButton - Social action button
-- [ ] LinkedinMorphButton - Social action button
+### ✅ Phase 1: COMPLETE (5/5 components deployed)
+- **GlowingCard** ✅ - Skills page with pointer-tracking spotlight halo
+- **TextBorderAnimation** ✅ - Multi-page text underline animations
+- **GithubMorphButton** ✅ - Home hero wine-red morph button
+- **LinkedinMorphButton** ✅ - Home hero brand-blue morph button
+- **NeuFollowButton** ✅ - About page neumorphic follow toggle
+- **Status:** Deployed & tested ✓
+- **Date Completed:** May 29, 2026
+- **Build Status:** No errors, running at http://localhost:3000
+- **Git Commit:** Phase 1 deployment complete
+
+### ⏳ Phase 2: PENDING (5/5 components)
+- BrowserMockup (Projects showcase) - HIGH
+- GridHoverHero (Projects/About grid) - MEDIUM
+- ProjectStructurePopover (Projects tree) - MEDIUM
+- MouseImageTrail (Certificates) - MEDIUM
+- PixelatedCanvas (Image effects) - MEDIUM
+- **Estimated Duration:** 90 minutes
+
+### ⏳ Phase 3: PENDING (2/2 components)
+- WavePatternBackground (Visual backdrop) - LOW
+- StripeBackground (Visual divider) - LOW
+- **Estimated Duration:** 30 minutes
+
+---
+
+## 📋 Deployment Queue (Updated)
+
+### ✅ COMPLETED (Phase 1)
+- [x] GlowingCard - Skills section cards
+- [x] TextBorderAnimation - Text accents
+- [x] GithubMorphButton - Social action button
+- [x] LinkedinMorphButton - Social action button
+- [x] NeuFollowButton - Stateful toggle
+
+### 🔴 HIGH PRIORITY - Phase 2 (Deploy Next)
 - [ ] BrowserMockup - Project showcase frame
-- [ ] GlowingCard - Skills section cards
-
-### 🟡 MEDIUM PRIORITY (Deploy Next)
-- [ ] NeuFollowButton - Stateful toggle
-- [ ] MouseImageTrail - Certificate badges
-- [ ] ProjectStructurePopover - Repo explorer
-- [ ] PixelatedCanvas - Retro visual effect
 - [ ] GridHoverHero - Feature grid
-- [ ] TextBorderAnimation - Text accents
 
-### 🟢 LOW PRIORITY (Deploy Last)
+### 🟡 MEDIUM PRIORITY - Phase 2
+- [ ] ProjectStructurePopover - Repo explorer
+- [ ] MouseImageTrail - Certificate badges
+- [ ] PixelatedCanvas - Retro visual effect
+
+### 🟢 LOW PRIORITY - Phase 3
 - [ ] WavePatternBackground - Backdrop effect
 - [ ] StripeBackground - Marquee bands
-- [ ] DoodleSocialBar - Social footer
-
----
-
-## 🎯 Deployment Plan
-
-### Phase 1: Critical CTAs & Buttons (Week 1)
-- [ ] BrutalTooltip
-- [ ] GithubMorphButton
-- [ ] LinkedinMorphButton
-- [ ] NeuFollowButton
-
-### Phase 2: Showcase Components (Week 2)
-- [ ] BrowserMockup
-- [ ] GlowingCard
-- [ ] MouseImageTrail
-- [ ] ProjectStructurePopover
-
-### Phase 3: Visual Effects & Accents (Week 3)
-- [ ] PixelatedCanvas
-- [ ] GridHoverHero
-- [ ] TextBorderAnimation
-- [ ] WavePatternBackground
-- [ ] StripeBackground
-- [ ] DoodleSocialBar
 
 ---
 

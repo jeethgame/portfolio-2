@@ -4,6 +4,8 @@ import { ArrowRight, MapPin, GraduationCap, Briefcase, ExternalLink } from 'luci
 import { portfolioData } from '../mock/portfolioData';
 import { PixelatedCanvas } from '../components/UI/pixelated-canvas';
 import { InteractiveCard } from '../components/UI/InteractiveCard';
+import TextBorderAnimation from '../components/UI/TextBorderAnimation';
+import NeuFollowButton from '../components/UI/NeuFollowButton';
 
 const FadeUp = ({ children, delay = 0, className = '' }) => (
     <motion.div
@@ -128,6 +130,27 @@ const About = () => {
                                     <p className="font-body text-sm leading-relaxed text-ink/70">
                                         {personal.about}
                                     </p>
+                                </div>
+                            </div>
+                        </FadeUp>
+
+                        <FadeUp delay={0.2}>
+                            <div className="paper-card">
+                                <div className="module-header">
+                                    <span>STAY_CONNECTED</span>
+                                    <span className="opacity-40">FOLLOW</span>
+                                </div>
+                                <div className="p-8">
+                                    <p className="font-body text-sm leading-relaxed text-ink/70 mb-6">
+                                        Get updates on new projects, insights, and innovations. Subscribe to stay in the loop.
+                                    </p>
+                                    <div className="flex items-center gap-3">
+                                        <NeuFollowButton 
+                                            activeLabel="SUBSCRIBED"
+                                            inactiveLabel="FOLLOW"
+                                            className="font-label text-[10px]"
+                                        />
+                                    </div>
                                 </div>
                             </div>
                         </FadeUp>

@@ -7,6 +7,9 @@ import { BackgroundRippleEffect } from '../components/UI/background-ripple-effec
 import { Code, CodeHeader, CodeBlock } from '../components/UI/Code';
 import { BorderBeam } from '../components/UI/BorderBeam';
 import { GeometricSplitText } from '../components/UI/GeometricSplitText';
+import TextBorderAnimation from '../components/UI/TextBorderAnimation';
+import GithubMorphButton from '../components/UI/GithubMorphButton';
+import LinkedinMorphButton from '../components/UI/LinkedinMorphButton';
 
 /* ── Fade-up wrapper ─────────────────────────────────────── */
 const FadeUp = ({ children, delay = 0, className = '' }) => (
@@ -168,18 +171,16 @@ const Home = () => {
                                 <GeometricSplitText text="HIRE ME" />
                             </a>
                             <div className="flex items-center gap-3 ml-2">
-                                <a href={socialLinks.github} target="_blank" rel="noopener noreferrer"
-                                    className="w-10 h-10 border-2 border-ink flex items-center justify-center hover:bg-ink hover:text-paper transition-all"
-                                    id="hero-github-btn"
-                                >
-                                    <Github size={16} />
-                                </a>
-                                <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer"
-                                    className="w-10 h-10 border-2 border-ink flex items-center justify-center hover:bg-ink hover:text-paper transition-all"
-                                    id="hero-linkedin-btn"
-                                >
-                                    <Linkedin size={16} />
-                                </a>
+                                <GithubMorphButton 
+                                    href={socialLinks.github}
+                                    label="GITHUB"
+                                    buttonClassName="p-3"
+                                />
+                                <LinkedinMorphButton 
+                                    href={socialLinks.linkedin}
+                                    label="LINKEDIN"
+                                    buttonClassName="p-3"
+                                />
                             </div>
                         </div>
                     </FadeUp>
