@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navigation from './Navigation';
 import Footer from './Footer';
 import ThemeToggle from '../UI/ThemeToggle';
+import Grid from '../UI/grid';
 
 const Layout = ({ children }) => {
     const [time, setTime] = useState('');
@@ -22,6 +23,10 @@ const Layout = ({ children }) => {
 
     return (
         <div className="min-h-screen relative overflow-x-hidden bg-paper">
+            {/* ── Premium Grid Backdrop ────────────────────── */}
+            <div className="absolute inset-0 z-0 pointer-events-none opacity-40 dark:opacity-25">
+                <Grid />
+            </div>
             {/* ── Top-Left Corner metadata ─────────────────── */}
             <div className="fixed top-5 left-5 z-50 pointer-events-none hidden sm:flex flex-col gap-1.5">
                 <div className="hud-chip hud-chip-fill">

@@ -154,16 +154,6 @@ const Home = () => {
                         </div>
                     </FadeUp>
 
-                    {/* Typewriter bio */}
-                    <FadeUp delay={0.35}>
-                        <div className="max-w-2xl mb-12">
-                            <Code code={personal.about} className="border border-ink bg-paper shadow-hard select-none">
-                                <CodeHeader title="SYSTEM.BRIEF" copyButton={false} />
-                                <CodeBlock lang="javascript" writing={true} duration={3500} delay={600} />
-                            </Code>
-                        </div>
-                    </FadeUp>
-
                     {/* CTA row */}
                     <FadeUp delay={0.45}>
                         <div className="flex flex-wrap items-center gap-4 mb-16">
