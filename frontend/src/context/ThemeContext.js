@@ -3,30 +3,26 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState('mono');
 
   useEffect(() => {
-    // Load theme from localStorage on mount
-    const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+    const savedTheme = localStorage.getItem('portfolio-theme') === 'colorful' ? 'colorful' : 'mono';
     setTheme(savedTheme);
     applyTheme(savedTheme);
   }, []);
 
   const applyTheme = (themeName) => {
     const root = document.documentElement;
-    if (themeName === 'dark') {
-      root.classList.add('dark-hud');
-      root.style.colorScheme = 'dark';
-    } else {
-      root.classList.remove('dark-hud');
-      root.style.colorScheme = 'light';
-    }
+    root.classList.remove('dark-hud');
+    root.style.colorScheme = 'light';
+    root.setAttribute('data-theme', themeName);
   };
 
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
+    const newTheme = theme === 'mono' ? 'colorful' : 'mono';
     setTheme(newTheme);
     localStorage.setItem('portfolio-theme', newTheme);
+    localStorage.setItem('pj-theme', newTheme);
     applyTheme(newTheme);
   };
 

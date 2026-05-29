@@ -1,18 +1,54 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * TextBorderAnimation Component (adapted from Animata Design)
- * Renders a high-fidelity sliding underline animation on hover.
- * Integrates directly with the Graphite Paper & Midnight Matrix palette.
+ * TextBorderAnimation Component
+ * Renders a sliding underline that draws when the text scrolls into view.
  */
 export default function TextBorderAnimation({
   text = "Programming",
   className = "",
-  underlineClassName = "bg-ink", // Uses the theme-aware design system ink
+  underlineClassName = "bg-ink",
+  once = true,
 }) {
+  const rootRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
   const [isHoveredIn, setIsHoveredIn] = useState(false);
   const [isHoveredOut, setIsHoveredOut] = useState(false);
+
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          if (once) observer.unobserve(entry.target);
+          return;
+        }
+
+        if (!once) {
+          setIsVisible(false);
+        }
+      },
+      { threshold: 0.45 }
+    );
+
+    observer.observe(node);
+
+    return () => observer.disconnect();
+  }, [once]);
+
+  useEffect(() => {
+    if (!isHoveredOut) return undefined;
+
+    const timer = setTimeout(() => {
+      setIsHoveredOut(false);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [isHoveredOut]);
 
   const handleHover = () => {
     setIsHoveredIn(true);
@@ -23,22 +59,12 @@ export default function TextBorderAnimation({
     setIsHoveredOut(true);
   };
 
-  useEffect(() => {
-    if (isHoveredOut) {
-      const timer = setTimeout(() => {
-        setIsHoveredOut(false);
-      }, 300);
-
-      return () => clearTimeout(timer);
-    }
-  }, [isHoveredOut]);
-
   return (
     <div
+      ref={rootRef}
       onMouseEnter={handleHover}
       onMouseLeave={handleHoverExit}
-      className="overflow-hidden inline-block cursor-pointer select-none"
-      aria-hidden
+      className="overflow-hidden inline-block select-none"
     >
       <span
         className={cn(
@@ -49,17 +75,15 @@ export default function TextBorderAnimation({
         {text}
       </span>
       <div className="relative mt-1 h-0.5 w-full overflow-hidden">
-        {/* Underline Slide-In */}
         <div
           className={cn(
-            "absolute left-0 top-0 h-full w-full transition-transform duration-300",
+            "absolute left-0 top-0 h-full w-full transition-transform duration-700 ease-out",
             underlineClassName,
-            isHoveredIn
+            isVisible || isHoveredIn
               ? "translate-x-0 transform opacity-100"
               : "-translate-x-full transform opacity-0"
           )}
         />
-        {/* Underline Slide-Out */}
         <div
           className={cn(
             "absolute left-0 top-0 h-full w-full translate-x-0 transform opacity-0 transition-transform duration-300",

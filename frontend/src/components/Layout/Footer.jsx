@@ -8,10 +8,34 @@ const Footer = () => {
     const year = new Date().getFullYear();
 
     const socials = [
-        { href: socialLinks.github,   icon: Github,   label: 'GH',  id: 'github-link' },
-        { href: socialLinks.linkedin, icon: Linkedin, label: 'LI',  id: 'linkedin-link' },
-        { href: `mailto:${personal.email}`, icon: Mail, label: 'ML', id: 'email-link' },
-        { href: socialLinks.leetcode, icon: Code,     label: 'LC',  id: 'leetcode-link' },
+        {
+            href: socialLinks.github,
+            icon: Github,
+            label: 'GH',
+            id: 'github-link',
+            hoverClass: 'hover:border-[#181717] hover:bg-[#181717] hover:text-white',
+        },
+        {
+            href: socialLinks.linkedin,
+            icon: Linkedin,
+            label: 'LI',
+            id: 'linkedin-link',
+            hoverClass: 'hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white',
+        },
+        {
+            href: `mailto:${personal.email}`,
+            icon: Mail,
+            label: 'ML',
+            id: 'email-link',
+            hoverClass: 'hover:border-[#00FF41] hover:bg-[#00FF41] hover:text-ink',
+        },
+        {
+            href: socialLinks.leetcode,
+            icon: Code,
+            label: 'LC',
+            id: 'leetcode-link',
+            hoverClass: 'hover:border-[#FFA116] hover:bg-[#FFA116] hover:text-ink',
+        },
     ];
 
     const quickLinks = [
@@ -63,7 +87,7 @@ const Footer = () => {
                         </p>
                         {/* Social row */}
                         <div className="flex items-center gap-3">
-                            {socials.map(({ href, icon: Icon, label, id }) => (
+                            {socials.map(({ href, icon: Icon, label, id, hoverClass }) => (
                                 <a
                                     key={id}
                                     id={id}
@@ -71,7 +95,7 @@ const Footer = () => {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={label}
-                                    className="w-10 h-10 border-2 border-ink flex items-center justify-center transition-all hover:bg-ink hover:text-paper group"
+                                    className={`w-10 h-10 rounded-md border border-ink/20 bg-transparent text-ink shadow-sm flex items-center justify-center transition-all duration-300 hover:translate-y-1 hover:rounded-full ${hoverClass}`}
                                 >
                                     <Icon size={15} />
                                 </a>

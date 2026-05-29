@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, Mail, Linkedin, Github, MapPin, Clock, CheckCircle, AlertCircle } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
+import TextBorderAnimation from '../components/UI/TextBorderAnimation';
 import axios from 'axios';
 
 const FadeUp = ({ children, delay = 0, className = '' }) => (
@@ -19,8 +20,11 @@ const SectionRule = ({ label, title }) => (
     <div className="mb-12">
         <p className="font-label text-[10px] uppercase tracking-[0.2em] text-ink/40 mb-3">{label}</p>
         <div className="flex items-center gap-5">
-            <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-ink shrink-0">
-                {title}
+            <h2 className="shrink-0">
+                <TextBorderAnimation
+                    text={title}
+                    className="text-3xl sm:text-5xl font-black"
+                />
             </h2>
             <div className="flex-1 h-[2px] bg-ink" />
         </div>
@@ -32,7 +36,7 @@ const Field = ({ label, id, error, children }) => (
     <div className="space-y-2">
         <label
             htmlFor={id}
-            className="font-label text-[10px] uppercase tracking-widest text-ink/50 font-bold block"
+            className="font-label text-[11px] uppercase tracking-widest text-[var(--form-text)] font-black block"
         >
             {label}
         </label>
@@ -46,7 +50,7 @@ const Field = ({ label, id, error, children }) => (
 );
 
 /* ── Input styles */
-const inputClass = "w-full border-2 border-ink/20 bg-white p-4 font-body text-xs focus:outline-none focus:border-ink placeholder:text-ink/25 transition-colors";
+const inputClass = "w-full rounded-sm border-2 border-ink bg-white px-4 py-3 font-body text-xs focus:outline-none focus:border-[var(--accent)] placeholder:text-ink/35 transition-all shadow-[3px_3px_0px_0px_var(--form-shadow)]";
 const textareaClass = `${inputClass} resize-none`;
 
 /* ═══════════════════════════════════════════════════════════
@@ -107,7 +111,7 @@ const Contact = () => {
                 {/* ── Info panel */}
                 <FadeUp delay={0.1} className="lg:col-span-4 space-y-5">
                     {/* Status card */}
-                    <div className="paper-card overflow-hidden">
+                    <div className="contact-info-card paper-card overflow-hidden">
                         <div className="module-header">
                             <span>UPLINK_STATUS</span>
                             <span className="flex items-center gap-1.5">
@@ -152,7 +156,7 @@ const Contact = () => {
                                 href={href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="paper-card p-6 flex flex-col items-center gap-3 group hover:bg-ink hover:text-paper transition-all"
+                                className="contact-social-card paper-card p-6 flex flex-col items-center gap-3 group hover:bg-ink hover:text-paper transition-all"
                             >
                                 <Icon size={22} />
                                 <span className="font-label text-[10px] uppercase tracking-widest">{label}</span>
@@ -161,7 +165,7 @@ const Contact = () => {
                     </div>
 
                     {/* HackerRank / LeetCode mini strip */}
-                    <div className="paper-card p-4 space-y-2">
+                    <div className="contact-profile-card paper-card p-4 space-y-2">
                         <p className="font-label text-[9px] uppercase tracking-widest text-ink/30 mb-3">CODING_PROFILES</p>
                         {[
                             { label: 'LEETCODE',    href: socialLinks.leetcode,   id: 'contact-lc' },
@@ -187,22 +191,25 @@ const Contact = () => {
                     <form
                         onSubmit={handleSubmit}
                         noValidate
-                        className="paper-card overflow-hidden"
+                        className="relative overflow-hidden rounded-2xl border-2 border-ink bg-[var(--form-bg)] shadow-[7px_7px_0px_0px_var(--form-shadow)]"
                         id="contact-form"
                     >
-                        <div className="module-header">
-                            <span>COMPOSE_TRANSMISSION</span>
-                            <span className="font-label text-[9px] opacity-40">ENCRYPTED</span>
-                        </div>
-
-                        <div className="p-8 sm:p-10 space-y-8">
+                        <div className="p-8 sm:p-10 space-y-7">
+                            <div className="text-center">
+                                <p className="font-label text-[10px] uppercase tracking-[0.2em] text-[var(--form-text)] opacity-70 mb-2">
+                                    COMPOSE_TRANSMISSION
+                                </p>
+                                <h3 className="font-headline text-3xl font-black uppercase tracking-tight text-[var(--form-text)]">
+                                    CONNECT
+                                </h3>
+                            </div>
                             {/* Name + Email row */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                <Field label="YOUR_NAME" id="contact-name" error={errors.name}>
+                                <Field label="Name" id="contact-name" error={errors.name}>
                                     <input
                                         id="contact-name"
                                         type="text"
-                                        placeholder="JOHN DOE"
+                                        placeholder="Enter your full name"
                                         value={formData.name}
                                         onChange={e => setFormData(p => ({ ...p, name: e.target.value }))}
                                         className={inputClass}
@@ -210,11 +217,11 @@ const Contact = () => {
                                         style={{ boxShadow: errors.name ? '0 0 0 2px #FF2222' : undefined }}
                                     />
                                 </Field>
-                                <Field label="YOUR_EMAIL" id="contact-email" error={errors.email}>
+                                <Field label="Email" id="contact-email" error={errors.email}>
                                     <input
                                         id="contact-email"
                                         type="email"
-                                        placeholder="HELLO@EXAMPLE.COM"
+                                        placeholder="Enter your email"
                                         value={formData.email}
                                         onChange={e => setFormData(p => ({ ...p, email: e.target.value }))}
                                         className={inputClass}
@@ -225,11 +232,11 @@ const Contact = () => {
                             </div>
 
                             {/* Message */}
-                            <Field label="YOUR_MESSAGE" id="contact-message" error={errors.message}>
+                            <Field label="Message" id="contact-message" error={errors.message}>
                                 <textarea
                                     id="contact-message"
                                     rows={6}
-                                    placeholder="HOW CAN I HELP YOU?"
+                                    placeholder="Tell me what you want to build"
                                     value={formData.message}
                                     onChange={e => setFormData(p => ({ ...p, message: e.target.value }))}
                                     className={textareaClass}
@@ -244,13 +251,14 @@ const Contact = () => {
                                 id="contact-submit"
                                 disabled={status === 'sending'}
                                 whileTap={{ scale: 0.97 }}
-                                className="btn-ink w-full justify-center py-4 text-sm cursor-pointer disabled:opacity-50"
-                                style={{ fontSize: '13px' }}
+                                className="w-full rounded-lg border-2 border-ink bg-[var(--form-button)] px-6 py-4 font-label text-xs font-black uppercase tracking-widest text-white shadow-[4px_4px_0px_0px_var(--form-shadow)] transition-all hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_0px_var(--form-shadow)] disabled:opacity-50"
                             >
                                 {status === 'sending' ? (
                                     <>SENDING<span className="animate-pulse ml-1">...</span></>
                                 ) : (
-                                    <>SEND_TRANSMISSION <Send size={16} /></>
+                                    <span className="inline-flex items-center justify-center gap-2">
+                                        SEND MESSAGE <Send size={16} />
+                                    </span>
                                 )}
                             </motion.button>
 

@@ -4,16 +4,18 @@ import { cn } from "../../lib/utils";
 
 export const ThemeToggle = ({ className }) => {
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("pj-theme") || "light";
+    const saved = localStorage.getItem("pj-theme");
+    return saved === "colorful" ? "colorful" : "mono";
   });
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("pj-theme", theme);
+    localStorage.setItem("portfolio-theme", theme);
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme(prev => (prev === "light" ? "dark" : "light"));
+    setTheme(prev => (prev === "mono" ? "colorful" : "mono"));
   };
 
   return (
@@ -27,9 +29,9 @@ export const ThemeToggle = ({ className }) => {
     >
       <Cpu
         className="w-3.5 h-3.5 text-ink shrink-0"
-        style={{ color: theme === "dark" ? "#00FF41" : undefined }}
+        style={{ color: theme === "colorful" ? "var(--accent)" : undefined }}
       />
-      <span>SYS: {theme === "light" ? "GRAPHITE_PAPER" : "MIDNIGHT_MATRIX"}</span>
+      <span>SYS: {theme === "mono" ? "BLACK_WHITE" : "COLOR_SOLID"}</span>
     </button>
   );
 };

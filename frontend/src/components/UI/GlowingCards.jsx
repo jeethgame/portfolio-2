@@ -13,7 +13,6 @@ export const GlowingCard = ({
   children,
   className,
   glowColor = "rgba(17, 17, 17, 0.06)",
-  darkGlowColor = "rgba(253, 251, 247, 0.06)",
 }) => {
   const cardRef = useRef(null);
   const [coords, setCoords] = useState({ x: 0, y: 0 });
@@ -39,14 +38,21 @@ export const GlowingCard = ({
         className
       )}
     >
-      {isHovered && (
-        <div
-          className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
-          style={{
-            background: `radial-gradient(250px circle at ${coords.x}px ${coords.y}px, var(--is-dark, 0) === 1 ? ${darkGlowColor} : ${glowColor}, transparent 80%)`,
-          }}
-        />
-      )}
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-0 z-0 transition-opacity duration-300",
+          isHovered ? "opacity-100" : "opacity-0"
+        )}
+        style={{
+          background: `radial-gradient(260px circle at ${coords.x}px ${coords.y}px, ${glowColor}, transparent 72%)`,
+        }}
+      />
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-0 z-0 border-2 transition-colors duration-300",
+          isHovered ? "border-ink/20" : "border-transparent"
+        )}
+      />
       <div className="relative z-10 h-full w-full">{children}</div>
     </div>
   );

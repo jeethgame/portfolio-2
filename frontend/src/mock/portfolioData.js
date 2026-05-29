@@ -162,36 +162,39 @@ export const portfolioData = {
   projects: [
     {
       id: 1,
-      title: "AI Chatbot Assistant",
-      description: "Advanced AI chatbot with natural language processing for automated customer support.",
-      problem: "Traditional rule-based chatbots struggle with complex queries and lack natural conversational flow.",
-      solution: "Implemented a transformer-based NLP model to understand context and provide human-like responses.",
-      impact: "Reduced response time by 60% and improved user satisfaction scores during testing.",
-      status: "coming-soon",
-      tech: ["Python", "TensorFlow", "NLP", "FastAPI"],
-      links: { github: "#", demo: "#" }
+      title: "LevelUP – Agentic AI Career Guidance System",
+      description: "AI-powered career guidance platform that generates personalized learning roadmaps based on user's current skills, interests, and target career.",
+      problem: "Students often know their career goal but don't know what skills to learn, in what order, which resources to follow, or how long the journey takes. Most career guidance platforms provide generic advice rather than personalized roadmaps.",
+      solution: "Developed an intelligent system that extracts technical skills from user input, identifies skill gaps, generates structured learning paths, and creates milestone-based career progression plans using AI-driven recommendations.",
+      impact: "Reduced manual career planning effort, generated customized learning roadmaps instantly, improved career decision-making through AI recommendations, and designed for scalability to support thousands of users.",
+      status: "active",
+      tech: ["FastAPI", "Python", "Azure OpenAI", "spaCy", "NLP", "Firebase", "React", "Vercel"],
+      highlights: ["Hybrid skill extraction using spaCy NER + n-gram matching", "Asynchronous FastAPI architecture", "Azure OpenAI GPT-4o-mini integration", "Structured JSON-based AI responses", "Production-ready fallback handling"],
+      links: { github: "https://github.com/Prajeeth-12/LevelUP-new", demo: "https://level-up-new.vercel.app/" }
     },
     {
       id: 2,
-      title: "ML Stock Predictor",
-      description: "Machine learning model for stock price prediction using historical market data.",
-      problem: "Market volatility makes it difficult for retail investors to identify long-term trends effectively.",
-      solution: "Developed an LSTM neural network that analyzes historical price patterns and technical indicators.",
-      impact: "Achieved an 85% accuracy rate on historical backtesting data.",
-      status: "to-be-lived",
-      tech: ["Python", "Scikit-learn", "Pandas", "Streamlit"],
-      links: { github: "#", demo: "#" }
+      title: "AI Document Verification System",
+      description: "AI-powered document verification platform that automatically extracts information, cross-checks documents, detects inconsistencies, and flags potential fraud.",
+      problem: "Organizations spend significant time manually verifying identity documents, certificates, claims, and supporting records. Manual verification is slow, error-prone, expensive, and vulnerable to fraud.",
+      solution: "Built an intelligent system that extracts information from documents using advanced OCR, cross-checks multiple documents, detects inconsistencies through semantic analysis, and flags potential fraud using embedding-based similarity search.",
+      impact: "Reduced manual verification effort, increased verification speed significantly, improved fraud detection accuracy, and automated multi-document consistency validation for organizational compliance.",
+      status: "active",
+      tech: ["React.js", "FastAPI", "Firebase", "NVIDIA NIM", "EasyOCR", "LangGraph", "Nemotron-3", "Sentence Transformers", "FAISS"],
+      highlights: ["OCR pipeline with 95%+ extraction accuracy", "Multi-stage verification workflow", "Semantic fraud detection", "Embedding-based similarity search", "Agentic workflow orchestration using LangGraph"],
+      links: { github: "https://github.com/Prajeeth-12/ai-verification-system", demo: "https://ai-verification-system.vercel.app/" }
     },
     {
       id: 3,
-      title: "Computer Vision App",
-      description: "Real-time object detection and classification for industrial safety monitoring.",
-      problem: "Manual monitoring of safety protocols in industrial environments is prone to human error.",
-      solution: "Used YOLOv8 for real-time detection of safety gear and hazardous area encroachment.",
-      impact: "Automated alert system provides instant notification of safety violations.",
-      status: "coming-soon",
-      tech: ["Python", "OpenCV", "YOLO", "PyTorch"],
-      links: { github: "#", demo: "#" }
+      title: "AI Resume Matching System",
+      description: "NLP-based resume screening and candidate matching engine that automatically compares resumes with job descriptions and ranks candidates based on relevance.",
+      problem: "Recruiters receive hundreds or thousands of resumes per role. Manual screening is time-consuming, good candidates may be overlooked, and resume evaluation lacks consistency.",
+      solution: "Developed an intelligent resume matching engine using TF-IDF and cosine similarity that performs semantic analysis, applies weighted multi-factor scoring, expands synonyms, and implements partial-match logic for accurate candidate ranking.",
+      impact: "Processed 1000+ resumes per role, reduced recruiter screening workload significantly, improved candidate ranking consistency, and accelerated hiring workflow for large-scale recruitment.",
+      status: "active",
+      tech: ["JavaScript", "Python", "TF-IDF", "Cosine Similarity", "NLP", "Machine Learning"],
+      highlights: ["Semantic resume analysis", "Weighted multi-factor scoring", "Synonym expansion for better matching", "Partial-match logic implementation", "Large-scale resume processing pipeline"],
+      links: { github: "https://github.com/Prajeeth-12/Resume_Screening_and_Ranking-ML_Model", demo: "#" }
     },
     {
       id: 4,

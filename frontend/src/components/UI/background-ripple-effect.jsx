@@ -18,6 +18,7 @@ export const BackgroundRippleEffect = ({
   trailLength = 4,
   glow = true,
   glowRadius = 18,
+  maskImage = "radial-gradient(ellipse 85% 680px at 50% 0%, #000 40%, transparent 100%)",
   className,
 }) => {
   const canvasRef = useRef(null);
@@ -158,10 +159,8 @@ export const BackgroundRippleEffect = ({
       ref={containerRef}
       className={cn("absolute inset-0 w-full h-full", className)}
       style={{
-        WebkitMaskImage:
-          "radial-gradient(ellipse 85% 680px at 50% 0%, #000 40%, transparent 100%)",
-        maskImage:
-          "radial-gradient(ellipse 85% 680px at 50% 0%, #000 40%, transparent 100%)",
+        WebkitMaskImage: maskImage,
+        maskImage,
       }}
     >
       <canvas

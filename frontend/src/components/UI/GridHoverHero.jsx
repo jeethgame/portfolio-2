@@ -12,21 +12,30 @@ export default function GridHoverHero({
     { title: "Scalable", desc: "Grow without limits" },
     { title: "Modern", desc: "Beautiful UI/UX design" },
   ],
+  renderItem,
   className = "",
+  gridClassName = "",
 }) {
   return (
-    <section className={`py-12 flex items-center justify-center ${className}`}>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl w-full p-4">
+    <section className={`flex items-center justify-center ${className}`}>
+      <div className={`grid grid-cols-1 sm:grid-cols-2 gap-6 w-full ${gridClassName}`}>
         {items.map((item, idx) => (
           <div
-            key={idx}
-            className="p-8 rounded-xl bg-white shadow-[inset_4px_4px_8px_#d1d5db,inset_-4px_-4px_8px_#ffffff]
-                       hover:shadow-[4px_4px_8px_#d1d5db,-4px_-4px_8px_#ffffff]
-                       transition-all duration-300 transform hover:-translate-y-2 cursor-pointer
-                       border border-gray-100"
+            key={item.id || item.title || idx}
+            className="group min-h-full border-2 border-ink bg-paper shadow-paper-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-paper-lg"
           >
-            <h3 className="text-xl font-bold font-headline mb-2 text-gray-800">{item.title}</h3>
-            <p className="text-gray-600 font-body text-sm leading-relaxed">{item.desc}</p>
+            {renderItem ? (
+              renderItem(item, idx)
+            ) : (
+              <div className="p-8">
+                <h3 className="font-headline text-xl font-black uppercase tracking-tight text-ink mb-2">
+                  {item.title}
+                </h3>
+                <p className="font-body text-sm leading-relaxed text-ink/60">
+                  {item.desc}
+                </p>
+              </div>
+            )}
           </div>
         ))}
       </div>

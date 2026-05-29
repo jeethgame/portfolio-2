@@ -5,11 +5,15 @@ import { ArrowRight, Github, Linkedin, ExternalLink, ChevronRight } from 'lucide
 import { portfolioData } from '../mock/portfolioData';
 import { BackgroundRippleEffect } from '../components/UI/background-ripple-effect';
 import { Code, CodeHeader, CodeBlock } from '../components/UI/Code';
-import { BorderBeam } from '../components/UI/BorderBeam';
 import { GeometricSplitText } from '../components/UI/GeometricSplitText';
 import TextBorderAnimation from '../components/UI/TextBorderAnimation';
 import GithubMorphButton from '../components/UI/GithubMorphButton';
 import LinkedinMorphButton from '../components/UI/LinkedinMorphButton';
+import SplitText from '../components/animata/text/split-text';
+import { PixelatedCanvas } from '../components/UI/pixelated-canvas';
+import { Boxes } from '../components/UI/background-boxes';
+
+const HERO_PIXEL_IMAGE = "https://images.unsplash.com/photo-1630487656049-6db93a53a7e9?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
 
 /* ── Fade-up wrapper ─────────────────────────────────────── */
 const FadeUp = ({ children, delay = 0, className = '' }) => (
@@ -30,8 +34,11 @@ const SectionRule = ({ label, title }) => (
             {label}
         </p>
         <div className="flex items-center gap-5">
-            <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-ink shrink-0">
-                {title}
+            <h2 className="shrink-0">
+                <TextBorderAnimation
+                    text={title}
+                    className="text-3xl sm:text-5xl font-black"
+                />
             </h2>
             <div className="flex-1 h-[2px] bg-ink" />
         </div>
@@ -46,7 +53,8 @@ const ModuleCard = ({ id, title, description, status, tech, idx }) => {
         <motion.div
             whileHover={{ x: -3, y: -3 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-            className="paper-card overflow-hidden group cursor-default"
+            id={`home-project-${id}`}
+            className={`home-project-card home-project-card-${idx} paper-card overflow-hidden group cursor-default`}
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
         >
@@ -90,10 +98,10 @@ const ModuleCard = ({ id, title, description, status, tech, idx }) => {
 
 /* ── Metric widget ───────────────────────────────────────── */
 const MetricWidget = ({ label, value, sub }) => (
-    <div className="bracket-card p-6 bg-paper-dark border border-ink/15">
+    <div className="home-metric-card bracket-card p-3 bg-paper-dark border border-ink/15">
         <p className="font-label text-[9px] uppercase tracking-[0.2em] text-ink/40 mb-2">{label}</p>
-        <p className="font-headline text-4xl font-black text-ink leading-none mb-1">{value}</p>
-        {sub && <p className="font-label text-[10px] uppercase tracking-widest text-ink/40">{sub}</p>}
+        <p className="font-headline text-2xl font-black text-ink leading-none mb-1">{value}</p>
+        {sub && <p className="font-label text-[9px] uppercase tracking-widest text-ink/40">{sub}</p>}
     </div>
 );
 
@@ -119,13 +127,20 @@ const Home = () => {
     return (
         <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-20">
             {/* ══ HERO ═══════════════════════════════════════ */}
-            <section className="min-h-[85vh] flex flex-col justify-center relative overflow-hidden" role="region" aria-label="Hero">
+            <section className="min-h-[62vh] flex flex-col justify-center relative overflow-hidden py-8" role="region" aria-label="Hero">
                 {/* Background interactive grid canvas */}
-                <BackgroundRippleEffect gridSize={80} />
+                <BackgroundRippleEffect
+                    gridSize={56}
+                    trailLength={3}
+                    glowRadius={10}
+                    effectColor="rgba(17,17,17,0.24)"
+                    className="home-hero-grid"
+                    maskImage="linear-gradient(to top, #000 0%, #000 34%, rgba(0,0,0,0.45) 66%, transparent 100%)"
+                />
 
-                <div className="relative z-10 pointer-events-none">
+                <div className="relative z-10 pointer-events-none grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_280px] gap-x-8 gap-y-5 items-center">
                     {/* Meta strip */}
-                    <FadeUp delay={0.05}>
+                    <FadeUp delay={0.05} className="md:col-start-1">
                         <div className="meta-strip mb-8 pointer-events-auto">
                             <div className="hud-chip-fill hud-chip">AVAILABLE</div>
                             <div className="divider" />
@@ -136,28 +151,58 @@ const Home = () => {
                     </FadeUp>
 
                     {/* Display name */}
-                    <FadeUp delay={0.1}>
+                    <FadeUp delay={0.1} className="md:col-start-1">
                         <h1
                             className="dot-matrix cursor-blink mb-2 pointer-events-auto"
                             style={{ letterSpacing: '-0.03em' }}
                         >
-                            {displayText}
+                            <SplitText text={displayText} className="text-[inherit]" />
                         </h1>
                     </FadeUp>
 
+                    <FadeUp delay={0.18} className="md:col-start-2 md:row-start-1 md:row-span-5 justify-self-center md:justify-self-end">
+                        <div className="home-pixel-panel pointer-events-auto w-full max-w-[280px]">
+                            <div className="module-header">
+                                <span>VISUAL_SIGNAL</span>
+                                <span className="opacity-40">PIXEL_FIELD</span>
+                            </div>
+                            <div className="border-2 border-ink bg-ink p-2 shadow-paper-lg">
+                                <PixelatedCanvas
+                                    src={HERO_PIXEL_IMAGE}
+                                    width={260}
+                                    height={310}
+                                    cellSize={4}
+                                    dotScale={0.9}
+                                    shape="square"
+                                    backgroundColor="#000000"
+                                    dropoutStrength={0.1}
+                                    interactive
+                                    distortionStrength={0.1}
+                                    distortionRadius={200}
+                                    distortionMode="repel"
+                                    followSpeed={0.2}
+                                    jitterStrength={4}
+                                    jitterSpeed={1}
+                                    sampleAverage
+                                    className="block h-auto max-w-full"
+                                />
+                            </div>
+                        </div>
+                    </FadeUp>
+
                     {/* Role line */}
-                    <FadeUp delay={0.25}>
-                        <div className="flex items-center gap-4 mb-10 mt-4 pointer-events-auto">
-                            <div className="h-[2px] w-12 bg-ink" />
-                            <p className="font-headline text-lg sm:text-2xl font-semibold uppercase tracking-tight text-ink/70">
+                    <FadeUp delay={0.25} className="md:col-start-1">
+                        <div className="flex items-center gap-3 mb-5 mt-1 pointer-events-auto">
+                            <div className="h-[2px] w-10 bg-ink" />
+                            <p className="font-headline text-xs sm:text-base font-semibold uppercase tracking-tight text-ink/70">
                                 AI &amp; ML Engineer · Python Developer · Full-Stack Builder
                             </p>
                         </div>
                     </FadeUp>
 
                     {/* CTA row */}
-                    <FadeUp delay={0.45}>
-                        <div className="flex flex-wrap items-center gap-4 mb-16 pointer-events-auto">
+                    <FadeUp delay={0.45} className="md:col-start-1">
+                        <div className="flex flex-wrap items-center gap-3 mb-7 pointer-events-auto">
                             <Link to="/projects" className="btn-ink" id="hero-projects-btn">
                                 VIEW_WORK <ArrowRight size={16} />
                             </Link>
@@ -173,12 +218,10 @@ const Home = () => {
                             <div className="flex items-center gap-3 ml-2">
                                 <GithubMorphButton 
                                     href={socialLinks.github}
-                                    label="GITHUB"
                                     buttonClassName="p-3"
                                 />
                                 <LinkedinMorphButton 
                                     href={socialLinks.linkedin}
-                                    label="LINKEDIN"
                                     buttonClassName="p-3"
                                 />
                             </div>
@@ -186,8 +229,8 @@ const Home = () => {
                     </FadeUp>
 
                     {/* Metrics strip */}
-                    <FadeUp delay={0.55}>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pointer-events-auto">
+                    <FadeUp delay={0.55} className="md:col-start-1">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pointer-events-auto">
                             <MetricWidget label="Projects" value={portfolioData.projects.length} sub="BUILDS" />
                             <MetricWidget label="Certifications" value={portfolioData.certifications.length} sub="VERIFIED" />
                             <MetricWidget label="Experience" value="01+" sub="POSITIONS" />
@@ -198,7 +241,7 @@ const Home = () => {
             </section>
 
             {/* ══ SELECTED WORK ══════════════════════════════ */}
-            <section className="mt-32 mb-28">
+            <section className="mt-14 mb-28">
                 <SectionRule label="// [01] SELECTED_WORK" title="PROJECTS" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {projects.slice(0, 4).map((p, i) => (
@@ -248,7 +291,7 @@ const Home = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-60px' }}
                             transition={{ duration: 0.5 }}
-                            className="paper-card"
+                            className={`home-skill-preview home-skill-preview-${moduleId.replace(/[^a-z0-9]/gi, '').toLowerCase()} paper-card`}
                         >
                             <div className="module-header">
                                 <span>{label}</span>
@@ -274,45 +317,46 @@ const Home = () => {
             </section>
 
             {/* ══ CTA BAND ════════════════════════════════════ */}
-            <section className="mb-24">
+            <section className="home-cta-section relative left-1/2 right-1/2 mb-0 w-screen -translate-x-1/2 overflow-visible px-6 pt-20 pb-0 sm:px-10">
+                <div className="home-cta-outside-grid z-0 pointer-events-none">
+                    <Boxes className="w-full h-full" />
+                </div>
                 <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="bg-ink text-paper p-12 sm:p-16 relative overflow-hidden"
-                    style={{ boxShadow: '0 0 0 2px #111111' }}
+                    className="home-cta-card paper-card bg-paper text-ink p-12 sm:p-16 relative z-10 mx-auto max-w-6xl overflow-hidden mb-0"
                 >
-                    {/* Animated green beam running along the edges of the ink band */}
-                    <BorderBeam borderWidth={3} duration={10} colorFrom="#00FF41" />
-
                     {/* HUD corners */}
-                    <span className="absolute top-4 left-4 font-label text-[9px] text-paper/20 uppercase tracking-widest">
+                    <span className="absolute top-4 left-4 z-30 font-label text-[9px] text-ink/45 uppercase tracking-widest">
                         [MODULE: CTA_TERMINAL]
                     </span>
-                    <span className="absolute bottom-4 right-4 font-label text-[9px] text-paper/20 uppercase tracking-widest">
+                    <span className="absolute bottom-2 right-4 z-30 font-label text-[9px] text-ink/45 uppercase tracking-widest">
                         &lt;PRIORITY: HIGH&gt;
                     </span>
 
-                    <p className="font-label text-[10px] uppercase tracking-[0.2em] text-paper/40 mb-4">
-                        // OPEN_FOR_COLLABORATION
-                    </p>
-                    <h2 className="font-headline text-4xl sm:text-6xl font-black uppercase tracking-tight mb-8">
-                        LET'S BUILD<br />
-                        <span style={{ color: '#00FF41' }}>SOMETHING.</span>
-                    </h2>
-                    <div className="flex flex-wrap gap-4">
-                        <Link to="/contact" className="btn-ghost border-paper text-paper hover:bg-paper hover:text-ink" id="cta-contact-btn">
-                            INITIATE_CONTACT <ArrowRight size={16} />
-                        </Link>
-                        <a
-                            href={personal.resumeUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-label text-[11px] uppercase tracking-widest text-paper/60 flex items-center gap-2 hover:text-paper transition-colors"
-                        >
-                            DOWNLOAD_RESUME <ExternalLink size={12} />
-                        </a>
+                    <div className="relative z-30">
+                        <p className="font-label text-[10px] uppercase tracking-[0.2em] text-ink/50 mb-4">
+                            // OPEN_FOR_COLLABORATION
+                        </p>
+                        <h2 className="font-headline text-4xl sm:text-6xl font-black uppercase tracking-tight mb-8">
+                            LET'S BUILD<br />
+                            <span style={{ color: '#00FF41' }}>SOMETHING.</span>
+                        </h2>
+                        <div className="flex flex-wrap gap-4">
+                            <Link to="/contact" className="btn-ink" id="cta-contact-btn">
+                                INITIATE_CONTACT <ArrowRight size={16} />
+                            </Link>
+                            <a
+                                href={personal.resumeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-label text-[11px] uppercase tracking-widest text-ink/60 flex items-center gap-2 hover:text-ink transition-colors"
+                            >
+                                DOWNLOAD_RESUME <ExternalLink size={12} />
+                            </a>
+                        </div>
                     </div>
                 </motion.div>
             </section>
