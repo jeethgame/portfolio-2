@@ -11,7 +11,7 @@ import {
     ZoomOut,
 } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
-import BrowserMockup from '../components/UI/BrowserMockup';
+import { Safari } from '../components/eldoraui/safari-browser';
 import ProjectStructurePopover from '../components/UI/ProjectStructurePopover';
 import TextBorderAnimation from '../components/UI/TextBorderAnimation';
 import { BorderBeam } from '../components/UI/BorderBeam';
@@ -86,14 +86,14 @@ const makeProjectVisual = (project, idx) => {
 };
 
 const SectionRule = ({ label, title, aside }) => (
-    <div className="mb-10">
-        <p className="font-label text-[10px] uppercase tracking-[0.2em] text-ink/40 mb-3">{label}</p>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex items-center gap-5 flex-1">
+    <div className="mb-8">
+        <p className="font-label text-[9px] uppercase tracking-[0.2em] text-ink/40 mb-2">{label}</p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex items-center gap-4 flex-1">
                 <h2 className="shrink-0">
                     <TextBorderAnimation
                         text={title}
-                        className="text-3xl sm:text-5xl font-black"
+                        className="text-2xl sm:text-4xl font-black"
                     />
                 </h2>
                 <div className="flex-1 h-[2px] bg-ink" />
@@ -104,9 +104,9 @@ const SectionRule = ({ label, title, aside }) => (
 );
 
 const StatTile = ({ label, value }) => (
-    <div className="border border-ink/15 bg-paper-dark p-4">
-        <p className="font-label text-[9px] uppercase tracking-widest text-ink/35 mb-2">{label}</p>
-        <p className="font-headline text-2xl font-black uppercase text-ink">{value}</p>
+    <div className="border border-ink/15 bg-paper-dark p-3">
+        <p className="font-label text-[8px] uppercase tracking-widest text-ink/35 mb-1.5">{label}</p>
+        <p className="font-headline text-xl font-black uppercase text-ink">{value}</p>
     </div>
 );
 
@@ -169,7 +169,7 @@ const FeaturedProject = ({ project, visual, index = 0 }) => {
     const hasLiveDemo = project.links?.demo && project.links.demo !== '#';
 
     return (
-        <section className="mb-14">
+        <section className="mb-10">
             <div className={`project-showcase-card project-showcase-card-${index} paper-card relative overflow-hidden`}>
                 <BorderBeam
                     size={260}
@@ -182,76 +182,64 @@ const FeaturedProject = ({ project, visual, index = 0 }) => {
                     <span>{index === 0 ? 'FEATURED_CASE_STUDY' : sampleLabel}</span>
                     <span className="opacity-40">{index === 0 ? 'PRIMARY_BUILD' : 'SAMPLE_FORMAT'}</span>
                 </div>
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6">
                     <div className="lg:col-span-7">
-                        <div className="mb-4 flex items-center justify-between bg-paper-dark border border-ink/20 p-3 rounded">
-                            <span className="font-label text-[10px] uppercase tracking-widest text-ink/50 font-bold">Zoom Level: <span style={{ color: '#00FF41' }}>{zoom}%</span></span>
+                        <div className="mb-3 flex items-center justify-between bg-paper-dark border border-ink/20 p-2.5 rounded">
+                            <span className="font-label text-[9px] uppercase tracking-widest text-ink/50 font-bold">Zoom Level: <span style={{ color: '#00FF41' }}>{zoom}%</span></span>
                             <div className="flex gap-2">
                                 <button
                                     onClick={() => setZoom(Math.max(50, zoom - 10))}
-                                    className="py-2 px-3 border border-ink/40 bg-paper hover:bg-ink hover:text-paper transition-all flex items-center gap-2 font-label text-[9px] uppercase tracking-widest"
+                                    className="py-1.5 px-2.5 border border-ink/40 bg-paper hover:bg-ink hover:text-paper transition-all flex items-center gap-1.5 font-label text-[8px] uppercase tracking-widest"
                                     title="Zoom Out"
                                 >
-                                    <ZoomOut size={14} /> OUT
+                                    <ZoomOut size={12} /> OUT
                                 </button>
                                 <button
                                     onClick={() => setZoom(Math.min(150, zoom + 10))}
-                                    className="py-2 px-3 border border-ink/40 bg-paper hover:bg-ink hover:text-paper transition-all flex items-center gap-2 font-label text-[9px] uppercase tracking-widest"
+                                    className="py-1.5 px-2.5 border border-ink/40 bg-paper hover:bg-ink hover:text-paper transition-all flex items-center gap-1.5 font-label text-[8px] uppercase tracking-widest"
                                     title="Zoom In"
                                 >
-                                    <ZoomIn size={14} /> IN
+                                    <ZoomIn size={12} /> IN
                                 </button>
                             </div>
                         </div>
-                        <BrowserMockup
-                            title={project.title}
-                            url={hasLiveDemo ? new URL(project.links.demo).hostname : `portfolio.local/${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                            height="430px"
-                            className="rounded-md"
-                        >
-                            {hasLiveDemo ? (
-                                <iframe
-                                    src={project.links.demo}
-                                    title={project.title}
-                                    className="w-full h-full border-0"
-                                    style={{ 
-                                        display: 'block',
-                                        transform: `scale(${zoom / 100})`,
-                                        transformOrigin: 'top left',
-                                        width: `${(100 / (zoom / 100))}%`,
-                                        height: `${(100 / (zoom / 100))}%`
-                                    }}
+                        <div className="h-[330px] overflow-hidden border-2 border-ink bg-paper p-1.5 shadow-paper-lg sm:h-[360px]">
+                            <div
+                                className="relative origin-top-left"
+                                style={{
+                                    transform: `scale(${zoom / 100})`,
+                                    width: `${100 / (zoom / 100)}%`,
+                                }}
+                            >
+                                <Safari
+                                    url={hasLiveDemo ? new URL(project.links.demo).hostname : `portfolio.local/${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                                    src={visual}
+                                    className="block h-auto w-full"
                                 />
-                            ) : (
-                                <div className="h-full flex flex-col">
-                                    <div className="border-2 border-ink bg-paper-dark p-5 mb-4">
-                                        <p className="font-label text-[9px] uppercase tracking-widest text-ink/40 mb-2">
-                                            PRODUCT_PREVIEW
-                                        </p>
-                                        <h3 className="font-headline text-3xl font-black uppercase tracking-tight leading-none mb-3">
-                                            {project.title}
-                                        </h3>
-                                        <p className="font-body text-xs leading-relaxed text-ink/60 max-w-xl">
-                                            {project.description}
-                                        </p>
-                                    </div>
-                                    <img
-                                        src={visual}
-                                        alt={`${project.title} interface preview`}
-                                        className="min-h-0 flex-1 w-full object-cover border-2 border-ink"
+                                {hasLiveDemo && (
+                                    <iframe
+                                        src={project.links.demo}
+                                        title={project.title}
+                                        className="absolute border-0"
+                                        style={{
+                                            left: '0.083%',
+                                            top: '6.906%',
+                                            width: '99.75%',
+                                            height: '92.96%',
+                                        }}
                                     />
-                                </div>
-                            )}
-                        </BrowserMockup>
+                                )}
+                            </div>
+                        </div>
                     </div>
 
                     <div className="lg:col-span-5 flex flex-col">
-                        <div className="flex items-start justify-between gap-4 mb-5">
+                        <div className="flex items-start justify-between gap-3 mb-4">
                             <div>
-                                <p className="font-label text-[10px] uppercase tracking-[0.2em] text-ink/40 mb-3">
+                                <p className="font-label text-[9px] uppercase tracking-[0.2em] text-ink/40 mb-2">
                                     // SELECTED_WORK
                                 </p>
-                                <h1 className="font-headline text-4xl sm:text-5xl font-black uppercase tracking-tight text-ink leading-none">
+                                <h1 className="font-headline text-3xl sm:text-4xl font-black uppercase tracking-tight text-ink leading-none">
                                     {project.title}
                                 </h1>
                             </div>
@@ -263,31 +251,31 @@ const FeaturedProject = ({ project, visual, index = 0 }) => {
                             </span>
                         </div>
 
-                        <p className="font-body text-sm leading-relaxed text-ink/65 mb-6">
+                        <p className="font-body text-xs leading-relaxed text-ink/65 mb-5">
                             {project.description}
                         </p>
 
-                        <div className="grid grid-cols-2 gap-3 mb-6">
-                            <div className="border border-ink/10 bg-paper-dark p-4">
-                                <p className="font-label text-[8px] uppercase tracking-widest text-ink/40 mb-2">Problem</p>
-                                <p className="font-body text-[11px] leading-snug text-ink/65">{project.problem}</p>
+                        <div className="grid grid-cols-2 gap-3 mb-5">
+                            <div className="border border-ink/10 bg-paper-dark p-3">
+                                <p className="font-label text-[8px] uppercase tracking-widest text-ink/40 mb-1.5">Problem</p>
+                                <p className="font-body text-[10px] leading-snug text-ink/65">{project.problem}</p>
                             </div>
-                            <div className="border border-ink/10 bg-paper-dark p-4">
-                                <p className="font-label text-[8px] uppercase tracking-widest text-ink/40 mb-2">Impact</p>
-                                <p className="font-body text-[11px] leading-snug text-ink/65">{project.impact}</p>
+                            <div className="border border-ink/10 bg-paper-dark p-3">
+                                <p className="font-label text-[8px] uppercase tracking-widest text-ink/40 mb-1.5">Impact</p>
+                                <p className="font-body text-[10px] leading-snug text-ink/65">{project.impact}</p>
                             </div>
                         </div>
 
-                        <div className="flex flex-wrap gap-2 mb-6">
+                        <div className="flex flex-wrap gap-1.5 mb-5">
                             {project.tech.slice(0, 6).map(tech => (
-                                <span key={tech} className="text-[10px] border border-ink/20 px-2 py-1 font-label uppercase tracking-widest text-ink/60">{tech}</span>
+                                <span key={tech} className="text-[9px] border border-ink/20 px-2 py-1 font-label uppercase tracking-widest text-ink/60">{tech}</span>
                             ))}
                             {project.tech.length > 6 && (
-                                <span className="text-[10px] border border-ink/20 px-2 py-1 font-label uppercase tracking-widest text-ink/40">+{project.tech.length - 6}</span>
+                                <span className="text-[9px] border border-ink/20 px-2 py-1 font-label uppercase tracking-widest text-ink/40">+{project.tech.length - 6}</span>
                             )}
                         </div>
 
-                        <div className="pt-5 border-t border-ink/10 flex items-center gap-4">
+                        <div className="pt-4 border-t border-ink/10 flex items-center gap-4">
                             <ActionLinks project={project} />
                         </div>
                     </div>
@@ -319,7 +307,7 @@ const Projects = () => {
     const uniqueTechCount = new Set(projects.flatMap(project => project.tech)).size;
 
     return (
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 pt-20 pb-20" role="main">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-16" role="main">
             <title>Projects - Prajeeth H</title>
 
             <motion.div
@@ -331,7 +319,7 @@ const Projects = () => {
                     label="// [03] BUILD_REGISTRY"
                     title="PROJECTS"
                     aside={
-                        <div className="grid grid-cols-3 gap-3 w-full sm:w-auto">
+                            <div className="grid grid-cols-3 gap-2.5 w-full sm:w-auto">
                             <StatTile label="Builds" value={projects.length} />
                             <StatTile label="Stacks" value={uniqueTechCount} />
                             <StatTile label="Live" value={projects.filter(p => p.status === 'live').length} />
@@ -344,11 +332,11 @@ const Projects = () => {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="mb-12"
+                className="mb-9"
             >
-                <div className="max-w-xl">
+                <div className="max-w-lg">
                     <div
-                        className="flex items-center gap-3 border-2 border-ink bg-paper p-3"
+                        className="flex items-center gap-3 border-2 border-ink bg-paper p-2.5"
                         style={{ boxShadow: 'var(--shadow-sm)' }}
                     >
                         <Search size={16} className="text-ink/40 shrink-0" />
