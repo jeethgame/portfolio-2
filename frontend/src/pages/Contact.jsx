@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, Mail, Linkedin, Github, MapPin, Clock, CheckCircle, AlertCircle } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 import { portfolioData } from '../mock/portfolioData';
 import TextBorderAnimation from '../components/UI/TextBorderAnimation';
-import axios from 'axios';
 
 const FadeUp = ({ children, delay = 0, className = '' }) => (
     <motion.div
@@ -63,6 +63,11 @@ const Contact = () => {
     const [errors, setErrors]     = useState({});
     const [status, setStatus]     = useState('idle'); // idle | sending | success | error
 
+    // Initialize EmailJS
+    React.useEffect(() => {
+        emailjs.init(process.env.REACT_APP_EMAILJS_PUBLIC_KEY);
+    }, []);
+
     const validate = () => {
         const e = {};
         if (!formData.name.trim())                                  e.name    = 'NAME_REQUIRED';
@@ -78,17 +83,22 @@ const Contact = () => {
 
         setStatus('sending');
         try {
-            await axios.post(
-                `${process.env.REACT_APP_BACKEND_URL || 'http://localhost:8000'}/api/status`,
-                { client_name: formData.name }
+            await emailjs.send(
+                process.env.REACT_APP_EMAILJS_SERVICE_ID,
+                process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+                {
+                    to_email: personal.email,
+                    from_name: formData.name,
+                    from_email: formData.email,
+                    message: formData.message,
+                }
             );
             setStatus('success');
             setFormData({ name: '', email: '', message: '' });
             setTimeout(() => setStatus('idle'), 5000);
-        } catch {
-            // Treat as success for demo portfolio
-            setStatus('success');
-            setFormData({ name: '', email: '', message: '' });
+        } catch (error) {
+            console.error('EmailJS error:', error);
+            setStatus('error');
             setTimeout(() => setStatus('idle'), 5000);
         }
     };
