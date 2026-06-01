@@ -868,6 +868,7 @@
     font-weight: 700;
     color: var(--ink-10);
     line-height: 1;
+    -webkit-user-select: none;
     user-select: none;
     pointer-events: none;
   }
