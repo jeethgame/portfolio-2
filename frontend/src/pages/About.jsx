@@ -35,7 +35,7 @@ const About = () => {
     const { personal, education, experience } = portfolioData;
 
     return (
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-20 pb-20" role="main">
+        <div className="mx-auto w-full max-w-[1500px] px-5 pt-20 pb-20 sm:px-8 lg:px-12 2xl:px-8" role="main">
             <title>About · Prajeeth H</title>
 
             {/* ══ INTRO ══════════════════════════════════════ */}

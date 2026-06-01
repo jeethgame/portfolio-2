@@ -203,7 +203,7 @@ const FeaturedProject = ({ project, visual, index = 0 }) => {
                                 </button>
                             </div>
                         </div>
-                        <div className="h-[330px] overflow-hidden border-2 border-ink bg-paper p-1.5 shadow-paper-lg sm:h-[360px]">
+                        <div className="project-visual-shell h-[330px] overflow-hidden border-2 border-ink bg-paper p-1.5 shadow-paper-lg sm:h-[360px]">
                             <div
                                 className="relative origin-top-left"
                                 style={{
@@ -307,7 +307,7 @@ const Projects = () => {
     const uniqueTechCount = new Set(projects.flatMap(project => project.tech)).size;
 
     return (
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-16" role="main">
+        <div className="mx-auto w-full max-w-[1500px] px-5 pt-16 pb-16 sm:px-8 lg:px-12 2xl:px-8" role="main">
             <title>Projects - Prajeeth H</title>
 
             <motion.div

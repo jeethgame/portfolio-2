@@ -9,11 +9,12 @@ import { GeometricSplitText } from '../components/UI/GeometricSplitText';
 import TextBorderAnimation from '../components/UI/TextBorderAnimation';
 import GithubMorphButton from '../components/UI/GithubMorphButton';
 import LinkedinMorphButton from '../components/UI/LinkedinMorphButton';
+import { GlowingCards, GlowingCard } from '../components/UI/GlowingCards';
 import SplitText from '../components/animata/text/split-text';
-import { PixelatedCanvas } from '../components/UI/pixelated-canvas';
+import { GlareCard } from '../components/UI/glare-card';
 import { Boxes } from '../components/UI/background-boxes';
 
-const HERO_PIXEL_IMAGE = "/imgs/profile.jpg";
+const HERO_PIXEL_IMAGE = "/imgs/home-display-card.png";
 
 /* ── Fade-up wrapper ─────────────────────────────────────── */
 const FadeUp = ({ children, delay = 0, className = '' }) => (
@@ -47,49 +48,40 @@ const SectionRule = ({ label, title }) => (
 
 /* ── Module card ─────────────────────────────────────────── */
 const ModuleCard = ({ id, title, description, status, tech, idx }) => {
-    const [hovered, setHovered] = useState(false);
-
     return (
         <motion.div
-            whileHover={{ x: -3, y: -3 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
             id={`home-project-${id}`}
-            className={`home-project-card home-project-card-${idx} paper-card overflow-hidden group cursor-default`}
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
+            className={`home-project-card home-project-card-${idx}`}
         >
-            {/* Module header strip */}
-            <div className="module-header">
-                <span>MODULE_{String(idx).padStart(2, '0')}</span>
-                <span className="opacity-40">{status.toUpperCase()}</span>
+            <div className="home-project-visual rounded-lg">
+                <div className="home-project-visual-grid" />
+                <span className="home-project-module">MODULE_{String(idx).padStart(2, '0')}</span>
+                <span className="home-project-status">{status.toUpperCase()}</span>
             </div>
 
-            <div className="p-7">
-                {/* Tech tags */}
-                <div className="flex flex-wrap gap-2 mb-5">
-                    {tech.slice(0, 3).map(t => (
-                        <span key={t} className="hud-chip">#{t}</span>
-                    ))}
+            <div className="home-project-info">
+                <div className="home-project-title-row">
+                    <h3 className="home-project-title text-nowrap">
+                        {title}
+                    </h3>
+                    <Link
+                        to="/projects"
+                        aria-label={`Open ${title}`}
+                        className="home-project-hover"
+                    >
+                        <ArrowRight size={28} strokeWidth={2} />
+                    </Link>
                 </div>
 
-                <h3 className="font-headline text-2xl font-black uppercase tracking-tight mb-3 text-ink">
-                    {title}
-                </h3>
-                <p className="font-body text-xs leading-relaxed text-ink/60 mb-8">
+                <p className="home-project-description">
                     {description}
                 </p>
 
-                {/* Footer trace */}
-                <div className="flex items-center justify-between pt-4 border-t border-ink/10">
-                    <span className="font-label text-[9px] uppercase tracking-widest text-ink/30">
-                        ID: 0x{String(id).padStart(4, '0')}
-                    </span>
-                    <Link
-                        to="/projects"
-                        className="font-label text-[10px] uppercase tracking-widest text-ink font-bold flex items-center gap-1 hover:gap-3 transition-all"
-                    >
-                        OPEN <ChevronRight size={12} />
-                    </Link>
+                <div className="home-project-types">
+                    {tech.slice(0, 3).map(t => (
+                        <span key={t} className="home-project-type">• {t}</span>
+                    ))}
                 </div>
             </div>
         </motion.div>
@@ -125,7 +117,7 @@ const Home = () => {
     }, []);
 
     return (
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-20">
+        <div className="mx-auto w-full max-w-[1500px] px-5 pt-20 sm:px-8 lg:px-12 2xl:px-8">
             {/* ══ HERO ═══════════════════════════════════════ */}
             <section className="min-h-[62vh] flex flex-col justify-center relative overflow-hidden py-8" role="region" aria-label="Hero">
                 {/* Background interactive grid canvas */}
@@ -138,7 +130,7 @@ const Home = () => {
                     maskImage="linear-gradient(to top, #000 0%, #000 34%, rgba(0,0,0,0.45) 66%, transparent 100%)"
                 />
 
-                <div className="relative z-10 pointer-events-none grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_280px] gap-x-8 gap-y-5 items-center">
+                <div className="relative z-10 pointer-events-none grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_280px] xl:grid-cols-[minmax(0,1fr)_340px] gap-x-8 xl:gap-x-14 gap-y-5 items-center">
                     {/* Meta strip */}
                     <FadeUp delay={0.05} className="md:col-start-1">
                         <div className="meta-strip mb-8 pointer-events-auto">
@@ -161,32 +153,15 @@ const Home = () => {
                     </FadeUp>
 
                     <FadeUp delay={0.18} className="md:col-start-2 md:row-start-1 md:row-span-5 justify-self-center md:justify-self-end">
-                        <div className="home-pixel-panel pointer-events-auto w-full max-w-[280px]">
-                            <div className="module-header">
-                                <span>VISUAL_SIGNAL</span>
-                                <span className="opacity-40">PIXEL_FIELD</span>
-                            </div>
-                            <div className="border-2 border-ink bg-ink p-2 shadow-paper-lg">
-                                <PixelatedCanvas
+                        <div className="home-glare-tilt-container pointer-events-auto">
+                            <GlareCard className="home-glare-card flex aspect-square w-[300px] max-w-full flex-col items-center justify-center xl:w-[360px]">
+                                <img
                                     src={HERO_PIXEL_IMAGE}
-                                    width={260}
-                                    height={310}
-                                    cellSize={2}
-                                    dotScale={1.0}
-                                    shape="square"
-                                    backgroundColor="#000000"
-                                    dropoutStrength={0}
-                                    interactive
-                                    distortionStrength={0.1}
-                                    distortionRadius={200}
-                                    distortionMode="repel"
-                                    followSpeed={0.2}
-                                    jitterStrength={0}
-                                    jitterSpeed={0}
-                                    sampleAverage
-                                    className="block h-auto max-w-full"
+                                    alt={`${personal.name} portrait`}
+                                    className="h-full w-full object-cover"
+                                    draggable="false"
                                 />
-                            </div>
+                            </GlareCard>
                         </div>
                     </FadeUp>
 
@@ -243,7 +218,7 @@ const Home = () => {
             {/* ══ SELECTED WORK ══════════════════════════════ */}
             <section className="mt-14 mb-28">
                 <SectionRule label="// [01] SELECTED_WORK" title="PROJECTS" />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-6">
                     {projects.slice(0, 4).map((p, i) => (
                         <motion.div
                             key={p.id}
@@ -266,49 +241,60 @@ const Home = () => {
             {/* ══ EXPERTISE QUICK ════════════════════════════ */}
             <section className="mb-28">
                 <SectionRule label="// [02] TECHNICAL_STACK" title="SKILLS" />
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <GlowingCards className="grid-cols-1 md:grid-cols-3">
                     {[
                         {
                             id: 'skills-ai',
                             label: 'AI / ML', moduleId: '0xA1',
+                            glowColor: 'rgba(22, 163, 74, 0.24)',
+                            borderColor: '#16A34A',
                             items: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'OpenCV', 'Pandas'],
                         },
                         {
                             id: 'skills-web',
                             label: 'FULL-STACK', moduleId: '0xB2',
+                            glowColor: 'rgba(37, 99, 235, 0.24)',
+                            borderColor: '#2563EB',
                             items: ['React', 'Next.js', 'FastAPI', 'Node.js', 'Django'],
                         },
                         {
                             id: 'skills-infra',
                             label: 'INFRA / DATA', moduleId: '0xC3',
+                            glowColor: 'rgba(255, 82, 82, 0.24)',
+                            borderColor: '#FF5252',
                             items: ['Docker', 'Azure', 'MongoDB', 'PostgreSQL', 'Redis'],
                         },
-                    ].map(({ id, label, moduleId, items }) => (
+                    ].map(({ id, label, moduleId, glowColor, borderColor, items }) => (
                         <motion.div
                             key={id}
-                            id={id}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-60px' }}
                             transition={{ duration: 0.5 }}
-                            className={`home-skill-preview home-skill-preview-${moduleId.replace(/[^a-z0-9]/gi, '').toLowerCase()} paper-card`}
                         >
-                            <div className="module-header">
-                                <span>{label}</span>
-                                <span className="opacity-40">{moduleId}</span>
-                            </div>
-                            <div className="p-6 space-y-2">
-                                {items.map(item => (
-                                    <div key={item}
-                                        className="flex items-center justify-between border-b border-ink/8 pb-2">
-                                        <span className="font-body text-xs text-ink/70">{item}</span>
-                                        <ChevronRight size={10} className="text-ink/20" />
-                                    </div>
-                                ))}
-                            </div>
+                            <GlowingCard
+                                id={id}
+                                glowColor={glowColor}
+                                borderColor={borderColor}
+                                className={`home-skill-preview home-skill-preview-${moduleId.replace(/[^a-z0-9]/gi, '').toLowerCase()} h-full`}
+                            >
+                                <div className="module-header">
+                                    <span>{label}</span>
+                                    <span className="opacity-40">{moduleId}</span>
+                                </div>
+                                <div className="p-6 space-y-2">
+                                    {items.map(item => (
+                                        <div key={item}
+                                            className="flex items-center justify-between border-b border-ink/8 pb-2">
+                                            <span className="font-body text-xs text-ink/70">{item}</span>
+                                            <ChevronRight size={10} className="text-ink/20" />
+                                        </div>
+                                    ))}
+                                </div>
+                            </GlowingCard>
                         </motion.div>
                     ))}
-                </div>
+                </GlowingCards>
                 <div className="mt-6 flex justify-end">
                     <Link to="/skills" className="btn-ghost" id="all-skills-btn">
                         FULL_STACK <ArrowRight size={14} />
@@ -326,7 +312,7 @@ const Home = () => {
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="home-cta-card paper-card bg-paper text-ink p-12 sm:p-16 relative z-10 mx-auto max-w-6xl overflow-hidden mb-0"
+                    className="home-cta-card paper-card bg-paper text-ink p-12 sm:p-16 relative z-10 mx-auto w-full max-w-[1500px] overflow-hidden mb-0"
                 >
                     {/* HUD corners */}
                     <span className="absolute top-4 left-4 z-30 font-label text-[9px] text-ink/45 uppercase tracking-widest">

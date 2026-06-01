@@ -99,7 +99,7 @@ const Contact = () => {
     ];
 
     return (
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 pt-20 pb-24" role="main">
+        <div className="mx-auto w-full max-w-[1400px] px-5 pt-20 pb-24 sm:px-8 lg:px-12 2xl:px-8" role="main">
             <title>Contact · Prajeeth H</title>
 
             {/* ── Header */}
