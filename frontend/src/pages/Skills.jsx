@@ -35,9 +35,13 @@ const SectionRule = ({ label, title }) => (
 );
 
 /* ── Skill section card ──────────────────────────────────── */
-const SkillSection = ({ title, icon, items, moduleId, glowColor, accentClass = '' }) => {
+const SkillSection = ({ title, icon, items, moduleId, glowColor, borderColor, accentClass = '' }) => {
     return (
-        <GlowingCard className={`skill-section-card ${accentClass} overflow-hidden h-full`} glowColor={glowColor}>
+        <GlowingCard
+            className={`skill-section-card ${accentClass} overflow-hidden h-full`}
+            glowColor={glowColor}
+            borderColor={borderColor}
+        >
             <div className="module-header">
                 <div className="flex items-center gap-3">
                     <span>{icon}</span>
@@ -113,52 +117,27 @@ const CertCard = ({ cert, idx }) => (
 
 const CertificateMarquee = ({ certifications }) => (
     <FadeUp delay={0.1}>
-        <div className="cert-marquee-card mb-8 paper-card overflow-hidden">
-            <div className="module-header">
-                <span>CERT_MARQUEE</span>
-                <span className="opacity-40">PAUSE_ON_HOVER</span>
-            </div>
+        <div className="cert-marquee-card mb-12 overflow-hidden">
             <Marquee
-                repeat={3}
+                repeat={2}
                 pauseOnHover
-                className="h-44 bg-paper-dark [--duration:32s] [--gap:16px]"
+                applyMask={false}
+                className="h-[11rem] sm:h-[18rem] lg:h-[24rem] bg-transparent p-0 [--duration:42s] [--gap:24px] sm:[--gap:36px]"
             >
-                {certifications.map((cert, idx) => (
-                    <a
+                {certifications.map((cert) => (
+                    <div
                         key={cert.id}
-                        href={cert.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-72 shrink-0 border-2 border-ink bg-paper p-5 shadow-[4px_4px_0px_0px_var(--ink)] transition-transform hover:-translate-y-1"
+                        className="cert-preview-slide flex h-full max-w-[86vw] shrink-0 items-center justify-center overflow-hidden bg-transparent"
                     >
-                        <div className="flex items-start justify-between gap-3 mb-4">
-                            <span
-                                className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-paper-dark text-xl"
-                                style={{ boxShadow: `3px 3px 0px 0px ${cert.color || '#00FF41'}` }}
-                            >
-                                {cert.icon}
-                            </span>
-                            <span className="font-label text-[9px] uppercase tracking-widest text-ink/35">
-                                {String(idx + 1).padStart(2, '0')} / {cert.date}
-                            </span>
-                        </div>
-                        <h3 className="font-headline text-sm font-black uppercase tracking-tight text-ink leading-snug mb-3">
-                            {cert.title}
-                        </h3>
-                        <div className="flex items-center justify-between gap-3 border-t border-ink/10 pt-3">
-                            <span className="font-label text-[9px] uppercase tracking-widest text-ink/45">
-                                {cert.issuer}
-                            </span>
-                            <ExternalLink size={12} className="text-ink/35" />
-                        </div>
-                    </a>
+                        <img
+                            src={`/certs/previews/cert-${String(cert.id).padStart(2, '0')}.png`}
+                            alt={`${cert.title} certificate`}
+                            className="h-full max-w-full select-none object-contain"
+                            draggable="false"
+                        />
+                    </div>
                 ))}
             </Marquee>
-            <div className="border-t border-ink/10 bg-paper px-5 py-3">
-                <p className="font-label text-[9px] uppercase tracking-widest text-ink/35">
-                    Certifications scroll horizontally. Hover to pause and inspect.
-                </p>
-            </div>
         </div>
     </FadeUp>
 );
@@ -175,6 +154,7 @@ const Skills = () => {
             icon: '🔌',
             moduleId: '0xL1',
             glowColor: 'rgba(0, 255, 65, 0.16)',
+            borderColor: '#00FF41',
             accentClass: 'skill-accent-red',
             items: skills.languages,
         },
@@ -183,6 +163,7 @@ const Skills = () => {
             icon: '⚛️',
             moduleId: '0xF2',
             glowColor: 'rgba(10, 102, 194, 0.14)',
+            borderColor: '#2563EB',
             accentClass: 'skill-accent-blue',
             items: skills.frontend,
         },
@@ -191,6 +172,7 @@ const Skills = () => {
             icon: '🚂',
             moduleId: '0xB3',
             glowColor: 'rgba(255, 161, 22, 0.16)',
+            borderColor: '#FFA116',
             accentClass: 'skill-accent-green',
             items: skills.backend,
         },
@@ -199,6 +181,7 @@ const Skills = () => {
             icon: '🗄️',
             moduleId: '0xD4',
             glowColor: 'rgba(168, 85, 247, 0.13)',
+            borderColor: '#A855F7',
             accentClass: 'skill-accent-yellow',
             items: skills.databases,
         },
@@ -207,6 +190,7 @@ const Skills = () => {
             icon: '⚙️',
             moduleId: '0xO5',
             glowColor: 'rgba(17, 17, 17, 0.10)',
+            borderColor: '#111111',
             accentClass: 'skill-accent-red',
             items: skills.devops,
         },
@@ -215,13 +199,14 @@ const Skills = () => {
             icon: '🧠',
             moduleId: '0xA6',
             glowColor: 'rgba(236, 72, 153, 0.13)',
+            borderColor: '#EC4899',
             accentClass: 'skill-accent-blue',
             items: skills.aiml,
         },
     ];
 
     return (
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 pt-20 pb-20" role="main">
+        <div className="mx-auto w-full max-w-[1500px] px-5 pt-20 pb-20 sm:px-8 lg:px-12 2xl:px-8" role="main">
             <title>Skills · Prajeeth H</title>
 
             {/* ── Header */}
