@@ -331,6 +331,38 @@ const Home = () => {
                 </div>
             </section>
 
+            {/* ══ CODING PROFILES ════════════════════════════ */}
+            <section className="mb-28">
+                <SectionRule label="// [03] CODING_PROFILES" title="PROFILES" />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {[{
+                        src: "/imgs/devCard.png",
+                        alt: "Development stats card"
+                    }, {
+                        src: "/imgs/profileCard.png",
+                        alt: "Coding profile card"
+                    }].map((card, i) => (
+                        <motion.div
+                            key={card.src}
+                            initial={{ opacity: 0, y: 24 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: '-60px' }}
+                            transition={{ duration: 0.5, delay: i * 0.1 }}
+                            className="home-glare-tilt-container"
+                        >
+                            <GlareCard className="home-glare-card home-glare-card-naked w-fit mx-auto">
+                                <img
+                                    src={card.src}
+                                    alt={card.alt}
+                                    className="h-auto max-w-full max-h-[420px]"
+                                    draggable="false"
+                                />
+                            </GlareCard>
+                        </motion.div>
+                    ))}
+                </div>
+            </section>
+
             {/* ══ CTA BAND ════════════════════════════════════ */}
             <section className="home-cta-section relative left-1/2 right-1/2 mb-0 w-screen -translate-x-1/2 overflow-visible px-6 pt-20 pb-0 sm:px-10">
                 <div className="home-cta-outside-grid z-0 pointer-events-none">

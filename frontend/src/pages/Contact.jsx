@@ -261,15 +261,19 @@ const Contact = () => {
                                 id="contact-submit"
                                 disabled={status === 'sending'}
                                 whileTap={{ scale: 0.97 }}
-                                className="w-full rounded-lg border-2 border-ink bg-[var(--form-button)] px-6 py-4 font-label text-xs font-black uppercase tracking-widest text-white shadow-[4px_4px_0px_0px_var(--form-shadow)] transition-all hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_0px_var(--form-shadow)] disabled:opacity-50"
+                                className="button contact-3d-btn"
                             >
-                                {status === 'sending' ? (
-                                    <>SENDING<span className="animate-pulse ml-1">...</span></>
-                                ) : (
-                                    <span className="inline-flex items-center justify-center gap-2">
-                                        SEND MESSAGE <Send size={16} />
-                                    </span>
-                                )}
+                                <div className="button-top">
+                                    {status === 'sending' ? (
+                                        <>SENDING<span className="animate-pulse ml-1">...</span></>
+                                    ) : (
+                                        <span className="inline-flex items-center justify-center gap-2">
+                                            SEND MESSAGE <Send size={16} />
+                                        </span>
+                                    )}
+                                </div>
+                                <div className="button-bottom"></div>
+                                <div className="button-base"></div>
                             </motion.button>
 
                             {/* Status messages */}
