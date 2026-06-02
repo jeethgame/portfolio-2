@@ -44,7 +44,11 @@ const SkillSection = ({ title, icon, items, moduleId, glowColor, borderColor, ac
         >
             <div className="module-header">
                 <div className="flex items-center gap-3">
-                    <span>{icon}</span>
+                    {typeof icon === 'string' && (icon.endsWith('.png') || icon.endsWith('.svg')) ? (
+                        <img src={icon} alt={`${title} icon`} className="w-6 h-6" />
+                    ) : (
+                        <span>{icon}</span>
+                    )}
                     <span>{title}</span>
                 </div>
                 <span className="opacity-40 font-label text-[9px] uppercase tracking-widest">
@@ -61,7 +65,11 @@ const SkillSection = ({ title, icon, items, moduleId, glowColor, borderColor, ac
                     >
                         <div className="flex items-center justify-between py-2 border-b border-ink/8 group-hover:border-ink/25 transition-colors">
                             <div className="flex items-center gap-3">
-                                <span className="text-xl">{skill.icon}</span>
+                                {typeof skill.icon === 'string' && (skill.icon.endsWith('.png') || skill.icon.endsWith('.svg')) ? (
+                                    <img src={skill.icon} alt={`${skill.name} icon`} className="w-5 h-5" />
+                                ) : (
+                                    <span className="text-xl">{skill.icon}</span>
+                                )}
                                 <span className="font-body text-sm font-semibold text-ink/80 group-hover:text-ink transition-colors">
                                     {skill.name}
                                 </span>

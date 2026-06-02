@@ -15,6 +15,7 @@ import { GlareCard } from '../components/UI/glare-card';
 import { Boxes } from '../components/UI/background-boxes';
 
 const HERO_PIXEL_IMAGE = "/imgs/home-display-card.png";
+const HERO_COLOR_SOLID_IMAGE = "/imgs/home-display-card-color-solid.png";
 
 /* ── Fade-up wrapper ─────────────────────────────────────── */
 const FadeUp = ({ children, delay = 0, className = '' }) => (
@@ -47,7 +48,7 @@ const SectionRule = ({ label, title }) => (
 );
 
 /* ── Module card ─────────────────────────────────────────── */
-const ModuleCard = ({ id, title, description, status, tech, idx }) => {
+const ModuleCard = ({ id, title, description, status, tech, idx, preview }) => {
     return (
         <motion.div
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
@@ -55,7 +56,15 @@ const ModuleCard = ({ id, title, description, status, tech, idx }) => {
             className={`home-project-card home-project-card-${idx}`}
         >
             <div className="home-project-visual rounded-lg">
-                <div className="home-project-visual-grid" />
+                {preview ? (
+                    <img
+                        src={preview}
+                        alt={`${title} preview`}
+                        className="home-project-preview-image"
+                    />
+                ) : (
+                    <div className="home-project-visual-grid" />
+                )}
                 <span className="home-project-module">MODULE_{String(idx).padStart(2, '0')}</span>
                 <span className="home-project-status">{status.toUpperCase()}</span>
             </div>
@@ -158,7 +167,13 @@ const Home = () => {
                                 <img
                                     src={HERO_PIXEL_IMAGE}
                                     alt={`${personal.name} portrait`}
-                                    className="h-full w-full object-cover"
+                                    className="home-display-image home-display-image-mono h-full w-full object-cover"
+                                    draggable="false"
+                                />
+                                <img
+                                    src={HERO_COLOR_SOLID_IMAGE}
+                                    alt={`${personal.name} portrait in color solid theme`}
+                                    className="home-display-image home-display-image-color h-full w-full object-cover"
                                     draggable="false"
                                 />
                             </GlareCard>
@@ -227,7 +242,7 @@ const Home = () => {
                             viewport={{ once: true, margin: '-80px' }}
                             transition={{ duration: 0.5, delay: i * 0.1 }}
                         >
-                            <ModuleCard {...p} idx={i + 1} />
+                            <ModuleCard {...p} idx={i + 1} preview={p.preview} />
                         </motion.div>
                     ))}
                 </div>

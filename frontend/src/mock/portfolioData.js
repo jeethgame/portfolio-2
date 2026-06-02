@@ -12,47 +12,51 @@ export const portfolioData = {
   
   skills: {
     languages: [
-      { name: "Python", level: 90, icon: "🐍", version: "3.12", description: "ML/AI focus" },
-      { name: "C++", level: 85, icon: "⚡", version: "17", description: "Systems prog" },
-      { name: "JavaScript", level: 82, icon: "📘", version: "ES6+", description: "Web dev" },
-      { name: "SQL", level: 80, icon: "🗃️", version: "Advanced", description: "Databases" },
-      { name: "Java", level: 75, icon: "☕", version: "11+", description: "OOP" },
-      { name: "TypeScript", level: 78, icon: "📗", version: "5.3", description: "Type-safe" }
+      { name: "Python", level: 90, icon: "/imgs/badge_python.svg", version: "3.12", description: "ML/AI focus" },
+      { name: "C++", level: 85, icon: "/imgs/badge_cpp.svg", version: "17", description: "Systems prog" },
+      { name: "R", level: 72, icon: "/imgs/badge_r.svg", version: "4.3", description: "Statistical" },
+      { name: "JavaScript", level: 82, icon: "/imgs/badge_js.svg", version: "ES6+", description: "Web dev" },
+      { name: "SQL", level: 80, icon: "/imgs/badge_sql.svg", version: "Advanced", description: "Databases" },
+      { name: "Java", level: 75, icon: "/imgs/badge_java.svg", version: "11+", description: "OOP" },
+      { name: "TypeScript", level: 78, icon: "/imgs/badge_ts.png", version: "5.3", description: "Type-safe" }
     ],
     frontend: [
-      { name: "React", level: 88, icon: "⚛️", version: "19.0", description: "UI/Hooks" },
-      { name: "Next.js", level: 82, icon: "▲", version: "15.0", description: "SSR/SSG" },
-      { name: "Tailwind CSS", level: 90, icon: "🎨", version: "4.0", description: "Styling" },
-      { name: "HTML/CSS", level: 88, icon: "🌐", version: "Latest", description: "Markup" },
-      { name: "Framer Motion", level: 80, icon: "✨", version: "12.x", description: "Animation" }
+      { name: "React", level: 88, icon: "/imgs/badge_react.svg", version: "19.0", description: "UI/Hooks" },
+      { name: "Next.js", level: 82, icon: "/imgs/badge_nextjs.svg", version: "15.0", description: "SSR/SSG" },
+      { name: "Tailwind CSS", level: 90, icon: "/imgs/badge_tailwind.png", version: "4.0", description: "Styling" },
+      { name: "HTML/CSS", level: 88, icon: "/imgs/badge_html.svg", version: "Latest", description: "Markup" },
+      { name: "Framer Motion", level: 80, icon: "/imgs/badge_framer.png", version: "12.x", description: "Animation" },
+      { name: "shadcn/ui", level: 80, icon: "/imgs/badge_shadcn.svg", version: "Latest", description: "Components" }
     ],
     backend: [
-      { name: "Node.js", level: 85, icon: "🟢", version: "20.x", description: "Runtime" },
-      { name: "FastAPI", level: 80, icon: "⚡", version: "0.110", description: "APIs" },
-      { name: "Express", level: 82, icon: "🚂", version: "4.18", description: "Framework" },
-      { name: "Flask", level: 78, icon: "🍶", version: "3.0", description: "Lightweight" },
-      { name: "Django", level: 76, icon: "🎯", version: "5.0", description: "Full stack" }
+      { name: "Node.js", level: 85, icon: "/imgs/badge_nodejs.png", version: "20.x", description: "Runtime" },
+      { name: "FastAPI", level: 80, icon: "/imgs/badge_fastapi.svg", version: "0.110", description: "APIs" },
+      { name: "Express", level: 82, icon: "/imgs/badge_express.png", version: "4.18", description: "Framework" },
+      { name: "Flask", level: 78, icon: "/imgs/badge_flask.png", version: "3.0", description: "Lightweight" },
+      { name: "Django", level: 76, icon: "/imgs/badge_django.svg", version: "5.0", description: "Full stack" },
+      { name: "REST API", level: 84, icon: "/imgs/badge_restapi.svg", version: "Best", description: "Integration" }
     ],
     databases: [
-      { name: "MongoDB", level: 85, icon: "🍃", version: "7.0", description: "NoSQL" },
-      { name: "PostgreSQL", level: 83, icon: "🐘", version: "16", description: "RDBMS" },
-      { name: "Firebase", level: 80, icon: "🔥", version: "Latest", description: "Real-time" },
-      { name: "Redis", level: 75, icon: "⚙️", version: "7.2", description: "Caching" },
-      { name: "Neo4j", level: 70, icon: "🔗", version: "5.x", description: "Graphs" }
+      { name: "MongoDB", level: 85, icon: "/imgs/badge_mongodb.svg", version: "7.0", description: "NoSQL" },
+      { name: "PostgreSQL", level: 83, icon: "/imgs/badge_postgresql.svg", version: "16", description: "RDBMS" },
+      { name: "Firebase", level: 80, icon: "/imgs/badge_firebase.svg", version: "Latest", description: "Real-time" },
+      { name: "Redis", level: 75, icon: "/imgs/badge_redis.svg", version: "7.2", description: "Caching" },
+      { name: "Neo4j", level: 70, icon: "/imgs/badge_neo4j.png", version: "5.x", description: "Graphs" }
     ],
     devops: [
-      { name: "Git & GitHub", level: 90, icon: "🔧", version: "2.x", description: "VCS" },
-      { name: "Docker", level: 82, icon: "🐳", version: "24.x", description: "Containers" },
-      { name: "Kubernetes", level: 75, icon: "☸️", version: "1.28", description: "Orchestration" },
-      { name: "Azure", level: 78, icon: "☁️", version: "2024", description: "Cloud" },
-      { name: "CI/CD", level: 80, icon: "🔄", version: "GitHub Actions", description: "Automation" }
+      { name: "Git", level: 90, icon: "/imgs/badge_git.svg", version: "2.x", description: "VCS" },
+      { name: "GitHub", level: 88, icon: "/imgs/badge_github.svg", version: "Latest", description: "Platform" },
+      { name: "Docker", level: 82, icon: "/imgs/badge_docker.svg", version: "24.x", description: "Containers" },
+      { name: "Azure", level: 78, icon: "/imgs/badge_azure.svg", version: "2024", description: "Cloud" },
+      { name: "CI/CD", level: 80, icon: "/imgs/badge_cicd.png", version: "GitHub Actions", description: "Automation" }
     ],
     aiml: [
-      { name: "TensorFlow", level: 85, icon: "🧠", version: "2.15", description: "Deep learning" },
-      { name: "PyTorch", level: 82, icon: "🔥", version: "2.1", description: "Neural nets" },
-      { name: "Scikit-learn", level: 88, icon: "📊", version: "1.3", description: "ML models" },
-      { name: "Pandas", level: 90, icon: "🐼", version: "2.1", description: "Data wrangling" },
-      { name: "OpenCV", level: 78, icon: "👁️", version: "4.8", description: "Computer vision" }
+      { name: "TensorFlow", level: 85, icon: "/imgs/badge_tensorflow.svg", version: "2.15", description: "Deep learning" },
+      { name: "NumPy", level: 85, icon: "/imgs/badge_numpy.svg", version: "1.26", description: "Numerical" },
+      { name: "Scikit-learn", level: 88, icon: "/imgs/badge_sklearn.svg", version: "1.3", description: "ML models" },
+      { name: "Pandas", level: 90, icon: "/imgs/badge_pandas.svg", version: "2.1", description: "Data wrangling" },
+      { name: "Matplotlib", level: 82, icon: "/imgs/badge_matplotlib.svg", version: "3.8", description: "Visualization" },
+      { name: "OpenCV", level: 78, icon: "/imgs/badge_opencv.png", version: "4.8", description: "Computer vision" }
     ]
   },
   
@@ -180,7 +184,8 @@ export const portfolioData = {
       status: "active",
       tech: ["FastAPI", "Python", "Azure OpenAI", "spaCy", "NLP", "Firebase", "React", "Vercel"],
       highlights: ["Hybrid skill extraction using spaCy NER + n-gram matching", "Asynchronous FastAPI architecture", "Azure OpenAI GPT-4o-mini integration", "Structured JSON-based AI responses", "Production-ready fallback handling"],
-      links: { github: "https://github.com/Prajeeth-12/LevelUP-new", demo: "https://level-up-new.vercel.app/" }
+      links: { github: "https://github.com/Prajeeth-12/LevelUP-new", demo: "https://level-up-new.vercel.app/" },
+      preview: "/imgs/levelup_preview.png"
     },
     {
       id: 2,
@@ -196,7 +201,7 @@ export const portfolioData = {
     },
     {
       id: 3,
-      title: "AI Resume Matching System",
+      title: "AI Resume Ranking System",
       description: "NLP resume matcher that ranks candidates against job requirements.",
       problem: "High-volume resume screening is repetitive and prone to inconsistent evaluation.",
       solution: "Uses TF-IDF, cosine similarity, synonym handling, and weighted scoring.",
@@ -204,7 +209,8 @@ export const portfolioData = {
       status: "active",
       tech: ["JavaScript", "Python", "TF-IDF", "Cosine Similarity", "NLP", "Machine Learning"],
       highlights: ["Semantic resume analysis", "Weighted multi-factor scoring", "Synonym expansion for better matching", "Partial-match logic implementation", "Large-scale resume processing pipeline"],
-      links: { github: "https://github.com/Prajeeth-12/Resume_Screening_and_Ranking-ML_Model", demo: "#" }
+      links: { github: "https://github.com/Prajeeth-12/Resume_Screening_and_Ranking-ML_Model", demo: "#" },
+      preview: "/imgs/resume-ranking-preview.png"
     },
     {
       id: 4,
