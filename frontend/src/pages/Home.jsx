@@ -279,7 +279,15 @@ const Home = () => {
                             borderColor: '#FF5252',
                             items: ['Docker', 'Azure', 'MongoDB', 'PostgreSQL', 'Redis'],
                         },
-                    ].map(({ id, label, moduleId, glowColor, borderColor, items }) => (
+                    ].map(({ id, label, moduleId, glowColor, borderColor, items }) => {
+                        const skillIconMap = {};
+                        Object.values(portfolioData.skills).flat().forEach(s => { skillIconMap[s.name] = s.icon; });
+                        const getIcon = name => {
+                            const icon = skillIconMap[name];
+                            return icon && (icon.endsWith('.png') || icon.endsWith('.svg'))
+                                ? icon : null;
+                        };
+                        return (
                         <motion.div
                             key={id}
                             initial={{ opacity: 0, y: 20 }}
@@ -301,14 +309,20 @@ const Home = () => {
                                     {items.map(item => (
                                         <div key={item}
                                             className="flex items-center justify-between border-b border-ink/8 pb-2">
-                                            <span className="font-body text-xs text-ink/70">{item}</span>
+                                            <div className="flex items-center gap-2">
+                                                {getIcon(item) && (
+                                                    <img src={getIcon(item)} alt={item} className="w-4 h-4" />
+                                                )}
+                                                <span className="font-body text-xs text-ink/70">{item}</span>
+                                            </div>
                                             <ChevronRight size={10} className="text-ink/20" />
                                         </div>
                                     ))}
                                 </div>
                             </GlowingCard>
                         </motion.div>
-                    ))}
+                        );
+                    })}
                 </GlowingCards>
                 <div className="mt-6 flex justify-end">
                     <Link to="/skills" className="btn-ghost" id="all-skills-btn">
