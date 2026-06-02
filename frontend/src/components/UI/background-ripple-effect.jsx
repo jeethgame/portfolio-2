@@ -13,8 +13,10 @@ export const BackgroundRippleEffect = ({
   gridSize = 80,
   gridColor = "rgba(17,17,17,0.08)",
   darkGridColor = "rgba(253,251,247,0.08)",
+  vibrantGridColor = "rgba(255,65,108,0.15)",
   effectColor = "rgba(17,17,17,0.5)",
   darkEffectColor = "rgba(253,251,247,0.5)",
+  vibrantEffectColor = "rgba(0,255,200,0.5)",
   trailLength = 4,
   fadeDuration = 520,
   glow = true,
@@ -24,16 +26,17 @@ export const BackgroundRippleEffect = ({
 }) => {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
   const trailRef = useRef([]);
+  const [themeMode, setThemeMode] = useState('mono');
 
-  // ── Dark mode detection ──────────────────────────────
+  // ── Theme detection ──────────────────────────────
   useEffect(() => {
-    const update = () =>
-      setIsDarkMode(
-        document.documentElement.getAttribute("data-theme") === "dark"
-      );
+    const update = () => {
+      const theme = document.documentElement.getAttribute("data-theme");
+      if (theme === "dark") setThemeMode("dark");
+      else if (theme === "colorful") setThemeMode("colorful");
+      else setThemeMode("mono");
+    };
     update();
     const obs = new MutationObserver(update);
     obs.observe(document.documentElement, {
@@ -99,8 +102,14 @@ export const BackgroundRippleEffect = ({
     resize();
     window.addEventListener("resize", resize);
 
-    const lineColor = isDarkMode ? darkGridColor : gridColor;
-    const glowColor = isDarkMode ? darkEffectColor : effectColor;
+    let lineColor, glowColor;
+    if (themeMode === "colorful") {
+      lineColor = vibrantGridColor;
+      glowColor = vibrantEffectColor;
+    } else {
+      lineColor = themeMode === "dark" ? darkGridColor : gridColor;
+      glowColor = themeMode === "dark" ? darkEffectColor : effectColor;
+    }
 
     const draw = () => {
       const w = canvas.width;
@@ -108,19 +117,38 @@ export const BackgroundRippleEffect = ({
       ctx.clearRect(0, 0, w, h);
 
       // ── Draw grid lines ──────────────────────────────
-      ctx.strokeStyle = lineColor;
       ctx.lineWidth = 1;
-      for (let x = 0; x <= w; x += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
-      }
-      for (let y = 0; y <= h; y += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
+      if (themeMode === "colorful") {
+        for (let x = 0; x <= w; x += gridSize) {
+          const hue = (x / w) * 360;
+          ctx.strokeStyle = `hsla(${hue}, 90%, 60%, 0.15)`;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = 0; y <= h; y += gridSize) {
+          const hue = (y / h) * 360 + 180;
+          ctx.strokeStyle = `hsla(${hue % 360}, 90%, 60%, 0.15)`;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+      } else {
+        ctx.strokeStyle = lineColor;
+        for (let x = 0; x <= w; x += gridSize) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = 0; y <= h; y += gridSize) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
       }
 
       // ── Draw trail glow on active cells ──────────────
@@ -133,14 +161,23 @@ export const BackgroundRippleEffect = ({
         const ageProgress = (now - cell.createdAt) / fadeDuration;
         const trailAlpha = 1 - idx * (1 / (trailLength + 1));
         const alpha = Math.max(0, trailAlpha * (1 - ageProgress));
-        const rgbaColor = glowColor.replace(/[\d.]+\)$/g, `${alpha})`);
 
-        ctx.fillStyle = rgbaColor;
-        if (glow) {
-          ctx.shadowColor = rgbaColor;
-          ctx.shadowBlur = glowRadius;
+        if (themeMode === "colorful") {
+          const hue = (cell.x * 47 + cell.y * 73) % 360;
+          ctx.fillStyle = `hsla(${hue}, 100%, 65%, ${alpha * 0.7})`;
+          if (glow) {
+            ctx.shadowColor = `hsla(${hue}, 100%, 65%, ${alpha * 0.5})`;
+            ctx.shadowBlur = glowRadius * 1.5;
+          }
         } else {
-          ctx.shadowBlur = 0;
+          const rgbaColor = glowColor.replace(/[\d.]+\)$/g, `${alpha})`);
+          ctx.fillStyle = rgbaColor;
+          if (glow) {
+            ctx.shadowColor = rgbaColor;
+            ctx.shadowBlur = glowRadius;
+          } else {
+            ctx.shadowBlur = 0;
+          }
         }
 
         ctx.fillRect(
@@ -165,9 +202,11 @@ export const BackgroundRippleEffect = ({
     gridSize,
     gridColor,
     darkGridColor,
+    vibrantGridColor,
     effectColor,
     darkEffectColor,
-    isDarkMode,
+    vibrantEffectColor,
+    themeMode,
     trailLength,
     fadeDuration,
     glow,
