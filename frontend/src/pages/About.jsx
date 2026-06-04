@@ -141,6 +141,16 @@ const About = () => {
                                         <p className="font-body text-sm leading-relaxed text-ink/65">
                                             {exp.description}
                                         </p>
+                                        {exp.certificateUrl && (
+                                            <a
+                                                href={exp.certificateUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="mt-3 inline-flex items-center gap-2 font-label text-[9px] uppercase tracking-widest text-ink/55 hover:text-ink transition-colors"
+                                            >
+                                                VIEW_CERTIFICATE <ExternalLink size={11} />
+                                            </a>
+                                        )}
                                     </div>
                                 </div>
                             </div>

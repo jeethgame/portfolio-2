@@ -4,7 +4,6 @@ import {
     ExternalLink,
     Github,
     Lightbulb,
-    Search,
     Target,
     TrendingUp,
     ZoomIn,
@@ -334,30 +333,26 @@ const Projects = () => {
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="mb-9"
             >
-                <div className="max-w-lg">
-                    <div
-                        className="flex items-center gap-3 border-2 border-ink bg-paper p-2.5"
-                        style={{ boxShadow: 'var(--shadow-sm)' }}
-                    >
-                        <Search size={16} className="text-ink/40 shrink-0" />
+                <div className="max-w-xl">
+                    <div className="brutalist-container">
                         <input
                             type="text"
                             id="project-search"
-                            placeholder="SEARCH_PROJECTS..."
+                            placeholder="TYPE HERE"
                             value={searchTerm}
                             onChange={event => setSearchTerm(event.target.value)}
-                            className="flex-1 font-body text-xs font-bold focus:outline-none placeholder:text-ink/25 bg-transparent uppercase tracking-wider"
+                            className="brutalist-input smooth-type"
                             aria-label="Search projects"
                         />
-                        {searchTerm && (
-                            <button
-                                onClick={() => setSearchTerm('')}
-                                className="font-label text-[9px] uppercase text-ink/40 hover:text-ink"
-                            >
-                                CLEAR
-                            </button>
-                        )}
                     </div>
+                    {searchTerm && (
+                        <button
+                            onClick={() => setSearchTerm('')}
+                            className="mt-3 font-label text-[9px] uppercase text-ink/40 hover:text-ink"
+                        >
+                            CLEAR
+                        </button>
+                    )}
                     <p className="font-label text-[9px] uppercase tracking-widest text-ink/30 mt-3">
                         {filtered.length} RECORDS_FOUND / SHOWING {showcaseProjects.length}
                     </p>

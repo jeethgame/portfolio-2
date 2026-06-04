@@ -334,6 +334,7 @@ export const portfolioData = {
       company: "Institution of Engineers (India)",
       duration: "2025 - Present",
       description: "Contributing to committee planning, technical events, and member engagement activities.",
+      certificateUrl: "/certs/Prajeeth_IEI_Certificate.pdf",
       current: true
     }
   ],

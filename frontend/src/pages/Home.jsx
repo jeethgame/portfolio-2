@@ -193,7 +193,7 @@ const Home = () => {
                     {/* CTA row */}
                     <FadeUp delay={0.45} className="md:col-start-1">
                         <div className="flex flex-wrap items-center gap-3 mb-7 pointer-events-auto">
-                            <Link to="/projects" className="btn-ink" id="hero-projects-btn">
+                            <Link to="/projects" className="home-view-work-btn" id="hero-projects-btn">
                                 VIEW_WORK <ArrowRight size={16} />
                             </Link>
                             <a
