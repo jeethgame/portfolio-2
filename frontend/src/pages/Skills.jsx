@@ -97,7 +97,17 @@ const CertCard = ({ cert, idx }) => (
     >
         {/* Icon column */}
         <div className="w-16 shrink-0 bg-paper-dark group-hover:bg-ink/80 flex items-center justify-center border-r border-ink/10 group-hover:border-paper/10 transition-all">
-            <span className="text-xl">{cert.icon}</span>
+            {cert.logo ? (
+                <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-white/90 p-1">
+                    <img
+                        src={cert.logo}
+                        alt={`${cert.issuer} logo`}
+                        className="max-h-9 w-auto max-w-full object-contain"
+                    />
+                </div>
+            ) : (
+                <span className="text-xl">{cert.icon}</span>
+            )}
         </div>
         {/* Content */}
         <div className="p-5 flex-1 min-w-0">
@@ -141,6 +151,10 @@ const CertificateMarquee = ({ certifications }) => (
                             src={`/certs/previews/cert-${String(cert.id).padStart(2, '0')}.png`}
                             alt={`${cert.title} certificate`}
                             className="h-full max-w-full select-none object-contain"
+                            onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = '/certs/previews/cert-01.png';
+                            }}
                             draggable="false"
                         />
                     </div>
