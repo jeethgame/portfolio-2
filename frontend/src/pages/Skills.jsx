@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, CheckCircle } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
@@ -34,7 +34,6 @@ const SectionRule = ({ label, title }) => (
     </div>
 );
 
-/* ── Skill section card ──────────────────────────────────── */
 const SkillSection = ({ title, icon, items, moduleId, glowColor, borderColor, accentClass = '' }) => {
     return (
         <GlowingCard
@@ -85,7 +84,6 @@ const SkillSection = ({ title, icon, items, moduleId, glowColor, borderColor, ac
     );
 };
 
-/* ── Certification card ──────────────────────────────────── */
 const CertCard = ({ cert, idx }) => (
     <motion.div
         initial={{ opacity: 0, x: -10 }}
@@ -95,21 +93,25 @@ const CertCard = ({ cert, idx }) => (
         className="cert-list-card paper-card overflow-hidden flex group hover:bg-ink hover:text-paper transition-all"
         id={`cert-${cert.id}`}
     >
-        {/* Icon column */}
         <div className="w-16 shrink-0 bg-paper-dark group-hover:bg-ink/80 flex items-center justify-center border-r border-ink/10 group-hover:border-paper/10 transition-all">
             {cert.logo ? (
-                <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-white/90 p-1">
+                <div className="flex h-full w-full items-center justify-center overflow-hidden bg-white">
                     <img
                         src={cert.logo}
                         alt={`${cert.issuer} logo`}
-                        className="max-h-9 w-auto max-w-full object-contain"
+                        className={`h-full w-full object-contain ${
+                            cert.issuer.includes('Oracle')
+                                ? 'scale-[0.72] p-1.5'
+                                : cert.issuer.includes('Coursera')
+                                    ? 'scale-[0.78] p-1'
+                                    : ''
+                        }`}
                     />
                 </div>
             ) : (
                 <span className="text-xl">{cert.icon}</span>
             )}
         </div>
-        {/* Content */}
         <div className="p-5 flex-1 min-w-0">
             <div className="flex items-start justify-between gap-3 mb-1">
                 <h3 className="font-headline text-sm font-bold uppercase tracking-tight leading-snug">
@@ -164,9 +166,6 @@ const CertificateMarquee = ({ certifications }) => (
     </FadeUp>
 );
 
-/* ═══════════════════════════════════════════════════════════
-   SKILLS PAGE
-═══════════════════════════════════════════════════════════ */
 const Skills = () => {
     const { skills, certifications } = portfolioData;
 
@@ -231,12 +230,10 @@ const Skills = () => {
         <div className="mx-auto w-full max-w-[1500px] px-5 pt-20 pb-20 sm:px-8 lg:px-12 2xl:px-8" role="main">
             <title>Skills · Prajeeth H</title>
 
-            {/* ── Header */}
             <FadeUp>
                 <SectionRule label="// [04] EXPERTISE_MAP" title="SKILLS" />
             </FadeUp>
 
-            {/* ── Skill sections grid */}
             <section className="mb-28" aria-label="Technical Skills">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {skillSections.map((section, i) => (
@@ -247,7 +244,6 @@ const Skills = () => {
                 </div>
             </section>
 
-            {/* ── Certifications */}
             <section aria-label="Certifications">
                 <FadeUp>
                     <SectionRule label="// [05] VERIFIED_CREDENTIALS" title="CERTS" />
@@ -261,7 +257,6 @@ const Skills = () => {
                     ))}
                 </div>
 
-                {/* Cert count strip */}
                 <FadeUp delay={0.2}>
                     <div className="mt-8 p-5 bg-paper-dark border border-ink/10 flex items-center justify-between">
                         <span className="font-label text-[9px] uppercase tracking-widest text-ink/40">

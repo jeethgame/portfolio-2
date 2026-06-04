@@ -69,7 +69,7 @@ const Footer = () => {
             <div className="bg-paper border-t-2 border-ink px-6 sm:px-12 py-14">
                 <div className="mx-auto grid w-full max-w-[1500px] grid-cols-1 gap-12 md:grid-cols-12">
                     {/* Brand */}
-                    <div className="md:col-span-5">
+                    <div className="md:col-span-5 footer-brand-col">
                         <div className="module-header mb-4 inline-flex">
                             <span>PRAJEETH_H.SYS</span>
                             <span className="ml-4 opacity-40">v2.6.0</span>
@@ -127,14 +127,14 @@ const Footer = () => {
                     </div>
 
                     {/* Quick links */}
-                    <div className="md:col-span-3">
+                    <div className="md:col-span-3 footer-nav-col">
                         <p className="font-label text-[10px] uppercase tracking-widest text-ink/40 mb-4 font-bold">Navigation</p>
                         <ul className="space-y-2">
                             {quickLinks.map(link => (
                                 <li key={link.href}>
                                     <Link
                                         to={link.href}
-                                        className="font-body text-xs text-ink/60 hover:text-ink transition-colors hover:underline underline-offset-4"
+                                        className="font-body text-sm text-ink/60 hover:text-ink transition-colors hover:underline underline-offset-4"
                                     >
                                         {link.name}
                                     </Link>
@@ -144,7 +144,7 @@ const Footer = () => {
                     </div>
 
                     {/* Status */}
-                    <div className="md:col-span-4">
+                    <div className="md:col-span-4 footer-status-col">
                         <p className="font-label text-[10px] uppercase tracking-widest text-ink/40 mb-4 font-bold">System Status</p>
                         <div className="space-y-3">
                             {[
@@ -163,6 +163,31 @@ const Footer = () => {
                                     </span>
                                 </div>
                             ))}
+                        </div>
+                        <div className="mt-8 flex justify-center sm:justify-end">
+                            <div className="footer-ghost footer-glitch-target" aria-hidden="true">
+                                <div className="footer-ghost-red">
+                                    <div className="footer-ghost-pupil" />
+                                    <div className="footer-ghost-pupil1" />
+                                    <div className="footer-ghost-eye" />
+                                    <div className="footer-ghost-eye1" />
+                                    <div className="footer-ghost-top0" />
+                                    <div className="footer-ghost-top1" />
+                                    <div className="footer-ghost-top2" />
+                                    <div className="footer-ghost-top3" />
+                                    <div className="footer-ghost-top4" />
+                                    <div className="footer-ghost-st0" />
+                                    <div className="footer-ghost-st1" />
+                                    <div className="footer-ghost-st2" />
+                                    <div className="footer-ghost-st3" />
+                                    <div className="footer-ghost-st4" />
+                                    <div className="footer-ghost-st5" />
+                                    {Array.from({ length: 18 }, (_, i) => (
+                                        <div key={`ghost-an-${i + 1}`} className={`footer-ghost-an footer-ghost-an${i + 1}`} />
+                                    ))}
+                                </div>
+                                <div className="footer-ghost-shadow" />
+                            </div>
                         </div>
                     </div>
                 </div>
