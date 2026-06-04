@@ -33,6 +33,8 @@ const SectionRule = ({ label, title }) => (
 
 const About = () => {
     const { personal, education, experience } = portfolioData;
+    const educationList = Array.isArray(education) ? education : [education];
+    const latestEducation = educationList[0];
 
     return (
         <div className="mx-auto w-full max-w-[1500px] px-5 pt-20 pb-20 sm:px-8 lg:px-12 2xl:px-8" role="main">
@@ -50,7 +52,7 @@ const About = () => {
                         <div className="space-y-4">
                             {[
                                 { icon: MapPin,        label: 'LOCATION',      value: personal.location },
-                                { icon: GraduationCap, label: 'EDUCATION',     value: `${education.degree}` },
+                                { icon: GraduationCap, label: 'EDUCATION',     value: `${latestEducation.degree}` },
                                 { icon: Briefcase,     label: 'CURRENT ROLE',  value: 'Full-Stack Developer' },
                             ].map(({ icon: Icon, label, value }, idx) => (
                                 <FadeUp key={label} delay={0.15 + idx * 0.05}>
@@ -153,30 +155,48 @@ const About = () => {
                     <SectionRule label="// [03] EDUCATION" title="ACADEMICS" />
                 </FadeUp>
 
-                <FadeUp delay={0.1}>
-                    <div className="paper-card overflow-hidden">
-                        <div className="module-header">
-                            <span>ACADEMIC_RECORD</span>
-                            <span className="opacity-40">CURRENT</span>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 p-8">
-                            {[
-                                { label: 'DEGREE',      value: education.degree },
-                                { label: 'INSTITUTION', value: education.institution },
-                                { label: 'DURATION',    value: education.duration },
-                            ].map(({ label, value }) => (
-                                <div key={label}>
-                                    <p className="font-label text-[8px] uppercase tracking-widest text-ink/40 mb-2">
-                                        {label}
-                                    </p>
-                                    <p className="font-headline text-base font-bold uppercase text-ink">
-                                        {value}
-                                    </p>
+                <div className="space-y-4">
+                    {educationList.map((edu, i) => (
+                        <FadeUp key={`${edu.institution}-${edu.duration}`} delay={0.1 + i * 0.05}>
+                            <div className="paper-card overflow-hidden">
+                                <div className="module-header">
+                                    <span>ACADEMIC_RECORD</span>
+                                    <span className="opacity-40">{i === 0 ? 'CURRENT' : 'PREVIOUS'}</span>
                                 </div>
-                            ))}
-                        </div>
-                    </div>
-                </FadeUp>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 p-8">
+                                    {[
+                                        { label: 'DEGREE', value: edu.degree },
+                                        { label: 'INSTITUTION', value: edu.institution },
+                                        { label: 'DURATION', value: edu.duration },
+                                    ].map(({ label, value }) => (
+                                        <div key={label}>
+                                            <p className="font-label text-[8px] uppercase tracking-widest text-ink/40 mb-2">
+                                                {label}
+                                            </p>
+                                            <p className="font-headline text-base font-bold uppercase text-ink">
+                                                {value}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+                                {edu.highlights?.length > 0 && (
+                                    <div className="border-t border-ink/10 px-8 pb-8">
+                                        <p className="font-label text-[8px] uppercase tracking-widest text-ink/40 mt-6 mb-3">
+                                            HIGHLIGHTS
+                                        </p>
+                                        <div className="space-y-2">
+                                            {edu.highlights.map((item) => (
+                                                <p key={item} className="font-body text-sm leading-relaxed text-ink/65">
+                                                    {item}
+                                                </p>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </FadeUp>
+                    ))}
+                </div>
             </section>
         </div>
     );
