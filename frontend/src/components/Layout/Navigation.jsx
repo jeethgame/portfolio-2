@@ -20,12 +20,12 @@ const Navigation = () => {
             aria-label="Main Navigation"
         >
             {/* Status pulse */}
-            <div className="flex items-center gap-1.5 px-3 border-r border-ink/20">
+            <div className="flex items-center gap-1.5 px-3 border-r border-ink/20 nav-status-container">
                 <span
                     className="w-1.5 h-1.5 rounded-full animate-pulse"
                     style={{ backgroundColor: '#00FF41', animationDuration: '2s' }}
                 />
-                <span className="font-label text-[9px] uppercase tracking-widest text-ink/50 font-bold">
+                <span className="font-label text-[9px] uppercase tracking-widest text-ink/50 font-bold nav-status-text">
                     ONLINE
                 </span>
             </div>

@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, CheckCircle } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
@@ -34,6 +34,54 @@ const SectionRule = ({ label, title }) => (
     </div>
 );
 
+const SkillItem = ({ skill }) => {
+    const [imgFailed, setImgFailed] = React.useState(false);
+
+    const fallbackEmoji = {
+        'TypeScript': '📘',
+        'Tailwind CSS': '🎨',
+        'Framer Motion': '🎬',
+        'Node.js': '🟢',
+        'Express': '⚡',
+        'Flask': '🌶️',
+        'Neo4j': '🕸️',
+        'CI/CD': '🔄',
+        'OpenCV': '👁️'
+    }[skill.name] || '🛠️';
+
+    const hasImgIcon = typeof skill.icon === 'string' && (skill.icon.endsWith('.png') || skill.icon.endsWith('.svg'));
+
+    return (
+        <div
+            className="group cursor-default"
+            id={`skill-${skill.name.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`}
+        >
+            <div className="flex items-center justify-between py-2 border-b border-ink/8 group-hover:border-ink/25 transition-colors">
+                <div className="flex items-center gap-3">
+                    {hasImgIcon && !imgFailed ? (
+                        <img
+                            src={skill.icon}
+                            alt={`${skill.name} icon`}
+                            className="w-5 h-5 object-contain"
+                            onError={() => setImgFailed(true)}
+                        />
+                    ) : (
+                        <span className="text-xl flex items-center justify-center w-5 h-5 leading-none">
+                            {hasImgIcon ? fallbackEmoji : skill.icon}
+                        </span>
+                    )}
+                    <span className="font-body text-sm font-semibold text-ink/80 group-hover:text-ink transition-colors">
+                        {skill.name}
+                    </span>
+                </div>
+                <span className="font-label text-[9px] text-ink/30 uppercase tracking-widest hidden sm:block">
+                    {skill.description}
+                </span>
+            </div>
+        </div>
+    );
+};
+
 const SkillSection = ({ title, icon, items, moduleId, glowColor, borderColor, accentClass = '' }) => {
     return (
         <GlowingCard
@@ -57,27 +105,7 @@ const SkillSection = ({ title, icon, items, moduleId, glowColor, borderColor, ac
 
             <div className="p-6 space-y-3">
                 {items.map((skill) => (
-                    <div
-                        key={skill.name}
-                        className="group cursor-default"
-                        id={`skill-${skill.name.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`}
-                    >
-                        <div className="flex items-center justify-between py-2 border-b border-ink/8 group-hover:border-ink/25 transition-colors">
-                            <div className="flex items-center gap-3">
-                                {typeof skill.icon === 'string' && (skill.icon.endsWith('.png') || skill.icon.endsWith('.svg')) ? (
-                                    <img src={skill.icon} alt={`${skill.name} icon`} className="w-5 h-5" />
-                                ) : (
-                                    <span className="text-xl">{skill.icon}</span>
-                                )}
-                                <span className="font-body text-sm font-semibold text-ink/80 group-hover:text-ink transition-colors">
-                                    {skill.name}
-                                </span>
-                            </div>
-                            <span className="font-label text-[9px] text-ink/30 uppercase tracking-widest hidden sm:block">
-                                {skill.description}
-                            </span>
-                        </div>
-                    </div>
+                    <SkillItem key={skill.name} skill={skill} />
                 ))}
             </div>
         </GlowingCard>
