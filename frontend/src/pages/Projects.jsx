@@ -254,7 +254,7 @@ const FeaturedProject = ({ project, visual, index = 0 }) => {
                             {project.description}
                         </p>
 
-                        <div className="grid grid-cols-2 gap-3 mb-5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
                             <div className="border border-ink/10 bg-paper-dark p-3">
                                 <p className="font-label text-[8px] uppercase tracking-widest text-ink/40 mb-1.5">Problem</p>
                                 <p className="font-body text-[10px] leading-snug text-ink/65">{project.problem}</p>

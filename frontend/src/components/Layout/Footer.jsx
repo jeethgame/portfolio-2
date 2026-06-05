@@ -42,7 +42,7 @@ const Footer = () => {
     ];
 
     return (
-        <footer className="mt-24 relative z-10" id="site-footer">
+        <footer className="mt-24 pb-24 relative z-10" id="site-footer">
             {/* Ticker / Live Log */}
             <div className="overflow-hidden border-t-2 border-b border-ink bg-ink">
                 <div className="ticker-track py-2">

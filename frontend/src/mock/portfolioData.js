@@ -1,12 +1,12 @@
-﻿// Mock data for Prajeeth H's portfolio
+// Mock data for Prajeeth H's portfolio
 export const portfolioData = {
   personal: {
     name: "Prajeeth H",
     title: "AI & ML Engineer | Python Developer",
     location: "Tamil Nadu, India",
     email: "prajeeth12121@gmail.com",
-    intro: "Hi, I'm Prajeeth â€” an AI/ML enthusiast and full-stack developer exploring the future of technology.",
-    about: "Passionate about AI, ML, and programming. Currently pursuing B.Tech in Artificial Intelligence at St. Joseph's College of Engineering (2024â€“2028). Skilled in Python, C++, HTML, SQL, and active in competitive programming on HackerRank, LeetCode, and SkillRack. Currently serving as Internshala Student Partner.",
+    intro: "Hi, I'm Prajeeth — an AI/ML enthusiast and full-stack developer exploring the future of technology.",
+    about: "Passionate about AI, ML, and programming. Currently pursuing B.Tech in Artificial Intelligence at St. Joseph's College of Engineering (2024-2028). Skilled in Python, C++, HTML, SQL, and active in competitive programming on HackerRank, LeetCode, and SkillRack. Currently serving as Internshala Student Partner.",
     resumeUrl: "/Prajeeth_Resume.pdf"
   },
   
@@ -66,7 +66,7 @@ export const portfolioData = {
       title: "Applied Software Engineering Specialization",
       issuer: "Coursera",
       date: "2025",
-      icon: "ðŸ§ ",
+      icon: "🧠",
       color: "#00FFFF",
       logo: "/imgs/COUR.svg",
       url: "/certs/Coursera%20Applied%20Software%20Engineering%20(%20Specialization%20)%20certificate.pdf",
@@ -78,7 +78,7 @@ export const portfolioData = {
       title: "Python for Data Science, AI and Development",
       issuer: "IBM / Coursera",
       date: "2025",
-      icon: "ðŸ",
+      icon: "🐍",
       color: "#32CD32",
       logo: "/imgs/COUR.svg",
       url: "/certs/python%20for%20data%20science%20%2CAI%20and%20development.pdf",
@@ -90,7 +90,7 @@ export const portfolioData = {
       title: "Python Project Certificate",
       issuer: "Coursera",
       date: "2025",
-      icon: "ðŸ§ª",
+      icon: "🧪",
       color: "#FFB347",
       logo: "/imgs/COUR.svg",
       url: "/certs/coursera%20python%20project%20certificate.pdf",
@@ -102,7 +102,7 @@ export const portfolioData = {
       title: "Linux Commands & Shell Scripting",
       issuer: "Coursera",
       date: "2025",
-      icon: "ðŸ§",
+      icon: "🐧",
       color: "#FFD700",
       logo: "/imgs/COUR.svg",
       url: "/certs/Hands-on%20Introduction%20to%20Linux%20Commands%20and%20Shell%20Scripting%20coursera.pdf",
@@ -114,7 +114,7 @@ export const portfolioData = {
       title: "Demystifying Networking",
       issuer: "NPTEL",
       date: "2025",
-      icon: "ðŸŒ",
+      icon: "🌐",
       color: "#1E90FF",
       logo: "/imgs/NPTEL.jpeg",
       url: "/certs/Nptel%20-%20Demystifying%20Networking.pdf",
@@ -126,7 +126,7 @@ export const portfolioData = {
       title: "DBMS Certification",
       issuer: "Infosys",
       date: "2026",
-      icon: "ðŸ—„ï¸",
+      icon: "🗄️",
       color: "#8A2BE2",
       logo: "/imgs/INFOSYS.webp",
       url: "/certs/Prajeeth_Infosys_DBMS_Cert.pdf",
@@ -138,7 +138,7 @@ export const portfolioData = {
       title: "HTML5 - The Language",
       issuer: "Infosys Springboard",
       date: "2025",
-      icon: "Ã°Å¸Â§Â©",
+      icon: "🧩",
       color: "#0EA5E9",
       logo: "/imgs/INFOSYS.webp",
       url: "/certs/previews/cert-11.png",
@@ -150,7 +150,7 @@ export const portfolioData = {
       title: "JavaScript",
       issuer: "Infosys Springboard",
       date: "2025",
-      icon: "Ã°Å¸â€œÅ“",
+      icon: "📜",
       color: "#EAB308",
       logo: "/imgs/INFOSYS.webp",
       url: "/certs/previews/cert-12.png",
@@ -162,7 +162,7 @@ export const portfolioData = {
       title: "CSS3",
       issuer: "Infosys Springboard",
       date: "2025",
-      icon: "Ã°Å¸Å½Â¨",
+      icon: "🎨",
       color: "#2563EB",
       logo: "/imgs/INFOSYS.webp",
       url: "/certs/previews/cert-13.png",
@@ -198,7 +198,7 @@ export const portfolioData = {
       title: "Problem Solving (Intermediate)",
       issuer: "HackerRank",
       date: "2025",
-      icon: "ðŸ§©",
+      icon: "🧩",
       color: "#00EA64",
       logo: "/imgs/HACKERRANK.svg",
       url: "/certs/problem_solving_intermediate%20certificate.pdf",
@@ -210,7 +210,7 @@ export const portfolioData = {
       title: "Python (Basic)",
       issuer: "HackerRank",
       date: "2025",
-      icon: "ðŸ",
+      icon: "🐍",
       color: "#2ECC71",
       logo: "/imgs/HACKERRANK.svg",
       url: "/certs/python_basic%20certificate.pdf",
@@ -222,7 +222,7 @@ export const portfolioData = {
       title: "SQL (Basic)",
       issuer: "HackerRank",
       date: "2025",
-      icon: "ðŸ—ƒï¸",
+      icon: "🗄️",
       color: "#00BFFF",
       logo: "/imgs/HACKERRANK.svg",
       url: "/certs/sql_basic%20certificate.pdf",
@@ -234,7 +234,7 @@ export const portfolioData = {
       title: "SQL (Intermediate)",
       issuer: "HackerRank",
       date: "2025",
-      icon: "ðŸ—„ï¸",
+      icon: "🗄️",
       color: "#FFA07A",
       logo: "/imgs/HACKERRANK.svg",
       url: "/certs/sql_intermediate%20certificate.pdf",
@@ -246,7 +246,7 @@ export const portfolioData = {
   projects: [
     {
       id: 1,
-      title: "LevelUP â€“ Agentic AI Career Guidance System",
+      title: "LevelUP - Agentic AI Career Guidance System",
       description: "Agentic AI platform for skill-gap analysis and personalized career roadmaps.",
       problem: "Career planning is often generic, fragmented, and hard to convert into a clear learning path.",
       solution: "Extracts user skills, maps gaps, and generates milestone-based roadmaps with AI recommendations.",
@@ -302,6 +302,7 @@ export const portfolioData = {
       company: "BigBucks Innovations",
       duration: "May 2025 - Jun 2025 (2 months)",
       description: "Internship (Hybrid) - Chennai, Tamil Nadu, India. Developed and contributed to AI-powered full-stack applications, worked on backend APIs, frontend integration, and deployment workflows, and collaborated with the development team on product features and enhancements. Skills: AI Development, Full-Stack Development, FastAPI, React, Python.",
+      badgeImage: "/imgs/bigbucks_logo.jpg",
       current: false
     },
     {
@@ -310,6 +311,7 @@ export const portfolioData = {
       company: "Internshala",
       duration: "Nov 2024 - Present",
       description: "Leading student engagement initiatives and promoting career development opportunities.",
+      badgeImage: "/imgs/internshala_logo.jpeg",
       current: true
     },
     {
@@ -318,6 +320,7 @@ export const portfolioData = {
       company: "Google",
       duration: "2025 - Present",
       description: "Representing student community initiatives, sharing learning resources, and supporting peer growth through campus outreach.",
+      badgeImage: "/imgs/GSA_logo_new.png",
       current: true
     },
     {
@@ -326,6 +329,7 @@ export const portfolioData = {
       company: "GirlScript Summer of Code (GSSoC)",
       duration: "2025 - Present",
       description: "Promoting open-source participation, mentoring contributors, and enabling collaboration across community projects.",
+      badgeImage: "/imgs/GSSOC_2026.png",
       current: true
     },
     {
@@ -334,6 +338,7 @@ export const portfolioData = {
       company: "Institution of Engineers (India)",
       duration: "2025 - Present",
       description: "Contributing to committee planning, technical events, and member engagement activities.",
+      badgeImage: "/imgs/IEI_logo.png",
       certificateUrl: "/certs/Prajeeth_IEI_Certificate.pdf",
       current: true
     }

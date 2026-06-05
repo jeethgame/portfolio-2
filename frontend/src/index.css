@@ -1867,6 +1867,7 @@
     box-shadow: var(--shadow-sm);
     padding: 4px 6px;
     white-space: nowrap;
+    max-width: 95vw;
   }
 
   .nav-item {
@@ -1895,6 +1896,40 @@
     content: '/';
     color: var(--accent-green);
     margin-right: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .nav-dock {
+      bottom: 12px;
+      padding: 3px 4px;
+      gap: 1px;
+    }
+    .nav-item {
+      padding: 4px 8px;
+      font-size: 8px;
+      gap: 2px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .nav-dock {
+      bottom: 10px;
+      padding: 2px 3px;
+      gap: 0px;
+    }
+    .nav-item {
+      padding: 3px 5px;
+      font-size: 7.5px;
+      gap: 1px;
+    }
+    .nav-status-container {
+      padding-left: 4px !important;
+      padding-right: 4px !important;
+      gap: 0 !important;
+    }
+    .nav-status-text {
+      display: none !important;
+    }
   }
 
   /* ── Corner metadata ── */
