@@ -31,15 +31,8 @@ const SectionRule = ({ label, title }) => (
     </div>
 );
 
-const MetricCard = ({ label, value }) => (
-    <div className="paper-card p-4">
-        <p className="font-label text-[8px] uppercase tracking-widest text-ink/40 mb-2">{label}</p>
-        <p className="font-headline text-xl font-black uppercase tracking-tight text-ink">{value}</p>
-    </div>
-);
-
 const About = () => {
-    const { personal, education, experience, certifications, projects } = portfolioData;
+    const { personal, education, experience } = portfolioData;
     const educationList = Array.isArray(education) ? education : [education];
     const latestEducation = educationList[0];
 
@@ -50,15 +43,6 @@ const About = () => {
             <section className="mb-28" aria-label="About Me">
                 <FadeUp>
                     <SectionRule label="// [01] ABOUT" title="WHO I AM" />
-                </FadeUp>
-
-                <FadeUp delay={0.08} className="mb-8">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                        <MetricCard label="Experience Roles" value={experience.length} />
-                        <MetricCard label="Education Records" value={educationList.length} />
-                        <MetricCard label="Certifications" value={certifications.length} />
-                        <MetricCard label="Projects Built" value={projects.length} />
-                    </div>
                 </FadeUp>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

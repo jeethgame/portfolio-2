@@ -166,7 +166,7 @@ const Contact = () => {
                                 href={href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="contact-social-card paper-card p-6 flex flex-col items-center gap-3 group hover:bg-ink hover:text-paper transition-all"
+                                className={`contact-social-card paper-card p-6 flex flex-col items-center gap-3 group hover:bg-ink hover:text-paper transition-all ${id === 'contact-linkedin' ? 'contact-social-linkedin' : ''} ${id === 'contact-github' ? 'contact-social-github' : ''}`}
                             >
                                 <Icon size={22} />
                                 <span className="font-label text-[10px] uppercase tracking-widest">{label}</span>
@@ -178,9 +178,9 @@ const Contact = () => {
                     <div className="contact-profile-card paper-card p-4 space-y-2">
                         <p className="font-label text-[9px] uppercase tracking-widest text-ink/30 mb-3">CODING_PROFILES</p>
                         {[
-                            { label: 'LEETCODE',    href: socialLinks.leetcode,   id: 'contact-lc' },
-                            { label: 'HACKERRANK',  href: socialLinks.hackerrank, id: 'contact-hr' },
-                        ].map(({ label, href, id }) => (
+                            { label: 'LEETCODE', href: socialLinks.leetcode, id: 'contact-lc', icon: '/imgs/leetcode.svg' },
+                            { label: 'HACKERRANK', href: socialLinks.hackerrank, id: 'contact-hr', icon: '/imgs/hackerrank.svg' },
+                        ].map(({ label, href, id, icon }) => (
                             <a
                                 key={id}
                                 id={id}
@@ -189,7 +189,10 @@ const Contact = () => {
                                 rel="noopener noreferrer"
                                 className="flex items-center justify-between py-2 border-b border-ink/8 font-label text-[10px] uppercase tracking-widest text-ink/50 hover:text-ink transition-colors"
                             >
-                                <span>→ {label}</span>
+                                <span className="inline-flex items-center gap-2">
+                                    <img src={icon} alt={`${label} icon`} className="w-4 h-4 object-contain" />
+                                    <span>→ {label}</span>
+                                </span>
                                 <span className="text-ink/20">↗</span>
                             </a>
                         ))}

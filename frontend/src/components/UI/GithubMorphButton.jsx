@@ -36,7 +36,7 @@ export default function GithubMorphButton({
   );
 
   const containerClasses = cn(
-    "group relative inline-flex items-center justify-center p-3 rounded-md border border-ink/25 bg-transparent text-ink/60 transition-colors duration-300 hover:border-[#181717] hover:bg-[#181717] hover:text-white dark:border-ivory/25 dark:text-ivory/70 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#181717] cursor-pointer select-none",
+    "group relative inline-flex items-center justify-center p-3 rounded-md border border-ink/25 bg-transparent text-ink/60 transition-all duration-300 hover:translate-y-1 hover:border-[#181717] hover:bg-[#181717] hover:text-white dark:border-ivory/25 dark:text-ivory/70 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#181717] cursor-pointer select-none",
     buttonClassName
   );
 

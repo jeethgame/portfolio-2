@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useMemo } from 'react';
+import { motion } from 'framer-motion';
 import {
     ExternalLink,
     Github,
@@ -7,36 +7,13 @@ import {
 import { portfolioData } from '../mock/portfolioData';
 import { Safari } from '../components/eldoraui/safari-browser';
 import TextBorderAnimation from '../components/UI/TextBorderAnimation';
+import NoPreviewTV from '../components/shared/NoPreviewTV';
 
 const statusMap = {
-    'coming-soon': { label: 'COMING_SOON', bg: '#111111', text: '#FDFBF7' },
-    'to-be-lived': { label: 'TO_BE_LIVED', bg: '#00FF41', text: '#111111' },
+    active: { label: 'ACTIVE', bg: '#00FF41', text: '#111111' },
+    'coming-soon': { label: 'COMING-SOON', bg: '#111111', text: '#FDFBF7' },
+    'to-be-lived': { label: 'TO-BE-LIVED', bg: '#111111', text: '#FDFBF7' },
     live: { label: 'LIVE', bg: '#00FF41', text: '#111111' },
-};
-
-const visualPalette = ['#00FF41', '#0A66C2', '#FFA116', '#A855F7'];
-
-const makeProjectVisual = (project, idx) => {
-    const color = visualPalette[idx % visualPalette.length];
-    const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460">
-            <rect width="720" height="460" fill="#111111"/>
-            <rect x="34" y="34" width="652" height="392" fill="#FDFBF7" stroke="${color}" stroke-width="6"/>
-            <rect x="70" y="78" width="170" height="24" fill="${color}"/>
-            <rect x="70" y="128" width="420" height="14" fill="#111111" opacity="0.86"/>
-            <rect x="70" y="158" width="360" height="14" fill="#111111" opacity="0.58"/>
-            <rect x="70" y="188" width="300" height="14" fill="#111111" opacity="0.36"/>
-            <g fill="none" stroke="#111111" stroke-width="4" opacity="0.82">
-                <path d="M90 330 C 180 250, 260 380, 350 300 S 520 255, 630 330"/>
-                <path d="M90 360 C 210 300, 290 400, 410 330 S 555 300, 630 362"/>
-            </g>
-            <circle cx="560" cy="150" r="58" fill="${color}" opacity="0.9"/>
-            <circle cx="560" cy="150" r="28" fill="#111111"/>
-            <text x="70" y="265" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#111111">${project.title}</text>
-        </svg>
-    `;
-
-    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 };
 
 const SectionRule = ({ label, title, aside }) => (
@@ -70,7 +47,7 @@ const ActionLinks = ({ project, compact = false }) => (
             href={project.links?.github || '#'}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-label text-[10px] uppercase tracking-widest text-ink/55 hover:text-ink transition-colors"
+            className="project-source-btn inline-flex items-center gap-2 font-label text-[10px] uppercase tracking-widest"
             id={`project-github-${project.id}`}
         >
             <Github size={13} /> SOURCE
@@ -80,10 +57,12 @@ const ActionLinks = ({ project, compact = false }) => (
                 href={project.links.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={compact ? 'btn-ink py-2 px-4' : 'btn-ink py-2 px-5'}
+                className="project-live-glitch"
                 id={`project-demo-${project.id}`}
             >
-                LIVE DEMO <ExternalLink size={12} />
+                <span className="text">// Live Demo</span>
+                <span className="text-decoration"> _</span>
+                <span className="decoration">↗</span>
             </a>
         ) : (
             <button
@@ -96,7 +75,7 @@ const ActionLinks = ({ project, compact = false }) => (
     </div>
 );
 
-const FeaturedProject = ({ project, visual, index = 0 }) => {
+const FeaturedProject = ({ project, visual, hasPreview, index = 0 }) => {
     const status = statusMap[project.status] || statusMap['coming-soon'];
     const hasLiveDemo = project.links?.demo && project.links.demo !== '#';
     const browserUrl = hasLiveDemo
@@ -108,14 +87,20 @@ const FeaturedProject = ({ project, visual, index = 0 }) => {
             <div className={`project-showcase-card project-showcase-card-${index} paper-card overflow-hidden`}>
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                     <div className="project-browser-pane lg:order-2 lg:col-span-7 p-5 sm:p-6 lg:p-0">
-                        <div className="relative w-full h-full min-h-[360px] sm:min-h-[430px] overflow-hidden rounded-md">
-                            <Safari
-                                url={browserUrl}
-                                src={visual}
-                                contentPreserveAspectRatio={project.id === 3 ? 'xMidYMin meet' : 'xMidYMin slice'}
-                                className="block h-full w-full"
-                            />
-                        </div>
+                        {hasPreview ? (
+                            <div className="relative w-full h-full min-h-[360px] sm:min-h-[430px] overflow-hidden rounded-md">
+                                <Safari
+                                    url={browserUrl}
+                                    src={visual}
+                                    contentPreserveAspectRatio={project.id === 3 ? 'xMidYMin meet' : 'xMidYMin slice'}
+                                    className="block h-full w-full"
+                                />
+                            </div>
+                        ) : (
+                            <div className="project-no-preview-shell rounded-md">
+                                <NoPreviewTV />
+                            </div>
+                        )}
                     </div>
 
                     <div className="project-content-pane lg:order-1 lg:col-span-5 flex flex-col p-5 sm:p-6">
@@ -172,23 +157,16 @@ const FeaturedProject = ({ project, visual, index = 0 }) => {
 
 const Projects = () => {
     const { projects } = portfolioData;
-    const [searchTerm, setSearchTerm] = useState('');
 
     const visuals = useMemo(
-        () => projects.reduce((acc, project, idx) => {
-            acc[project.id] = project.preview || makeProjectVisual(project, idx);
+        () => projects.reduce((acc, project) => {
+            acc[project.id] = project.preview || '';
             return acc;
         }, {}),
         [projects]
     );
 
-    const filtered = projects.filter(project =>
-        project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        project.tech.some(tech => tech.toLowerCase().includes(searchTerm.toLowerCase()))
-    );
-
-    const showcaseProjects = (filtered.length > 0 ? filtered : projects).slice(0, 4);
+    const showcaseProjects = projects.slice(0, 4);
     const uniqueTechCount = new Set(projects.flatMap(project => project.tech)).size;
 
     return (
@@ -219,65 +197,37 @@ const Projects = () => {
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="mb-9"
             >
-                <div className="max-w-xl">
-                    <div className="brutalist-container">
-                        <input
-                            type="text"
-                            id="project-search"
-                            placeholder="TYPE HERE"
-                            value={searchTerm}
-                            onChange={event => setSearchTerm(event.target.value)}
-                            className="brutalist-input smooth-type"
-                            aria-label="Search projects"
-                        />
-                    </div>
-                    {searchTerm && (
-                        <button
-                            onClick={() => setSearchTerm('')}
-                            className="mt-3 font-label text-[9px] uppercase text-ink/40 hover:text-ink"
-                        >
-                            CLEAR
-                        </button>
-                    )}
-                    <p className="font-label text-[9px] uppercase tracking-widest text-ink/30 mt-3">
-                        {filtered.length} RECORDS_FOUND / SHOWING {showcaseProjects.length}
-                    </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                    {showcaseProjects.map((project, idx) => (
+                        <div key={project.id} className={`project-title-borders project-title-borders-${idx}`}>
+                            <button type="button" className="project-title-button">
+                                {project.title}
+                            </button>
+                        </div>
+                    ))}
                 </div>
+                <p className="font-label text-[9px] uppercase tracking-widest text-ink/30 mt-3">
+                    SHOWING {showcaseProjects.length} PROJECTS
+                </p>
             </motion.section>
 
-            <AnimatePresence mode="wait">
-                {filtered.length === 0 ? (
-                    <motion.div
-                        key="no-results"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="paper-card p-16 text-center"
-                    >
-                        <p className="font-label text-[10px] uppercase tracking-widest text-ink/30">
-                            NO_RECORDS_MATCH // {searchTerm}
-                        </p>
-                    </motion.div>
-                ) : (
-                    <motion.div
-                        key={searchTerm || 'all-projects'}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                    >
-                        {showcaseProjects.map((project, idx) => (
-                            <FeaturedProject
-                                key={project.id}
-                                project={project}
-                                visual={visuals[project.id]}
-                                index={idx}
-                            />
-                        ))}
+            <motion.div
+                key="all-projects"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.25 }}
+            >
+                {showcaseProjects.map((project, idx) => (
+                    <FeaturedProject
+                        key={project.id}
+                        project={project}
+                        visual={visuals[project.id]}
+                        hasPreview={Boolean(project.preview)}
+                        index={idx}
+                    />
+                ))}
 
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            </motion.div>
         </div>
     );
 };
