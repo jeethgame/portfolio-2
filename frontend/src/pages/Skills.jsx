@@ -4,7 +4,6 @@ import { ExternalLink, CheckCircle } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
 import { GlowingCard } from '../components/UI/GlowingCards';
 import TextBorderAnimation from '../components/UI/TextBorderAnimation';
-import StripeBackground from '../components/UI/StripeBackground';
 import Marquee from '../components/animata/container/marquee';
 
 const FadeUp = ({ children, delay = 0, className = '' }) => (
@@ -199,6 +198,7 @@ const Skills = () => {
 
     const skillSections = [
         {
+            order: 1,
             title: 'LANGUAGES',
             icon: '🔌',
             moduleId: '0xL1',
@@ -208,6 +208,7 @@ const Skills = () => {
             items: skills.languages,
         },
         {
+            order: 2,
             title: 'FRONTEND',
             icon: '⚛️',
             moduleId: '0xF2',
@@ -217,6 +218,7 @@ const Skills = () => {
             items: skills.frontend,
         },
         {
+            order: 3,
             title: 'BACKEND & APIs',
             icon: '🚂',
             moduleId: '0xB3',
@@ -226,6 +228,7 @@ const Skills = () => {
             items: skills.backend,
         },
         {
+            order: 4,
             title: 'DATABASES',
             icon: '🗄️',
             moduleId: '0xD4',
@@ -235,6 +238,7 @@ const Skills = () => {
             items: skills.databases,
         },
         {
+            order: 5,
             title: 'DEVOPS & TOOLS',
             icon: '⚙️',
             moduleId: '0xO5',
@@ -244,6 +248,7 @@ const Skills = () => {
             items: skills.devops,
         },
         {
+            order: 6,
             title: 'AI & ML',
             icon: '🧠',
             moduleId: '0xA6',
@@ -252,7 +257,7 @@ const Skills = () => {
             accentClass: 'skill-accent-blue',
             items: skills.aiml,
         },
-    ];
+    ].sort((a, b) => (b.items.length - a.items.length) || (a.order - b.order));
 
     return (
         <div className="mx-auto w-full max-w-[1500px] px-5 pt-20 pb-20 sm:px-8 lg:px-12 2xl:px-8" role="main">

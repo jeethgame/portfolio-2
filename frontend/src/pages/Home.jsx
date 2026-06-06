@@ -4,8 +4,6 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Github, Linkedin, ExternalLink, ChevronRight } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
 import { BackgroundRippleEffect } from '../components/UI/background-ripple-effect';
-import { Code, CodeHeader, CodeBlock } from '../components/UI/Code';
-import { GeometricSplitText } from '../components/UI/GeometricSplitText';
 import TextBorderAnimation from '../components/UI/TextBorderAnimation';
 import GithubMorphButton from '../components/UI/GithubMorphButton';
 import LinkedinMorphButton from '../components/UI/LinkedinMorphButton';
@@ -56,15 +54,25 @@ const ModuleCard = ({ id, title, description, status, tech, idx, preview }) => {
             className={`home-project-card home-project-card-${idx}`}
         >
             <div className="home-project-visual rounded-lg">
-                {preview ? (
-                    <img
-                        src={preview}
-                        alt={`${title} preview`}
-                        className="home-project-preview-image"
-                    />
-                ) : (
-                    <div className="home-project-visual-grid" />
-                )}
+                <div className="home-project-browser-head">
+                    <span className="home-project-browser-dot bg-[#FF5F57]" />
+                    <span className="home-project-browser-dot bg-[#FEBC2E]" />
+                    <span className="home-project-browser-dot bg-[#28C840]" />
+                    <span className="home-project-browser-url">
+                        {`${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.app`}
+                    </span>
+                </div>
+                <div className="home-project-preview-viewport">
+                    {preview ? (
+                        <img
+                            src={preview}
+                            alt={`${title} preview`}
+                            className="home-project-preview-image"
+                        />
+                    ) : (
+                        <div className="home-project-visual-grid" />
+                    )}
+                </div>
                 <span className="home-project-module">MODULE_{String(idx).padStart(2, '0')}</span>
                 <span className="home-project-status">{status.toUpperCase()}</span>
             </div>
@@ -263,14 +271,14 @@ const Home = () => {
                             label: 'AI / ML', moduleId: '0xA1',
                             glowColor: 'rgba(22, 163, 74, 0.24)',
                             borderColor: '#16A34A',
-                            items: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'OpenCV', 'Pandas'],
+                            items: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'Hugging Face', 'Pandas'],
                         },
                         {
                             id: 'skills-web',
                             label: 'FULL-STACK', moduleId: '0xB2',
                             glowColor: 'rgba(37, 99, 235, 0.24)',
                             borderColor: '#2563EB',
-                            items: ['React', 'Next.js', 'FastAPI', 'Node.js', 'Django'],
+                            items: ['React', 'Next.js', 'FastAPI', 'Express', 'Django'],
                         },
                         {
                             id: 'skills-infra',

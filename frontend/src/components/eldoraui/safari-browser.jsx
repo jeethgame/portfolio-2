@@ -3,6 +3,8 @@ export function Safari({
   url,
   width = 1203,
   height = 753,
+  contentPreserveAspectRatio = "xMidYMin slice",
+  viewportFill = "#FFFFFF",
   ...props
 }) {
   return (
@@ -17,26 +19,46 @@ export function Safari({
       <g clipPath="url(#path0)">
         <path
           d="M0 52H1202V741C1202 747.627 1196.63 753 1190 753H12C5.37258 753 0 747.627 0 741V52Z"
-          className="fill-[#E5E5E5] dark:fill-[#404040]"
+          className="fill-[#F3F7FF] dark:fill-[#3B4452]"
+        />
+        <path
+          d="M0.75 52.75H1201.25V741C1201.25 747.213 1196.21 752.25 1190 752.25H12C5.7868 752.25 0.75 747.213 0.75 741V52.75Z"
+          fill="none"
+          className="stroke-[#111111] dark:stroke-[#E5E7EB]"
+          strokeWidth="1.25"
+        />
+        <path
+          d="M2.25 54.25H1201.25V741C1201.25 747.213 1196.21 752.25 1190 752.25H12C5.7868 752.25 0.75 747.213 0.75 741V53.75"
+          fill="none"
+          className="stroke-[#111111] dark:stroke-[#0F172A]"
+          strokeOpacity="0.18"
+          strokeWidth="1"
         />
         <path
           fillRule="evenodd"
           clipRule="evenodd"
           d="M0 12C0 5.37258 5.37258 0 12 0H1190C1196.63 0 1202 5.37258 1202 12V52H0L0 12Z"
-          className="fill-[#E5E5E5] dark:fill-[#404040]"
+          className="fill-[#C7D8F6] dark:fill-[#313845]"
+        />
+        <path
+          d="M1 52H1201"
+          fill="none"
+          className="stroke-[#111111] dark:stroke-[#E5E7EB]"
+          strokeOpacity="0.5"
+          strokeWidth="1"
         />
         <path
           fillRule="evenodd"
           clipRule="evenodd"
           d="M1.06738 12C1.06738 5.92487 5.99225 1 12.0674 1H1189.93C1196.01 1 1200.93 5.92487 1200.93 12V51H1.06738V12Z"
-          className="fill-white dark:fill-[#262626]"
+          className="fill-[#D9E5FA] dark:fill-[#262D39]"
         />
-        <circle cx="27" cy="25" r="6" className="fill-[#E5E5E5] dark:fill-[#404040]" />
-        <circle cx="47" cy="25" r="6" className="fill-[#E5E5E5] dark:fill-[#404040]" />
-        <circle cx="67" cy="25" r="6" className="fill-[#E5E5E5] dark:fill-[#404040]" />
+        <circle cx="27" cy="25" r="6" fill="#FF5F57" />
+        <circle cx="47" cy="25" r="6" fill="#FEBC2E" />
+        <circle cx="67" cy="25" r="6" fill="#28C840" />
         <path
           d="M286 17C286 13.6863 288.686 11 292 11H946C949.314 11 952 13.6863 952 17V35C952 38.3137 949.314 41 946 41H292C288.686 41 286 38.3137 286 35V17Z"
-          className="fill-[#E5E5E5] dark:fill-[#404040]"
+          className="fill-[#B7CDEE] dark:fill-[#3A4352]"
         />
         <g className="mix-blend-luminosity">
           <path
@@ -85,13 +107,21 @@ export function Safari({
             fill="#A3A3A3"
           />
         </g>
+        <rect
+          x="1"
+          y="52"
+          width="1200"
+          height="700"
+          fill={viewportFill}
+          clipPath="url(#roundedBottom)"
+        />
         <image
           href={src}
           width="1200"
           height="700"
           x="1"
           y="52"
-          preserveAspectRatio="xMidYMid slice"
+          preserveAspectRatio={contentPreserveAspectRatio}
           clipPath="url(#roundedBottom)"
         />
       </g>

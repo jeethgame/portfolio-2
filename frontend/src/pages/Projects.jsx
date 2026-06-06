@@ -3,60 +3,15 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
     ExternalLink,
     Github,
-    Lightbulb,
-    Target,
-    TrendingUp,
-    ZoomIn,
-    ZoomOut,
 } from 'lucide-react';
 import { portfolioData } from '../mock/portfolioData';
 import { Safari } from '../components/eldoraui/safari-browser';
-import ProjectStructurePopover from '../components/UI/ProjectStructurePopover';
 import TextBorderAnimation from '../components/UI/TextBorderAnimation';
-import { BorderBeam } from '../components/UI/BorderBeam';
 
 const statusMap = {
     'coming-soon': { label: 'COMING_SOON', bg: '#111111', text: '#FDFBF7' },
     'to-be-lived': { label: 'TO_BE_LIVED', bg: '#00FF41', text: '#111111' },
     live: { label: 'LIVE', bg: '#00FF41', text: '#111111' },
-};
-
-const projectStructures = {
-    1: [
-        { name: 'ai-chatbot-assistant', type: 'folder', depth: 0 },
-        { name: 'backend', type: 'folder', depth: 1 },
-        { name: 'nlp_pipeline.py', type: 'file', depth: 2 },
-        { name: 'api.py', type: 'file', depth: 2 },
-        { name: 'frontend', type: 'folder', depth: 1 },
-        { name: 'ChatConsole.jsx', type: 'file', depth: 2 },
-        { name: 'conversation-store.js', type: 'file', depth: 2 },
-    ],
-    2: [
-        { name: 'ml-stock-predictor', type: 'folder', depth: 0 },
-        { name: 'notebooks', type: 'folder', depth: 1 },
-        { name: 'feature_engineering.ipynb', type: 'file', depth: 2 },
-        { name: 'models', type: 'folder', depth: 1 },
-        { name: 'lstm_forecaster.py', type: 'file', depth: 2 },
-        { name: 'app.py', type: 'file', depth: 1 },
-    ],
-    3: [
-        { name: 'computer-vision-app', type: 'folder', depth: 0 },
-        { name: 'detectors', type: 'folder', depth: 1 },
-        { name: 'yolo_safety.py', type: 'file', depth: 2 },
-        { name: 'streams', type: 'folder', depth: 1 },
-        { name: 'camera_worker.py', type: 'file', depth: 2 },
-        { name: 'alerts', type: 'folder', depth: 1 },
-        { name: 'notifier.py', type: 'file', depth: 2 },
-    ],
-    4: [
-        { name: 'data-analytics-dashboard', type: 'folder', depth: 0 },
-        { name: 'warehouse', type: 'folder', depth: 1 },
-        { name: 'queries.sql', type: 'file', depth: 2 },
-        { name: 'dashboard', type: 'folder', depth: 1 },
-        { name: 'charts.py', type: 'file', depth: 2 },
-        { name: 'pages', type: 'folder', depth: 2 },
-        { name: 'overview.py', type: 'file', depth: 3 },
-    ],
 };
 
 const visualPalette = ['#00FF41', '#0A66C2', '#FFA116', '#A855F7'];
@@ -141,98 +96,29 @@ const ActionLinks = ({ project, compact = false }) => (
     </div>
 );
 
-const CaseStudyPanel = ({ project }) => (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {[
-            { Icon: Target, label: 'PROBLEM', text: project.problem },
-            { Icon: Lightbulb, label: 'SOLUTION', text: project.solution },
-            { Icon: TrendingUp, label: 'OUTCOME', text: project.impact },
-        ].map(({ Icon, label, text }) => (
-            <div key={label} className="border border-ink/10 bg-paper-dark p-5">
-                <div className="flex items-center gap-2 mb-3">
-                    <Icon size={13} className="text-ink" />
-                    <span className="font-label text-[10px] uppercase tracking-widest text-ink/50 font-bold">
-                        {label}
-                    </span>
-                </div>
-                <p className="font-body text-[11px] leading-relaxed text-ink/65">{text}</p>
-            </div>
-        ))}
-    </div>
-);
-
 const FeaturedProject = ({ project, visual, index = 0 }) => {
-    const [zoom, setZoom] = useState(70);
     const status = statusMap[project.status] || statusMap['coming-soon'];
-    const sampleLabel = `WORK_SAMPLE_${String(index + 1).padStart(2, '0')}`;
     const hasLiveDemo = project.links?.demo && project.links.demo !== '#';
+    const browserUrl = hasLiveDemo
+        ? new URL(project.links.demo).hostname
+        : `portfolio.local/${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
     return (
         <section className="mb-10">
-            <div className={`project-showcase-card project-showcase-card-${index} paper-card relative overflow-hidden`}>
-                <BorderBeam
-                    size={260}
-                    duration={12}
-                    borderWidth={3}
-                    colorFrom={visualPalette[index % visualPalette.length]}
-                    colorTo="transparent"
-                />
-                <div className="module-header">
-                    <span>{index === 0 ? 'FEATURED_CASE_STUDY' : sampleLabel}</span>
-                    <span className="opacity-40">{index === 0 ? 'PRIMARY_BUILD' : 'SAMPLE_FORMAT'}</span>
-                </div>
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6">
-                    <div className="lg:col-span-7">
-                        <div className="mb-3 flex items-center justify-between bg-paper-dark border border-ink/20 p-2.5 rounded">
-                            <span className="font-label text-[9px] uppercase tracking-widest text-ink/50 font-bold">Zoom Level: <span style={{ color: '#00FF41' }}>{zoom}%</span></span>
-                            <div className="flex gap-2">
-                                <button
-                                    onClick={() => setZoom(Math.max(50, zoom - 10))}
-                                    className="py-1.5 px-2.5 border border-ink/40 bg-paper hover:bg-ink hover:text-paper transition-all flex items-center gap-1.5 font-label text-[8px] uppercase tracking-widest"
-                                    title="Zoom Out"
-                                >
-                                    <ZoomOut size={12} /> OUT
-                                </button>
-                                <button
-                                    onClick={() => setZoom(Math.min(150, zoom + 10))}
-                                    className="py-1.5 px-2.5 border border-ink/40 bg-paper hover:bg-ink hover:text-paper transition-all flex items-center gap-1.5 font-label text-[8px] uppercase tracking-widest"
-                                    title="Zoom In"
-                                >
-                                    <ZoomIn size={12} /> IN
-                                </button>
-                            </div>
-                        </div>
-                        <div className="project-visual-shell h-[330px] overflow-hidden border-2 border-ink bg-paper p-1.5 shadow-paper-lg sm:h-[360px]">
-                            <div
-                                className="relative origin-top-left"
-                                style={{
-                                    transform: `scale(${zoom / 100})`,
-                                    width: `${100 / (zoom / 100)}%`,
-                                }}
-                            >
-                                <Safari
-                                    url={hasLiveDemo ? new URL(project.links.demo).hostname : `portfolio.local/${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                                    src={visual}
-                                    className="block h-auto w-full"
-                                />
-                                {hasLiveDemo && (
-                                    <iframe
-                                        src={project.links.demo}
-                                        title={project.title}
-                                        className="absolute border-0"
-                                        style={{
-                                            left: '0.083%',
-                                            top: '6.906%',
-                                            width: '99.75%',
-                                            height: '92.96%',
-                                        }}
-                                    />
-                                )}
-                            </div>
+            <div className={`project-showcase-card project-showcase-card-${index} paper-card overflow-hidden`}>
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                    <div className="project-browser-pane lg:order-2 lg:col-span-7 p-5 sm:p-6 lg:p-0">
+                        <div className="relative w-full h-full min-h-[360px] sm:min-h-[430px] overflow-hidden rounded-md">
+                            <Safari
+                                url={browserUrl}
+                                src={visual}
+                                contentPreserveAspectRatio={project.id === 3 ? 'xMidYMin meet' : 'xMidYMin slice'}
+                                className="block h-full w-full"
+                            />
                         </div>
                     </div>
 
-                    <div className="lg:col-span-5 flex flex-col">
+                    <div className="project-content-pane lg:order-1 lg:col-span-5 flex flex-col p-5 sm:p-6">
                         <div className="flex items-start justify-between gap-3 mb-4">
                             <div>
                                 <p className="font-label text-[9px] uppercase tracking-[0.2em] text-ink/40 mb-2">
@@ -290,7 +176,7 @@ const Projects = () => {
 
     const visuals = useMemo(
         () => projects.reduce((acc, project, idx) => {
-            acc[project.id] = makeProjectVisual(project, idx);
+            acc[project.id] = project.preview || makeProjectVisual(project, idx);
             return acc;
         }, {}),
         [projects]
@@ -302,7 +188,7 @@ const Projects = () => {
         project.tech.some(tech => tech.toLowerCase().includes(searchTerm.toLowerCase()))
     );
 
-    const showcaseProjects = (filtered.length > 0 ? filtered : projects).slice(0, 2);
+    const showcaseProjects = (filtered.length > 0 ? filtered : projects).slice(0, 4);
     const uniqueTechCount = new Set(projects.flatMap(project => project.tech)).size;
 
     return (

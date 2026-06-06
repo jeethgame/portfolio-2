@@ -17,22 +17,17 @@ export const portfolioData = {
       { name: "R", level: 72, icon: "/imgs/badge_r.svg", version: "4.3", description: "Statistical" },
       { name: "JavaScript", level: 82, icon: "/imgs/badge_js.svg", version: "ES6+", description: "Web dev" },
       { name: "SQL", level: 80, icon: "/imgs/badge_sql.svg", version: "Advanced", description: "Databases" },
-      { name: "Java", level: 75, icon: "/imgs/badge_java.svg", version: "11+", description: "OOP" },
-      { name: "TypeScript", level: 78, icon: "/imgs/badge_ts.png", version: "5.3", description: "Type-safe" }
+      { name: "Java", level: 75, icon: "/imgs/badge_java.svg", version: "11+", description: "OOP" }
     ],
     frontend: [
       { name: "React", level: 88, icon: "/imgs/badge_react.svg", version: "19.0", description: "UI/Hooks" },
       { name: "Next.js", level: 82, icon: "/imgs/badge_nextjs.svg", version: "15.0", description: "SSR/SSG" },
       { name: "Tailwind CSS", level: 90, icon: "/imgs/badge_tailwind.png", version: "4.0", description: "Styling" },
-      { name: "HTML/CSS", level: 88, icon: "/imgs/badge_html.svg", version: "Latest", description: "Markup" },
-      { name: "Framer Motion", level: 80, icon: "/imgs/badge_framer.png", version: "12.x", description: "Animation" },
       { name: "shadcn/ui", level: 80, icon: "/imgs/badge_shadcn.svg", version: "Latest", description: "Components" }
     ],
     backend: [
-      { name: "Node.js", level: 85, icon: "/imgs/badge_nodejs.png", version: "20.x", description: "Runtime" },
       { name: "FastAPI", level: 80, icon: "/imgs/badge_fastapi.svg", version: "0.110", description: "APIs" },
       { name: "Express", level: 82, icon: "/imgs/badge_express.png", version: "4.18", description: "Framework" },
-      { name: "Flask", level: 78, icon: "/imgs/badge_flask.png", version: "3.0", description: "Lightweight" },
       { name: "Django", level: 76, icon: "/imgs/badge_django.svg", version: "5.0", description: "Full stack" },
       { name: "REST API", level: 84, icon: "/imgs/badge_restapi.svg", version: "Best", description: "Integration" }
     ],
@@ -40,15 +35,14 @@ export const portfolioData = {
       { name: "MongoDB", level: 85, icon: "/imgs/badge_mongodb.svg", version: "7.0", description: "NoSQL" },
       { name: "PostgreSQL", level: 83, icon: "/imgs/badge_postgresql.svg", version: "16", description: "RDBMS" },
       { name: "Firebase", level: 80, icon: "/imgs/badge_firebase.svg", version: "Latest", description: "Real-time" },
-      { name: "Redis", level: 75, icon: "/imgs/badge_redis.svg", version: "7.2", description: "Caching" },
-      { name: "Neo4j", level: 70, icon: "/imgs/badge_neo4j.png", version: "5.x", description: "Graphs" }
+      { name: "Redis", level: 75, icon: "/imgs/badge_redis.svg", version: "7.2", description: "Caching" }
     ],
     devops: [
       { name: "Git", level: 90, icon: "/imgs/badge_git.svg", version: "2.x", description: "VCS" },
       { name: "GitHub", level: 88, icon: "/imgs/badge_github.svg", version: "Latest", description: "Platform" },
       { name: "Docker", level: 82, icon: "/imgs/badge_docker.svg", version: "24.x", description: "Containers" },
       { name: "Azure", level: 78, icon: "/imgs/badge_azure.svg", version: "2024", description: "Cloud" },
-      { name: "CI/CD", level: 80, icon: "/imgs/badge_cicd.png", version: "GitHub Actions", description: "Automation" }
+      { name: "CI/CD", level: 80, icon: "/imgs/ci-cd-svgrepo-com.svg", version: "GitHub Actions", description: "Automation" }
     ],
     aiml: [
       { name: "TensorFlow", level: 85, icon: "/imgs/badge_tensorflow.svg", version: "2.15", description: "Deep learning" },
@@ -56,7 +50,7 @@ export const portfolioData = {
       { name: "Scikit-learn", level: 88, icon: "/imgs/badge_sklearn.svg", version: "1.3", description: "ML models" },
       { name: "Pandas", level: 90, icon: "/imgs/badge_pandas.svg", version: "2.1", description: "Data wrangling" },
       { name: "Matplotlib", level: 82, icon: "/imgs/badge_matplotlib.svg", version: "3.8", description: "Visualization" },
-      { name: "OpenCV", level: 78, icon: "/imgs/badge_opencv.png", version: "4.8", description: "Computer vision" }
+      { name: "Hugging Face", level: 80, icon: "/imgs/huggingface-color.svg", version: "Transformers", description: "Model hub" }
     ]
   },
   
@@ -255,7 +249,7 @@ export const portfolioData = {
       tech: ["FastAPI", "Python", "Azure OpenAI", "spaCy", "NLP", "Firebase", "React", "Vercel"],
       highlights: ["Hybrid skill extraction using spaCy NER + n-gram matching", "Asynchronous FastAPI architecture", "Azure OpenAI GPT-4o-mini integration", "Structured JSON-based AI responses", "Production-ready fallback handling"],
       links: { github: "https://github.com/Prajeeth-12/LevelUP-new", demo: "https://level-up-new.vercel.app/" },
-      preview: "/imgs/levelup_preview.png"
+      preview: "/imgs/levelup_skill_gap_preview.jpeg"
     },
     {
       id: 2,
@@ -284,14 +278,14 @@ export const portfolioData = {
     },
     {
       id: 4,
-      title: "Data Analytics Dashboard",
-      description: "BI dashboard for fast exploration of operational datasets.",
-      problem: "Raw datasets make insight discovery slow for non-technical stakeholders.",
-      solution: "Uses Streamlit and Plotly to expose clean, interactive analytics views.",
-      impact: "Helps teams identify key trends and drivers faster.",
+      title: "Fisherman Navigator & Safety Hub",
+      description: "AI-powered maritime assistance and real-time safety ecosystem for small-scale fishermen.",
+      problem: "Small-scale fishermen lack accessible, real-time insights on ocean zones, weather anomalies, and legal boundaries. Operating near international borders without proactive monitoring often leads to accidental crossings, geopolitical vulnerability, and severe legal hazards.",
+      solution: "Combines predictive AI analytics, proactive border monitoring, and offline-ready workflows with localized guidance for safer navigation.",
+      impact: "Empowers maritime workers with predictive AI analytics, proactive border monitoring, and real-time localized insights. It keeps fleets safe, legally compliant, and highly productive via automated voice workflows and offline-ready dashboards.",
       status: "to-be-lived",
-      tech: ["Python", "Streamlit", "Plotly", "PostgreSQL"],
-      links: { github: "#", demo: "#" }
+      tech: ["Next.js", "TypeScript", "Firebase Authentication", "Google Genkit", "Gemini API", "Firebase"],
+      links: { github: "https://github.com/Prajeeth-12/Agentic-Hackathon_FisherMan", demo: "#" }
     }
   ],
   
