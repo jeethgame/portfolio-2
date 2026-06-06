@@ -40,17 +40,17 @@ const TerminalLoader = ({ onComplete }) => {
             className="fixed inset-0 z-[10000] bg-[#FDFBF7] flex items-center justify-center p-8"
             exit={{ clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.6, ease: [0.77, 0, 0.175, 1] } }}
         >
-            <div className="w-full max-w-xl">
-                <div className="soft-card p-12 bg-white shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] flex flex-col items-center text-center">
-                    <div className="w-20 h-20 rounded-3xl bg-accent border-4 border-foreground flex items-center justify-center mb-10 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                        <div className="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin" />
+            <div className="w-full max-w-3xl">
+                <div className="soft-card p-16 sm:p-20 bg-white shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] flex flex-col items-center text-center">
+                    <div className="w-28 h-28 rounded-3xl bg-accent border-4 border-foreground flex items-center justify-center mb-12 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                        <div className="w-14 h-14 border-4 border-white border-t-transparent rounded-full animate-spin" />
                     </div>
                     
-                    <h2 className="font-heading font-black text-3xl sm:text-4xl mb-4 tracking-tighter">
+                    <h2 className="font-heading font-black text-4xl sm:text-5xl mb-6 tracking-tighter">
                         {status}
                     </h2>
                     
-                    <div className="w-full h-12 rounded-2xl border-4 border-foreground bg-background p-1.5 mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <div className="w-full h-16 rounded-2xl border-4 border-foreground bg-background p-2 mb-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                         <motion.div 
                             className="h-full bg-accent rounded-xl"
                             initial={{ width: 0 }}
@@ -58,7 +58,7 @@ const TerminalLoader = ({ onComplete }) => {
                         />
                     </div>
                     
-                    <div className="font-mono text-[10px] font-black opacity-30 uppercase tracking-[0.3em]">
+                    <div className="font-mono text-xs sm:text-sm font-black opacity-30 uppercase tracking-[0.3em]">
                         DATA_LOAD_IN_PROGRESS // {Math.floor(progress)}%
                     </div>
                 </div>

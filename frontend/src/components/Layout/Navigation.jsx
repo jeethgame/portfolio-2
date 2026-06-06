@@ -44,7 +44,7 @@ const Navigation = () => {
                         aria-current={isActive ? 'page' : undefined}
                     >
                         <span
-                            className="font-label text-[8px] tracking-widest"
+                            className="font-label text-[10px] tracking-widest"
                             style={{ color: isActive ? '#00FF41' : 'rgba(17,17,17,0.3)', marginRight: 2 }}
                         >
                             {item.idx}
