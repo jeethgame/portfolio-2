@@ -170,7 +170,7 @@ export const portfolioData = {
       status: "active",
       tech: ["FastAPI", "Python", "Azure OpenAI", "spaCy", "NLP", "Firebase", "React", "Vercel"],
       highlights: ["Hybrid skill extraction using spaCy NER + n-gram matching", "Asynchronous FastAPI architecture", "Azure OpenAI GPT-4o-mini integration", "Structured JSON-based AI responses", "Production-ready fallback handling"],
-      links: { github: "https://github.com/Prajeeth-12/LevelUP-new", demo: "https://level-up-new.vercel.app/" }
+      links: { github: "https://github.com/jeethgame/LevelUp", demo: "https://level-up-new.vercel.app/" }
     },
     {
       id: 2,
@@ -182,7 +182,7 @@ export const portfolioData = {
       status: "active",
       tech: ["React.js", "FastAPI", "Firebase", "NVIDIA NIM", "EasyOCR", "LangGraph", "Nemotron-3", "Sentence Transformers", "FAISS"],
       highlights: ["OCR pipeline with 95%+ extraction accuracy", "Multi-stage verification workflow", "Semantic fraud detection", "Embedding-based similarity search", "Agentic workflow orchestration using LangGraph"],
-      links: { github: "https://github.com/Prajeeth-12/ai-verification-system", demo: "https://ai-verification-system.vercel.app/" }
+      links: { github: "https://github.com/jeethgame/ai-verification-system", demo: "https://ai-verification-system.vercel.app/" }
     },
     {
       id: 3,
@@ -194,7 +194,7 @@ export const portfolioData = {
       status: "active",
       tech: ["JavaScript", "Python", "TF-IDF", "Cosine Similarity", "NLP", "Machine Learning"],
       highlights: ["Semantic resume analysis", "Weighted multi-factor scoring", "Synonym expansion for better matching", "Partial-match logic implementation", "Large-scale resume processing pipeline"],
-      links: { github: "https://github.com/Prajeeth-12/Resume_Screening_and_Ranking-ML_Model", demo: "#" }
+      links: { github: "https://github.com/jeethgame/Big_Bucks-AIML---PS3-model", demo: "#" }
     },
     {
       id: 4,
@@ -230,7 +230,7 @@ export const portfolioData = {
   socialLinks: {
     email: "prajeeth12121@gmail.com",
     linkedin: "https://linkedin.com/in/prajeeth-h-12046032a",
-    github: "https://github.com/Prajeeth-12",
+    github: "https://github.com/jeethgame",
     leetcode: "https://leetcode.com/u/Prajeeth-12",
     hackerrank: "https://hackerrank.com/prajeeth12121"
   },
